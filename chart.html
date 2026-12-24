@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>北部标准音 · 电子有声点读挂图（29 字母 + 11 组合 + 145 韵母）</title>
+  <style>
+    :root {
+      --bg: #f3f6fc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --red: #dc2626; --red-bg: #fef2f2; --red-bd: #fca5a5;
+      --purple: #7c3aed; --purple-bg: #f5f3ff; --purple-bd: #c4b5fd;
+      --blue: #1d4ed8; --blue-bg: #eff6ff; --blue-bd: #93c5fd;
+      --teal: #0f766e; --teal-bg: #f0fdfa; --teal-bd: #99f6e4;
+      --amber: #b45309; --amber-bg: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0 0 96px 0;
+      font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.4;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 16px 14px 20px; }
+
+    .poster-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+      color: #fff; border-radius: 16px; padding: 18px 22px; margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.18);
+    }
+    .ph-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge {
+      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 700;
+    }
+    .nav-a {
+      color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 600;
+      background: rgba(255,255,255,0.16); padding: 5px 11px; border-radius: 8px; display: inline-block; margin-left: 4px;
+    }
+    .nav-a:hover { background: rgba(255,255,255,0.28); }
+    .poster-header h1 { margin: 8px 0 4px; font-size: 23px; letter-spacing: 0.3px; }
+    .poster-header p { margin: 0; font-size: 13px; color: #dbeafe; }
+
+    .toolbar {
+      background: #fff; border: 1.5px solid #dbe2ee; border-radius: 13px; padding: 11px 14px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px;
+      position: sticky; top: 8px; z-index: 40; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+    }
+    .grp { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .sep { width: 1px; height: 24px; background: #e2e8f0; margin: 0 2px; }
+    .btn {
+      border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b;
+      padding: 5px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; transition: all 0.12s;
+    }
+    .btn:hover { background: #eff6ff; border-color: #60a5fa; color: #1d4ed8; }
+    .btn.active { background: #1e40af; color: #fff; border-color: #1e40af; }
+    .btn.teal { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .btn.game { background: #d97706; color: #fff; border-color: #d97706; }
+    .btn.game:hover { background: #b45309; color: #fff; }
+    .btn.rec-active { background: #dc2626; color: #fff; border-color: #dc2626; animation: blink 1s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.7} }
+    .search {
+      border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 5px 10px; font-size: 12.5px;
+      width: 170px; outline: none; margin-left: auto;
+    }
+    .search:focus { border-color: #1d4ed8; }
+
+    .game-bar {
+      display: none; background: linear-gradient(90deg, #fffbeb, #fef3c7);
+      border: 2px solid #f59e0b; border-radius: 12px; padding: 10px 14px; margin-bottom: 12px;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .game-bar.on { display: flex; }
+
+    .zone {
+      background: #fff; border: 2px solid #dbe2ee; border-radius: 15px; padding: 14px 14px 16px; margin-bottom: 14px;
+    }
+    .zone.letter-zone { border-color: var(--red-bd); }
+    .zone.cluster-zone { border-color: var(--purple-bd); }
+    .zone.rhyme-zone { border-color: var(--blue-bd); }
+    .zone-title {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      margin: 0 0 11px; padding-bottom: 7px; border-bottom: 1.5px dashed #e2e8f0;
+    }
+    .zone-title h2 { margin: 0; font-size: 16.5px; }
+    .letter-zone .zone-title h2 { color: var(--red); }
+    .cluster-zone .zone-title h2 { color: var(--purple); }
+    .rhyme-zone .zone-title h2 { color: var(--blue); }
+    .zone-sub { font-size: 12px; color: var(--muted); }
+
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 8px;
+    }
+
+    .tile {
+      position: relative; border: 2px solid #cbd5e1; border-radius: 11px; padding: 8px 6px 7px;
+      background: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+      text-align: center; transition: transform 0.1s, border-color 0.12s, box-shadow 0.12s;
+      user-select: none; min-height: 98px; justify-content: space-between;
+    }
+    .tile:hover { transform: translateY(-2px); box-shadow: 0 5px 12px rgba(15,23,42,0.09); }
+    .tile.z-letter { background: var(--red-bg); border-color: #fecaca; }
+    .tile.z-cluster { background: var(--purple-bg); border-color: #ddd6fe; }
+    .tile.z-rhyme { background: var(--blue-bg); border-color: #bfdbfe; }
+    .tile.rare { background: #f8fafc; border-color: #e2e8f0; opacity: 0.9; }
+    .tile.active {
+      border-color: #0f766e !important; background: #ccfbf1 !important;
+      box-shadow: 0 0 0 3px rgba(15,118,110,0.28); transform: translateY(-2px);
+    }
+    .tile.wrong-flash { border-color: #dc2626 !important; background: #fee2e2 !important; }
+    .tile.right-flash { border-color: #16a34a !important; background: #dcfce7 !important; }
+
+    .tile-top {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 3px;
+    }
+    .tile-sym-wrap { flex: 1; text-align: left; padding-left: 2px; min-width: 0; }
+    .tile-sym {
+      font-size: 21px; font-weight: 800; line-height: 1.08; display: inline-block;
+    }
+    .tile-cue {
+      font-size: 10.5px; font-weight: 700; color: #0f766e; margin-left: 3px;
+      background: rgba(255,255,255,0.82); padding: 0 4px; border-radius: 4px;
+      border: 1px solid rgba(15,118,110,0.22); vertical-align: middle;
+    }
+    .z-letter .tile-sym { color: #b91c1c; }
+    .z-cluster .tile-sym { color: #6d28d9; font-size: 19px; }
+    .z-rhyme .tile-sym { color: #1e40af; font-size: 18px; }
+    .rare .tile-sym { color: #475569; }
+
+    .spk-btn {
+      width: 26px; height: 26px; min-width: 26px; border-radius: 50%; border: 1.5px solid #94a3b8;
+      background: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0; line-height: 1; transition: all 0.12s;
+    }
+    .z-letter .spk-btn { border-color: #f87171; }
+    .z-cluster .spk-btn { border-color: #a78bfa; }
+    .z-rhyme .spk-btn { border-color: #60a5fa; }
+    .tile.active .spk-btn { background: #0f766e; border-color: #0f766e; color: #fff; transform: scale(1.08); }
+
+    .tile-name-btn {
+      width: 100%; margin-top: 4px; padding: 2px 5px; border-radius: 6px;
+      border: 1px dashed #cbd5e1; background: rgba(255,255,255,0.82);
+      color: #475569; font-size: 10.5px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 3px;
+    }
+    .tile-name-btn:hover { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
+    .tile-ex-btn {
+      width: 100%; margin-top: 4px; padding: 3px 5px; border-radius: 6px;
+      border: 1px solid rgba(100,116,139,0.28); background: rgba(255,255,255,0.92);
+      color: #1e293b; font-size: 11px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
+      transition: all 0.12s;
+    }
+    .tile-ex-btn:hover { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+    .tile-ex-btn.playing-word { background: #fef08a !important; border-color: #eab308 !important; color: #854d0e !important; transform: scale(1.03); }
+    .spk-btn.playing-snd { background: #0f766e !important; border-color: #0f766e !important; color: #fff !important; transform: scale(1.12); }
+    .tile-tags { display: flex; gap: 3px; justify-content: center; flex-wrap: wrap; margin-top: 3px; }
+    .mini-tag { font-size: 10px; padding: 0 4px; border-radius: 4px; font-weight: 700; line-height: 1.45; }
+    .t-l1 { background: #dcfce7; color: #166534; }
+    .t-star { background: #fef3c7; color: #92400e; }
+    .t-stop { background: #fee2e2; color: #991b1b; }
+    .t-rare { background: #e2e8f0; color: #475569; }
+
+    .dock {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: #0f172a; color: #fff; padding: 10px 16px;
+      box-shadow: 0 -6px 24px rgba(15,23,42,0.22);
+    }
+    .dock-inner {
+      max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+    }
+    .dock-info { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .dock-sym { font-size: 24px; font-weight: 800; color: #5eead4; }
+    .dock-ex { font-size: 14px; font-weight: 700; color: #f8fafc; }
+    .dock-tip { font-size: 12.2px; color: #cbd5e1; }
+    .dock-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .toast {
+      position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; color: #fff; padding: 7px 15px; border-radius: 8px;
+      font-size: 13px; display: none; z-index: 99;
+    }
+    @media (max-width: 640px) {
+      .poster-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+      .search { width: 100%; margin-left: 0; }
+      .sep { display: none; }
+      .dock { padding: 8px 10px; }
+    }
+  </style>
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="河内越语" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./pwa_shell.css?v=20261224092536" />
+  <script src="./pwa_shell.js?v=20261224092536"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="poster-header">
+    <div class="ph-top">
+      <span class="badge">北部标准河内音 · 高清电子有声点读挂图 · 共 185 个全发声格子</span>
+      <div>
+        <a class="nav-a" href="./index.html">🏠 总目录</a>
+        <a class="nav-a" href="./book.html">📖 108页拼读全书</a>
+        <a class="nav-a" href="./lesson01.html">📘 第01课</a>
+        <a class="nav-a" href="./lesson02.html">📘 第02课</a>
+        <a class="nav-a" href="./phrases.html">⭐ 金句库</a>
+      </div>
+    </div>
+    <h1>🔊 越南语字母、辅音组合与 145 复合韵母全景有声挂图</h1>
+    <p>点击任意格子或 <code>🔊</code>：<b>默认先慢速读【字母/辅音/韵母本身发音】→ 停顿约 1 秒 → 再慢速读【下方举例词】！</b>也可点下方 <code>📖</code> 单听例词、点 <code>名:</code> 听字母名，或在顶部切换为只读本身音。</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="grp" title="底层音频已是原生慢速录制，可再微调播放速度">
+      <button class="btn" id="spd065" onclick="setRate(0.65)">🐌 0.65x 超慢</button>
+      <button class="btn active" id="spd085" onclick="setRate(0.85)">🐢 0.85x 慢速(默认)</button>
+      <button class="btn" id="spd1" onclick="setRate(1.0)">🔉 1.0x 教学速</button>
+      <button class="btn" id="spd12" onclick="setRate(1.2)">⚡ 1.2x 常速</button>
+    </div>
+    <div class="sep"></div>
+    <div class="grp" title="点击格子的默认播放内容">
+      <button class="btn active" id="modeCombo" onclick="setPlayMode('combo')">🔗 本身音 + 例词(默认)</button>
+      <button class="btn" id="modePure" onclick="setPlayMode('pure')">🎯 只读本身音</button>
+    </div>
+    <div class="sep"></div>
+    <div class="grp">
+      <button class="btn active" id="viewOrig" onclick="setView('orig')">🗺️ 原挂图顺序</button>
+      <button class="btn" id="viewFam" onclick="setView('family')">🧬 7 大规律家族</button>
+    </div>
+    <div class="sep"></div>
+    <div class="grp">
+      <button class="btn active" id="fltAll" onclick="setFilter('all')">全部 (185)</button>
+      <button class="btn" id="fltHigh" onclick="setFilter('high')">⭐ 核心高频</button>
+      <button class="btn" id="fltL1" onclick="setFilter('l1')">🟢 第1课已学 (40)</button>
+    </div>
+    <div class="sep"></div>
+    <button class="btn game" id="gameToggleBtn" onclick="toggleGame()">🎯 听音找格子游戏</button>
+    <input class="search" id="searchBox" placeholder="搜字母/韵母/中文例词..." oninput="renderChart()" />
+  </div>
+
+  <div class="game-bar" id="gameBar">
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <strong>🎯 听音找格子挑战（只播本身音）：</strong>
+      <button class="btn game" onclick="replayGameSound()">🔊 再听本身音</button>
+      <button class="btn" onclick="playGameHintWord()">💡 听例词提示</button>
+      <span id="gamePrompt" style="font-weight:700; color:#92400e;">听声音，在下面挂图里点出正确的格子！</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span id="gameScore" style="font-weight:800; color:#0f766e;">得分：0 / 0</span>
+      <button class="btn" onclick="nextGameRound()">跳过换题</button>
+      <button class="btn" onclick="toggleGame()">退出游戏</button>
+    </div>
+  </div>
+
+  <div id="chartRoot"></div>
+</div>
+
+<div class="dock">
+  <div class="dock-inner">
+    <div class="dock-info">
+      <span class="dock-sym" id="dockSym">点任意格子听【本身音 + 例词】</span>
+      <span class="dock-ex" id="dockEx"></span>
+      <span class="dock-tip" id="dockTip">点击格子会先慢读本身音（喇叭亮起），停顿后自动再读例词（例词变黄高亮）！</span>
+    </div>
+    <div class="dock-btns">
+      <button class="btn teal" onclick="playDockCombo()">🔗 本音+例词</button>
+      <button class="btn" onclick="playDockSound()">🔊 单听本音</button>
+      <button class="btn" id="dockNameBtn" onclick="playDockName()" style="display:none;">🔤 听字母名</button>
+      <button class="btn" onclick="playDockWord()">📖 单听例词</button>
+      <button class="btn" id="dockRecBtn" onclick="toggleDockRec()">🎙️ 录我发音</button>
+      <button class="btn" id="dockCmpBtn" onclick="compareDock()" disabled>🔁 原声 vs 我</button>
+      <a class="btn game" id="dockBookBtn" href="./book.html" style="text-decoration:none;">📖 发音书发散</a>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const TILES = [{"k": "l_a", "sk": "s_l_a", "wk": "w_l_a", "nk": "", "bp": 4, "cue": "a", "nl": "", "l": "a", "z": "letter", "f": "vowel", "ex": "ba", "zh": "三/爸", "tier": "high", "stop": false, "l1": true, "tip": "元音：嘴张大舌放平，响亮拉长"}, {"k": "l_aw", "sk": "s_l_aw", "wk": "w_l_aw", "nk": "n_l_aw", "bp": 3, "cue": "á", "nl": "á", "l": "ă", "z": "letter", "f": "vowel", "ex": "ăn", "zh": "吃", "tier": "high", "stop": false, "l1": true, "tip": "元音：字母名读 á；词里为短促 a"}, {"k": "l_aa", "sk": "s_l_aa", "wk": "w_l_aa", "nk": "n_l_aa", "bp": 3, "cue": "ớ", "nl": "ớ", "l": "â", "z": "letter", "f": "vowel", "ex": "cân", "zh": "公斤", "tier": "high", "stop": false, "l1": true, "tip": "元音：字母名读 ớ；词里为短促央元音"}, {"k": "l_b", "sk": "s_l_b", "wk": "w_l_b", "nk": "n_l_b", "bp": 5, "cue": "bờ", "nl": "bê", "l": "b", "z": "letter", "f": "cons", "ex": "ba", "zh": "爸", "tier": "high", "stop": false, "l1": true, "tip": "辅音：浊双唇音，饱满发 b"}, {"k": "l_c", "sk": "s_l_c", "wk": "w_l_c", "nk": "n_l_c", "bp": 6, "cue": "cờ", "nl": "xê", "l": "c", "z": "letter", "f": "cons", "ex": "ca", "zh": "唱/杯", "tier": "high", "stop": false, "l1": true, "tip": "辅音：不送气“哥”；接 a/o/ô/ơ/u/ư"}, {"k": "l_d", "sk": "s_l_d", "wk": "w_l_d", "nk": "n_l_d", "bp": 7, "cue": "dờ", "nl": "dê", "l": "d", "z": "letter", "f": "cons", "ex": "da dê", "zh": "羊皮", "tier": "high", "stop": false, "l1": true, "tip": "河内音：统一读英语 zoo 的 /z/，不读 y"}, {"k": "l_dd", "sk": "s_l_dd", "wk": "w_l_dd", "nk": "n_l_dd", "bp": 8, "cue": "đờ", "nl": "đê", "l": "đ", "z": "letter", "f": "cons", "ex": "đi, đèn", "zh": "去/灯", "tier": "high", "stop": false, "l1": true, "tip": "辅音：这才是发汉语“得”音的字母"}, {"k": "l_e", "sk": "s_l_e", "wk": "w_l_e", "nk": "", "bp": 4, "cue": "e", "nl": "", "l": "e", "z": "letter", "f": "vowel", "ex": "xe", "zh": "车", "tier": "high", "stop": false, "l1": true, "tip": "元音：嘴角向两边拉，开口较大"}, {"k": "l_ee", "sk": "s_l_ee", "wk": "w_l_ee", "nk": "", "bp": 4, "cue": "ê", "nl": "", "l": "ê", "z": "letter", "f": "vowel", "ex": "lê", "zh": "梨", "tier": "high", "stop": false, "l1": true, "tip": "元音：开口比 e 小更收紧，勿滑向 ei"}, {"k": "l_g", "sk": "s_l_g", "wk": "w_l_g", "nk": "n_l_g", "bp": 9, "cue": "gờ", "nl": "giê", "l": "g", "z": "letter", "f": "cons", "ex": "ga", "zh": "车站", "tier": "high", "stop": false, "l1": true, "tip": "辅音：浊音 g；接 a/o/ô/ơ/u/ư"}, {"k": "l_h", "sk": "s_l_h", "wk": "w_l_h", "nk": "n_l_h", "bp": 11, "cue": "hờ", "nl": "hát", "l": "h", "z": "letter", "f": "cons", "ex": "ha", "zh": "哈", "tier": "high", "stop": false, "l1": true, "tip": "辅音：轻柔呼气“喝”"}, {"k": "l_i", "sk": "s_l_i", "wk": "w_l_i", "nk": "n_l_i", "bp": 4, "cue": "i", "nl": "i ngắn", "l": "i", "z": "letter", "f": "vowel", "ex": "đi", "zh": "去", "tier": "high", "stop": false, "l1": true, "tip": "元音：微笑短促“衣”"}, {"k": "l_k", "sk": "s_l_k", "wk": "w_l_k", "nk": "n_l_k", "bp": 10, "cue": "ca", "nl": "ca", "l": "k", "z": "letter", "f": "cons", "ex": "kê", "zh": "放/小米", "tier": "high", "stop": false, "l1": true, "tip": "辅音：同 c 不送气；接 e/ê/i/y"}, {"k": "l_l", "sk": "s_l_l", "wk": "w_l_l", "nk": "n_l_l", "bp": 12, "cue": "lờ", "nl": "e lờ", "l": "l", "z": "letter", "f": "cons", "ex": "lê", "zh": "梨", "tier": "high", "stop": false, "l1": true, "tip": "辅音：清晰边音“勒”"}, {"k": "l_m", "sk": "s_l_m", "wk": "w_l_m", "nk": "n_l_m", "bp": 13, "cue": "mờ", "nl": "e mờ", "l": "m", "z": "letter", "f": "cons", "ex": "má", "zh": "脸颊", "tier": "high", "stop": false, "l1": true, "tip": "辅音：双唇鼻音“摸”"}, {"k": "l_n", "sk": "s_l_n", "wk": "w_l_n", "nk": "n_l_n", "bp": 14, "cue": "nờ", "nl": "e nờ", "l": "n", "z": "letter", "f": "cons", "ex": "ni cô", "zh": "尼姑", "tier": "high", "stop": false, "l1": true, "tip": "辅音：舌尖抵上龈“呢”"}, {"k": "l_o", "sk": "s_l_o", "wk": "w_l_o", "nk": "", "bp": 4, "cue": "o", "nl": "", "l": "o", "z": "letter", "f": "vowel", "ex": "to", "zh": "大", "tier": "high", "stop": false, "l1": true, "tip": "元音：唇圆开口大"}, {"k": "l_oo", "sk": "s_l_oo", "wk": "w_l_oo", "nk": "", "bp": 4, "cue": "ô", "nl": "", "l": "ô", "z": "letter", "f": "vowel", "ex": "cô", "zh": "姑/女士", "tier": "high", "stop": false, "l1": true, "tip": "元音：唇小更撮圆前突"}, {"k": "l_ow", "sk": "s_l_ow", "wk": "w_l_ow", "nk": "", "bp": 4, "cue": "ơ", "nl": "", "l": "ơ", "z": "letter", "f": "vowel", "ex": "cờ", "zh": "旗", "tier": "high", "stop": false, "l1": true, "tip": "元音：嘴唇放松不撮圆，“饿/鹅”长音"}, {"k": "l_p", "sk": "s_l_p", "wk": "w_l_p", "nk": "n_l_p", "bp": 3, "cue": "pờ", "nl": "pê", "l": "p", "z": "letter", "f": "cons", "ex": "pin", "zh": "电池", "tier": "mid", "stop": false, "l1": true, "tip": "辅音：双唇轻闭弹开，多见外来词"}, {"k": "l_q", "sk": "s_l_q", "wk": "w_l_q", "nk": "n_l_q", "bp": 29, "cue": "cu", "nl": "quy", "l": "q", "z": "letter", "f": "cons", "ex": "quê", "zh": "家乡", "tier": "high", "stop": false, "l1": true, "tip": "辅音：永远必与 u 绑在一起发 kw"}, {"k": "l_r", "sk": "s_l_r", "wk": "w_l_r", "nk": "n_l_r", "bp": 15, "cue": "rờ", "nl": "e rờ", "l": "r", "z": "letter", "f": "cons", "ex": "ra đa", "zh": "雷达", "tier": "high", "stop": false, "l1": true, "tip": "河内音：日常常与 d/gi 同读 /z/"}, {"k": "l_s", "sk": "s_l_s", "wk": "w_l_s", "nk": "n_l_s", "bp": 16, "cue": "sờ", "nl": "ét sì", "l": "s", "z": "letter", "f": "cons", "ex": "sơ ri", "zh": "樱桃", "tier": "high", "stop": false, "l1": true, "tip": "河内音：日常与 x 合流读平舌 /s/"}, {"k": "l_t", "sk": "s_l_t", "wk": "w_l_t", "nk": "n_l_t", "bp": 17, "cue": "tờ", "nl": "tê", "l": "t", "z": "letter", "f": "cons", "ex": "to, ti vi", "zh": "大/电视", "tier": "high", "stop": false, "l1": true, "tip": "辅音：不送气！读近汉语“得”"}, {"k": "l_u", "sk": "s_l_u", "wk": "w_l_u", "nk": "", "bp": 4, "cue": "u", "nl": "", "l": "u", "z": "letter", "f": "vowel", "ex": "thu", "zh": "秋", "tier": "high", "stop": false, "l1": true, "tip": "元音：嘴唇撮成小圆孔"}, {"k": "l_uw", "sk": "s_l_uw", "wk": "w_l_uw", "nk": "", "bp": 4, "cue": "ư", "nl": "", "l": "ư", "z": "letter", "f": "vowel", "ex": "thư", "zh": "信", "tier": "high", "stop": false, "l1": true, "tip": "难点元音：笑口型发“乌”，绝不撮圆"}, {"k": "l_v", "sk": "s_l_v", "wk": "w_l_v", "nk": "n_l_v", "bp": 18, "cue": "vờ", "nl": "vê", "l": "v", "z": "letter", "f": "cons", "ex": "về, vị", "zh": "回/味", "tier": "high", "stop": false, "l1": true, "tip": "河内音：清晰咬下唇振动读 /v/"}, {"k": "l_x", "sk": "s_l_x", "wk": "w_l_x", "nk": "n_l_x", "bp": 19, "cue": "xờ", "nl": "ích xì", "l": "x", "z": "letter", "f": "cons", "ex": "xe", "zh": "车", "tier": "high", "stop": false, "l1": true, "tip": "辅音：平舌清音“丝/西”"}, {"k": "l_y", "sk": "s_l_y", "wk": "w_l_y", "nk": "n_l_y", "bp": 4, "cue": "i", "nl": "i dài", "l": "y", "z": "letter", "f": "vowel", "ex": "y tá", "zh": "护士", "tier": "high", "stop": false, "l1": true, "tip": "元音：字母名 i dài，读音同 i"}, {"k": "g_ch", "sk": "s_g_ch", "wk": "w_g_ch", "nk": "", "bp": 20, "cue": "chờ", "nl": "", "l": "ch", "z": "cluster", "f": "cluster", "ex": "chợ", "zh": "市场", "tier": "high", "stop": false, "l1": true, "tip": "整体读，轻而不送气"}, {"k": "g_gh", "sk": "s_g_gh", "wk": "w_g_gh", "nk": "", "bp": 21, "cue": "gờ", "nl": "", "l": "gh", "z": "cluster", "f": "cluster", "ex": "ghế", "zh": "椅子", "tier": "high", "stop": false, "l1": true, "tip": "读音同 g；只接 e/ê/i"}, {"k": "g_gi", "sk": "s_g_gi", "wk": "w_g_gi", "nk": "", "bp": 22, "cue": "giờ", "nl": "", "l": "gi", "z": "cluster", "f": "cluster", "ex": "gì", "zh": "什么", "tier": "high", "stop": false, "l1": true, "tip": "河内音读 /z/，与 d/r 同音"}, {"k": "g_ng", "sk": "s_g_ng", "wk": "w_g_ng", "nk": "", "bp": 23, "cue": "ngờ", "nl": "", "l": "ng", "z": "cluster", "f": "cluster", "ex": "ngà, ngô", "zh": "象牙/玉米", "tier": "high", "stop": false, "l1": true, "tip": "后鼻音起头；接 a/o/ô/ơ/u/ư"}, {"k": "g_nh", "sk": "s_g_nh", "wk": "w_g_nh", "nk": "", "bp": 25, "cue": "nhờ", "nl": "", "l": "nh", "z": "cluster", "f": "cluster", "ex": "nhà", "zh": "家", "tier": "high", "stop": false, "l1": true, "tip": "舌面鼻音，类似“捏”声母"}, {"k": "g_kh", "sk": "s_g_kh", "wk": "w_g_kh", "nk": "", "bp": 26, "cue": "khờ", "nl": "", "l": "kh", "z": "cluster", "f": "cluster", "ex": "khó", "zh": "难", "tier": "high", "stop": false, "l1": true, "tip": "喉部摩擦清音，勿读成送气 k"}, {"k": "g_ph", "sk": "s_g_ph", "wk": "w_g_ph", "nk": "", "bp": 27, "cue": "phờ", "nl": "", "l": "ph", "z": "cluster", "f": "cluster", "ex": "phố", "zh": "街", "tier": "high", "stop": false, "l1": true, "tip": "直接读英语 f（“夫”）"}, {"k": "g_qu", "sk": "s_g_qu", "wk": "w_g_qu", "nk": "", "bp": 29, "cue": "quờ", "nl": "", "l": "qu", "z": "cluster", "f": "cluster", "ex": "quê, quà", "zh": "家乡/礼物", "tier": "high", "stop": false, "l1": true, "tip": "整体拼读，河内清晰发 kw"}, {"k": "g_th", "sk": "s_g_th", "wk": "w_g_th", "nk": "", "bp": 28, "cue": "thờ", "nl": "", "l": "th", "z": "cluster", "f": "cluster", "ex": "thỏ", "zh": "兔子", "tier": "high", "stop": false, "l1": true, "tip": "真正的送气清音（汉语“特”）"}, {"k": "g_tr", "sk": "s_g_tr", "wk": "w_g_tr", "nk": "", "bp": 30, "cue": "trờ", "nl": "", "l": "tr", "z": "cluster", "f": "cluster", "ex": "trà", "zh": "茶", "tier": "high", "stop": false, "l1": true, "tip": "书面略重；河内日常接近 ch"}, {"k": "g_ngh", "sk": "s_g_ngh", "wk": "w_g_ngh", "nk": "", "bp": 24, "cue": "ngờ", "nl": "", "l": "ngh", "z": "cluster", "f": "cluster", "ex": "nghe", "zh": "听", "tier": "high", "stop": false, "l1": true, "tip": "读音同 ng；只接 e/ê/i"}, {"k": "r_ia", "sk": "s_r_ia", "wk": "w_r_ia", "nk": "", "bp": 34, "cue": "ia", "nl": "", "l": "ia", "z": "rhyme", "f": "open", "ex": "mía", "zh": "甘蔗", "tier": "high", "stop": false, "l1": false, "tip": "双元音开尾：i→a 自然滑过"}, {"k": "r_ua", "sk": "s_r_ua", "wk": "w_r_ua", "nk": "", "bp": 35, "cue": "ua", "nl": "", "l": "ua", "z": "rhyme", "f": "open", "ex": "mua", "zh": "买", "tier": "high", "stop": false, "l1": false, "tip": "双元音开尾：u→a 自然滑过"}, {"k": "r_uwa", "sk": "s_r_uwa", "wk": "w_r_uwa", "nk": "", "bp": 35, "cue": "ưa", "nl": "", "l": "ưa", "z": "rhyme", "f": "open", "ex": "mưa", "zh": "雨", "tier": "high", "stop": false, "l1": false, "tip": "双元音开尾：ư（不撮圆）→a"}, {"k": "r_an", "sk": "s_r_an", "wk": "w_r_an", "nk": "", "bp": 47, "cue": "an", "nl": "", "l": "an", "z": "rhyme", "f": "nt", "ex": "bàn", "zh": "桌子", "tier": "high", "stop": false, "l1": false, "tip": "舌尖抵齿鼻音尾（河内与 -ang 严格区分）"}, {"k": "r_at", "sk": "s_r_at", "wk": "w_r_at", "nk": "", "bp": 60, "cue": "át", "nl": "", "l": "at", "z": "rhyme", "f": "nt", "ex": "mát", "zh": "凉爽", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 át：舌尖抵上龈闭气不爆破"}, {"k": "r_am", "sk": "s_r_am", "wk": "w_r_am", "nk": "", "bp": 52, "cue": "am", "nl": "", "l": "am", "z": "rhyme", "f": "mp", "ex": "cam", "zh": "橙子", "tier": "high", "stop": false, "l1": false, "tip": "双唇闭口鼻音尾"}, {"k": "r_ap", "sk": "s_r_ap", "wk": "w_r_ap", "nk": "", "bp": 64, "cue": "áp", "nl": "", "l": "ap", "z": "rhyme", "f": "mp", "ex": "đáp", "zh": "回答", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 áp：双唇闭气不爆破"}, {"k": "r_ang", "sk": "s_r_ang", "wk": "w_r_ang", "nk": "", "bp": 71, "cue": "ang", "nl": "", "l": "ang", "z": "rhyme", "f": "ngc", "ex": "sáng", "zh": "早晨/亮", "tier": "high", "stop": false, "l1": false, "tip": "舌根后鼻音尾（与 -an 严分）"}, {"k": "r_ac", "sk": "s_r_ac", "wk": "w_r_ac", "nk": "", "bp": 57, "cue": "ác", "nl": "", "l": "ac", "z": "rhyme", "f": "ngc", "ex": "bác", "zh": "伯伯", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 ác：舌根抬起闭气"}, {"k": "r_anh", "sk": "s_r_anh", "wk": "w_r_anh", "nk": "", "bp": 69, "cue": "anh", "nl": "", "l": "anh", "z": "rhyme", "f": "nhch", "ex": "bánh", "zh": "饼/糕", "tier": "high", "stop": false, "l1": false, "tip": "河内特色：带极短 i 滑音（近 ai-nh）"}, {"k": "r_ach", "sk": "s_r_ach", "wk": "w_r_ach", "nk": "", "bp": 67, "cue": "ách", "nl": "", "l": "ach", "z": "rhyme", "f": "nhch", "ex": "sách", "zh": "书", "tier": "high", "stop": true, "l1": false, "tip": "河内特色：塞音尾 ách，带极短 i 滑音"}, {"k": "r_ai", "sk": "s_r_ai", "wk": "w_r_ai", "nk": "", "bp": 37, "cue": "ai", "nl": "", "l": "ai", "z": "rhyme", "f": "open", "ex": "hai", "zh": "二", "tier": "high", "stop": false, "l1": false, "tip": "长 a 滑向 i"}, {"k": "r_ay", "sk": "s_r_ay", "wk": "w_r_ay", "nk": "", "bp": 40, "cue": "ay", "nl": "", "l": "ay", "z": "rhyme", "f": "open", "ex": "tay", "zh": "手", "tier": "high", "stop": false, "l1": false, "tip": "短 a 滑向 y，比 ai 短促"}, {"k": "r_ao", "sk": "s_r_ao", "wk": "w_r_ao", "nk": "", "bp": 42, "cue": "ao", "nl": "", "l": "ao", "z": "rhyme", "f": "open", "ex": "cao", "zh": "高", "tier": "high", "stop": false, "l1": false, "tip": "长 a 滑向 o"}, {"k": "r_au", "sk": "s_r_au", "wk": "w_r_au", "nk": "", "bp": 44, "cue": "au", "nl": "", "l": "au", "z": "rhyme", "f": "open", "ex": "rau", "zh": "青菜", "tier": "high", "stop": false, "l1": false, "tip": "短 a 滑向 u（河内 rau 读 /z/ 起头）"}, {"k": "r_awn", "sk": "s_r_awn", "wk": "w_r_awn", "nk": "", "bp": 47, "cue": "ăn", "nl": "", "l": "ăn", "z": "rhyme", "f": "nt", "ex": "ăn cơm", "zh": "吃饭", "tier": "high", "stop": false, "l1": false, "tip": "短 ă + 舌尖鼻音 -n（ăn cơm 吃饭）"}, {"k": "r_awt", "sk": "s_r_awt", "wk": "w_r_awt", "nk": "", "bp": 60, "cue": "ắt", "nl": "", "l": "ăt", "z": "rhyme", "f": "nt", "ex": "mắt", "zh": "眼睛", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 ắt：短促抵齿闭气"}, {"k": "r_aan", "sk": "s_r_aan", "wk": "w_r_aan", "nk": "", "bp": 47, "cue": "ân", "nl": "", "l": "ân", "z": "rhyme", "f": "nt", "ex": "chân", "zh": "脚/腿", "tier": "high", "stop": false, "l1": false, "tip": "短 â + 舌尖鼻音 -n"}, {"k": "r_aat", "sk": "s_r_aat", "wk": "w_r_aat", "nk": "", "bp": 60, "cue": "ất", "nl": "", "l": "ất", "z": "rhyme", "f": "nt", "ex": "đất", "zh": "土地", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 ất：极短促"}, {"k": "r_en", "sk": "s_r_en", "wk": "w_r_en", "nk": "", "bp": 49, "cue": "en", "nl": "", "l": "en", "z": "rhyme", "f": "nt", "ex": "đèn", "zh": "灯", "tier": "high", "stop": false, "l1": false, "tip": "大开口 e + 抵齿 -n"}, {"k": "r_et", "sk": "s_r_et", "wk": "w_r_et", "nk": "", "bp": 60, "cue": "ét", "nl": "", "l": "et", "z": "rhyme", "f": "nt", "ex": "mét", "zh": "米(长度)", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 ét"}, {"k": "r_een", "sk": "s_r_een", "wk": "w_r_een", "nk": "", "bp": 49, "cue": "ên", "nl": "", "l": "ên", "z": "rhyme", "f": "nt", "ex": "tên", "zh": "名字", "tier": "high", "stop": false, "l1": false, "tip": "收紧 ê + 抵齿 -n"}, {"k": "r_eet", "sk": "s_r_eet", "wk": "w_r_eet", "nk": "", "bp": 61, "cue": "ết", "nl": "", "l": "êt", "z": "rhyme", "f": "nt", "ex": "hết", "zh": "没了/完", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 ết"}, {"k": "r_in", "sk": "s_r_in", "wk": "w_r_in", "nk": "", "bp": 49, "cue": "in", "nl": "", "l": "in", "z": "rhyme", "f": "nt", "ex": "xin", "zh": "请", "tier": "high", "stop": false, "l1": false, "tip": "微笑 i + 抵齿 -n（勿读英文 in）"}, {"k": "r_it", "sk": "s_r_it", "wk": "w_r_it", "nk": "", "bp": 62, "cue": "ít", "nl": "", "l": "it", "z": "rhyme", "f": "nt", "ex": "một ít", "zh": "一点儿", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 ít（勿读英文 it）"}, {"k": "r_on", "sk": "s_r_on", "wk": "w_r_on", "nk": "", "bp": 48, "cue": "on", "nl": "", "l": "on", "z": "rhyme", "f": "nt", "ex": "con", "zh": "孩子/只", "tier": "high", "stop": false, "l1": false, "tip": "大圆 o + 抵齿 -n"}, {"k": "r_ot", "sk": "s_r_ot", "wk": "w_r_ot", "nk": "", "bp": 61, "cue": "ót", "nl": "", "l": "ot", "z": "rhyme", "f": "nt", "ex": "rót", "zh": "倒(水)", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 ót"}, {"k": "r_oon", "sk": "s_r_oon", "wk": "w_r_oon", "nk": "", "bp": 48, "cue": "ôn", "nl": "", "l": "ôn", "z": "rhyme", "f": "nt", "ex": "bốn", "zh": "四", "tier": "high", "stop": false, "l1": false, "tip": "小圆 ô + 抵齿 -n"}, {"k": "r_oot", "sk": "s_r_oot", "wk": "w_r_oot", "nk": "", "bp": 61, "cue": "ốt", "nl": "", "l": "ốt", "z": "rhyme", "f": "nt", "ex": "tốt", "zh": "好", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 ốt"}, {"k": "r_own", "sk": "s_r_own", "wk": "w_r_own", "nk": "", "bp": 48, "cue": "ơn", "nl": "", "l": "ơn", "z": "rhyme", "f": "nt", "ex": "hơn", "zh": "更/超过", "tier": "high", "stop": false, "l1": false, "tip": "放松 ơ + 抵齿 -n（感谢 cảm ơn）"}, {"k": "r_owt", "sk": "s_r_owt", "wk": "w_r_owt", "nk": "", "bp": 61, "cue": "ớt", "nl": "", "l": "ớt", "z": "rhyme", "f": "nt", "ex": "quả ớt", "zh": "辣椒", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 ớt"}, {"k": "r_un", "sk": "s_r_un", "wk": "w_r_un", "nk": "", "bp": 50, "cue": "un", "nl": "", "l": "un", "z": "rhyme", "f": "nt", "ex": "bún", "zh": "米粉", "tier": "high", "stop": false, "l1": false, "tip": "圆唇 u + 抵齿 -n"}, {"k": "r_ut", "sk": "s_r_ut", "wk": "w_r_ut", "nk": "", "bp": 62, "cue": "út", "nl": "", "l": "ut", "z": "rhyme", "f": "nt", "ex": "bút", "zh": "笔", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 út"}, {"k": "r_uwt", "sk": "s_r_uwt", "wk": "w_r_uwt", "nk": "", "bp": 62, "cue": "ứt", "nl": "", "l": "ưt", "z": "rhyme", "f": "nt", "ex": "mứt", "zh": "果酱/蜜饯", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 ứt：笑口型 ư"}, {"k": "r_ieen", "sk": "s_r_ieen", "wk": "w_r_ieen", "nk": "", "bp": 77, "cue": "iên", "nl": "", "l": "iên", "z": "rhyme", "f": "nt", "ex": "tiền", "zh": "钱", "tier": "high", "stop": false, "l1": false, "tip": "核心高频！iê + -n（tiền 读近“颠”）"}, {"k": "r_ieet", "sk": "s_r_ieet", "wk": "w_r_ieet", "nk": "", "bp": 78, "cue": "iết", "nl": "", "l": "iêt", "z": "rhyme", "f": "nt", "ex": "biết", "zh": "知道", "tier": "high", "stop": true, "l1": false, "tip": "核心高频！塞音尾配锐声 iết"}, {"k": "r_yeen", "sk": "s_r_yeen", "wk": "w_r_yeen", "nk": "", "bp": 77, "cue": "yên", "nl": "", "l": "yên", "z": "rhyme", "f": "nt", "ex": "bình yên", "zh": "平安", "tier": "high", "stop": false, "l1": false, "tip": "读音同 iên，无声母时写 yên"}, {"k": "r_yeet", "sk": "s_r_yeet", "wk": "w_r_yeet", "nk": "", "bp": 78, "cue": "yết", "nl": "", "l": "yết", "z": "rhyme", "f": "nt", "ex": "niêm yết", "zh": "张贴", "tier": "rare", "stop": true, "l1": false, "tip": "读音同 iết（少见，了解即可）"}, {"k": "r_uoon", "sk": "s_r_uoon", "wk": "w_r_uoon", "nk": "", "bp": 83, "cue": "uôn", "nl": "", "l": "uôn", "z": "rhyme", "f": "nt", "ex": "luôn", "zh": "总是/一直", "tier": "high", "stop": false, "l1": false, "tip": "双元音 uô + -n"}, {"k": "r_uoot", "sk": "s_r_uoot", "wk": "w_r_uoot", "nk": "", "bp": 84, "cue": "uốt", "nl": "", "l": "uốt", "z": "rhyme", "f": "nt", "ex": "suốt", "zh": "整个/一直", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 uốt"}, {"k": "r_uown", "sk": "s_r_uown", "wk": "w_r_uown", "nk": "", "bp": 80, "cue": "ươn", "nl": "", "l": "ươn", "z": "rhyme", "f": "nt", "ex": "vườn", "zh": "花园", "tier": "mid", "stop": false, "l1": false, "tip": "双元音 ươ（不撮圆）+ -n"}, {"k": "r_uowt", "sk": "s_r_uowt", "wk": "w_r_uowt", "nk": "", "bp": 81, "cue": "ướt", "nl": "", "l": "ướt", "z": "rhyme", "f": "nt", "ex": "ẩm ướt", "zh": "潮湿", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 ướt"}, {"k": "r_awm", "sk": "s_r_awm", "wk": "w_r_awm", "nk": "", "bp": 52, "cue": "ăm", "nl": "", "l": "ăm", "z": "rhyme", "f": "mp", "ex": "năm", "zh": "五/年", "tier": "high", "stop": false, "l1": false, "tip": "短 ă + 闭双唇 -m"}, {"k": "r_awp", "sk": "s_r_awp", "wk": "w_r_awp", "nk": "", "bp": 64, "cue": "ắp", "nl": "", "l": "ăp", "z": "rhyme", "f": "mp", "ex": "sắp", "zh": "快要", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 ắp：短促闭唇"}, {"k": "r_aam", "sk": "s_r_aam", "wk": "w_r_aam", "nk": "", "bp": 52, "cue": "âm", "nl": "", "l": "âm", "z": "rhyme", "f": "mp", "ex": "ấm", "zh": "暖/壶", "tier": "high", "stop": false, "l1": false, "tip": "短 â + 闭双唇 -m"}, {"k": "r_aap", "sk": "s_r_aap", "wk": "w_r_aap", "nk": "", "bp": 64, "cue": "ấp", "nl": "", "l": "âp", "z": "rhyme", "f": "mp", "ex": "cấp", "zh": "级别", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 ấp"}, {"k": "r_em", "sk": "s_r_em", "wk": "w_r_em", "nk": "", "bp": 53, "cue": "em", "nl": "", "l": "em", "z": "rhyme", "f": "mp", "ex": "xem", "zh": "看", "tier": "high", "stop": false, "l1": false, "tip": "大开口 e + 闭双唇 -m（我 em）"}, {"k": "r_ep", "sk": "s_r_ep", "wk": "w_r_ep", "nk": "", "bp": 64, "cue": "ép", "nl": "", "l": "ep", "z": "rhyme", "f": "mp", "ex": "dép", "zh": "拖鞋", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 ép"}, {"k": "r_eem", "sk": "s_r_eem", "wk": "w_r_eem", "nk": "", "bp": 53, "cue": "êm", "nl": "", "l": "êm", "z": "rhyme", "f": "mp", "ex": "đêm", "zh": "夜晚", "tier": "high", "stop": false, "l1": false, "tip": "收紧 ê + 闭双唇 -m"}, {"k": "r_eep", "sk": "s_r_eep", "wk": "w_r_eep", "nk": "", "bp": 64, "cue": "ếp", "nl": "", "l": "êp", "z": "rhyme", "f": "mp", "ex": "bếp", "zh": "厨房", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 ếp"}, {"k": "r_im", "sk": "s_r_im", "wk": "w_r_im", "nk": "", "bp": 53, "cue": "im", "nl": "", "l": "im", "z": "rhyme", "f": "mp", "ex": "chim", "zh": "鸟", "tier": "high", "stop": false, "l1": false, "tip": "微笑 i + 闭双唇 -m"}, {"k": "r_ip", "sk": "s_r_ip", "wk": "w_r_ip", "nk": "", "bp": 65, "cue": "íp", "nl": "", "l": "ip", "z": "rhyme", "f": "mp", "ex": "kíp", "zh": "班次", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 íp"}, {"k": "r_om", "sk": "s_r_om", "wk": "w_r_om", "nk": "", "bp": 54, "cue": "om", "nl": "", "l": "om", "z": "rhyme", "f": "mp", "ex": "xóm", "zh": "巷/小区", "tier": "mid", "stop": false, "l1": false, "tip": "圆大 o + 闭双唇 -m"}, {"k": "r_op", "sk": "s_r_op", "wk": "w_r_op", "nk": "", "bp": 65, "cue": "óp", "nl": "", "l": "op", "z": "rhyme", "f": "mp", "ex": "góp", "zh": "凑/贡献", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 óp"}, {"k": "r_oom", "sk": "s_r_oom", "wk": "w_r_oom", "nk": "", "bp": 54, "cue": "ôm", "nl": "", "l": "ôm", "z": "rhyme", "f": "mp", "ex": "hôm", "zh": "天(hôm nay)", "tier": "high", "stop": false, "l1": false, "tip": "小圆 ô + 闭双唇 -m"}, {"k": "r_oop", "sk": "s_r_oop", "wk": "w_r_oop", "nk": "", "bp": 65, "cue": "ốp", "nl": "", "l": "ôp", "z": "rhyme", "f": "mp", "ex": "hộp", "zh": "盒子", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 ốp：双唇闭气（hộp 盒）"}, {"k": "r_owm", "sk": "s_r_owm", "wk": "w_r_owm", "nk": "", "bp": 54, "cue": "ơm", "nl": "", "l": "ơm", "z": "rhyme", "f": "mp", "ex": "cơm", "zh": "米饭", "tier": "high", "stop": false, "l1": false, "tip": "放松 ơ + 闭双唇 -m"}, {"k": "r_owp", "sk": "s_r_owp", "wk": "w_r_owp", "nk": "", "bp": 65, "cue": "ớp", "nl": "", "l": "ơp", "z": "rhyme", "f": "mp", "ex": "lớp", "zh": "班级/层", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 ớp"}, {"k": "r_um", "sk": "s_r_um", "wk": "w_r_um", "nk": "", "bp": 55, "cue": "um", "nl": "", "l": "um", "z": "rhyme", "f": "mp", "ex": "chùm", "zh": "一串", "tier": "mid", "stop": false, "l1": false, "tip": "圆唇 u + 闭双唇 -m"}, {"k": "r_up", "sk": "s_r_up", "wk": "w_r_up", "nk": "", "bp": 65, "cue": "úp", "nl": "", "l": "up", "z": "rhyme", "f": "mp", "ex": "giúp", "zh": "帮助", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 úp（勿读英文 up！）"}, {"k": "r_uoom", "sk": "s_r_uoom", "wk": "w_r_uoom", "nk": "", "bp": 84, "cue": "uôm", "nl": "", "l": "uôm", "z": "rhyme", "f": "mp", "ex": "muỗm", "zh": "野芒果", "tier": "rare", "stop": false, "l1": false, "tip": "极少见，了解即可"}, {"k": "r_uowm", "sk": "s_r_uowm", "wk": "w_r_uowm", "nk": "", "bp": 80, "cue": "ươm", "nl": "", "l": "ươm", "z": "rhyme", "f": "mp", "ex": "bướm", "zh": "蝴蝶", "tier": "mid", "stop": false, "l1": false, "tip": "ươ（不撮圆）+ -m"}, {"k": "r_uowp", "sk": "s_r_uowp", "wk": "w_r_uowp", "nk": "", "bp": 81, "cue": "ướp", "nl": "", "l": "ươp", "z": "rhyme", "f": "mp", "ex": "mướp", "zh": "丝瓜", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 ướp"}, {"k": "r_ieem", "sk": "s_r_ieem", "wk": "w_r_ieem", "nk": "", "bp": 77, "cue": "iêm", "nl": "", "l": "iêm", "z": "rhyme", "f": "mp", "ex": "kiếm", "zh": "找/剑", "tier": "high", "stop": false, "l1": false, "tip": "双元音 iê + 闭双唇 -m"}, {"k": "r_ieep", "sk": "s_r_ieep", "wk": "w_r_ieep", "nk": "", "bp": 78, "cue": "iếp", "nl": "", "l": "iêp", "z": "rhyme", "f": "mp", "ex": "tiếp", "zh": "继续/接", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 iếp"}, {"k": "r_yeem", "sk": "s_r_yeem", "wk": "w_r_yeem", "nk": "", "bp": 77, "cue": "yêm", "nl": "", "l": "yêm", "z": "rhyme", "f": "mp", "ex": "yếm", "zh": "肚兜/围裙", "tier": "rare", "stop": false, "l1": false, "tip": "读音同 iêm，极少见"}, {"k": "r_awng", "sk": "s_r_awng", "wk": "w_r_awng", "nk": "", "bp": 71, "cue": "ăng", "nl": "", "l": "ăng", "z": "rhyme", "f": "ngc", "ex": "trăng", "zh": "月亮", "tier": "high", "stop": false, "l1": false, "tip": "短 ă + 后鼻音 -ng"}, {"k": "r_awc", "sk": "s_r_awc", "wk": "w_r_awc", "nk": "", "bp": 57, "cue": "ắc", "nl": "", "l": "ăc", "z": "rhyme", "f": "ngc", "ex": "sắc", "zh": "锐声/锋利", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 ắc"}, {"k": "r_aang", "sk": "s_r_aang", "wk": "w_r_aang", "nk": "", "bp": 71, "cue": "âng", "nl": "", "l": "âng", "z": "rhyme", "f": "ngc", "ex": "vâng", "zh": "是/好的", "tier": "high", "stop": false, "l1": false, "tip": "高频！北越 vâng 读清晰 /v/"}, {"k": "r_aac", "sk": "s_r_aac", "wk": "w_r_aac", "nk": "", "bp": 57, "cue": "ấc", "nl": "", "l": "âc", "z": "rhyme", "f": "ngc", "ex": "giấc", "zh": "一觉/梦", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 ấc"}, {"k": "r_eng", "sk": "s_r_eng", "wk": "w_r_eng", "nk": "", "bp": 31, "cue": "eng", "nl": "", "l": "eng", "z": "rhyme", "f": "ngc", "ex": "xẻng", "zh": "铲子", "tier": "rare", "stop": false, "l1": false, "tip": "少见，多见拟声词或外来词"}, {"k": "r_ec", "sk": "s_r_ec", "wk": "w_r_ec", "nk": "", "bp": 57, "cue": "éc", "nl": "", "l": "ec", "z": "rhyme", "f": "ngc", "ex": "eng éc", "zh": "猪叫声", "tier": "rare", "stop": true, "l1": false, "tip": "塞音尾配锐声 éc（少见拟声）"}, {"k": "r_ong", "sk": "s_r_ong", "wk": "w_r_ong", "nk": "", "bp": 72, "cue": "ong", "nl": "", "l": "ong", "z": "rhyme", "f": "ngc", "ex": "nóng", "zh": "热", "tier": "high", "stop": false, "l1": false, "tip": "圆大 o + 后鼻音 -ng（带微闭唇感）"}, {"k": "r_oc", "sk": "s_r_oc", "wk": "w_r_oc", "nk": "", "bp": 58, "cue": "óc", "nl": "", "l": "oc", "z": "rhyme", "f": "ngc", "ex": "học", "zh": "学习", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 óc（常伴鼓腮闭唇感）"}, {"k": "r_oong", "sk": "s_r_oong", "wk": "w_r_oong", "nk": "", "bp": 72, "cue": "ông", "nl": "", "l": "ông", "z": "rhyme", "f": "ngc", "ex": "không", "zh": "不/吗", "tier": "high", "stop": false, "l1": false, "tip": "高频！河内街头清晰读 không"}, {"k": "r_ooc", "sk": "s_r_ooc", "wk": "w_r_ooc", "nk": "", "bp": 58, "cue": "ốc", "nl": "", "l": "ôc", "z": "rhyme", "f": "ngc", "ex": "cốc", "zh": "杯子", "tier": "high", "stop": true, "l1": false, "tip": "高频！塞音尾配锐声 ốc"}, {"k": "r_ung", "sk": "s_r_ung", "wk": "w_r_ung", "nk": "", "bp": 72, "cue": "ung", "nl": "", "l": "ung", "z": "rhyme", "f": "ngc", "ex": "đúng", "zh": "对/正确", "tier": "high", "stop": false, "l1": false, "tip": "圆唇 u + 后鼻音 -ng"}, {"k": "r_uc", "sk": "s_r_uc", "wk": "w_r_uc", "nk": "", "bp": 58, "cue": "úc", "nl": "", "l": "uc", "z": "rhyme", "f": "ngc", "ex": "chúc", "zh": "祝", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 úc"}, {"k": "r_uwng", "sk": "s_r_uwng", "wk": "w_r_uwng", "nk": "", "bp": 73, "cue": "ưng", "nl": "", "l": "ưng", "z": "rhyme", "f": "ngc", "ex": "rừng", "zh": "森林", "tier": "high", "stop": false, "l1": false, "tip": "难点 ư（笑口型）+ 后鼻音 -ng"}, {"k": "r_uwc", "sk": "s_r_uwc", "wk": "w_r_uwc", "nk": "", "bp": 58, "cue": "ức", "nl": "", "l": "ưc", "z": "rhyme", "f": "ngc", "ex": "sức", "zh": "力量/健康", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 ức"}, {"k": "r_ieeng", "sk": "s_r_ieeng", "wk": "w_r_ieeng", "nk": "", "bp": 77, "cue": "iêng", "nl": "", "l": "iêng", "z": "rhyme", "f": "ngc", "ex": "tiếng", "zh": "声音/语言", "tier": "high", "stop": false, "l1": false, "tip": "高频！tiếng Việt 越南语"}, {"k": "r_ieec", "sk": "s_r_ieec", "wk": "w_r_ieec", "nk": "", "bp": 78, "cue": "iếc", "nl": "", "l": "iêc", "z": "rhyme", "f": "ngc", "ex": "việc", "zh": "事情/工作", "tier": "high", "stop": true, "l1": false, "tip": "高频！塞音尾配锐声 iếc"}, {"k": "r_yeeng", "sk": "s_r_yeeng", "wk": "w_r_yeeng", "nk": "", "bp": 77, "cue": "yêng", "nl": "", "l": "yêng", "z": "rhyme", "f": "ngc", "ex": "yêng hùng", "zh": "豪杰", "tier": "rare", "stop": false, "l1": false, "tip": "读音同 iêng，极少见"}, {"k": "r_uoong", "sk": "s_r_uoong", "wk": "w_r_uoong", "nk": "", "bp": 84, "cue": "uông", "nl": "", "l": "uông", "z": "rhyme", "f": "ngc", "ex": "xuống", "zh": "下去", "tier": "high", "stop": false, "l1": false, "tip": "高频！uô + 后鼻音 -ng"}, {"k": "r_uooc", "sk": "s_r_uooc", "wk": "w_r_uooc", "nk": "", "bp": 83, "cue": "uốc", "nl": "", "l": "uôc", "z": "rhyme", "f": "ngc", "ex": "thuốc", "zh": "药", "tier": "high", "stop": true, "l1": false, "tip": "高频！塞音尾配锐声 uốc"}, {"k": "r_uowng", "sk": "s_r_uowng", "wk": "w_r_uowng", "nk": "", "bp": 81, "cue": "ương", "nl": "", "l": "ương", "z": "rhyme", "f": "ngc", "ex": "đường", "zh": "糖/路", "tier": "high", "stop": false, "l1": false, "tip": "高频！ươ（不撮圆）+ -ng"}, {"k": "r_uowc", "sk": "s_r_uowc", "wk": "w_r_uowc", "nk": "", "bp": 80, "cue": "ước", "nl": "", "l": "ươc", "z": "rhyme", "f": "ngc", "ex": "trước", "zh": "前面/之前", "tier": "high", "stop": true, "l1": false, "tip": "高频！塞音尾配锐声 ước"}, {"k": "r_eenh", "sk": "s_r_eenh", "wk": "w_r_eenh", "nk": "", "bp": 69, "cue": "ênh", "nl": "", "l": "ênh", "z": "rhyme", "f": "nhch", "ex": "bệnh", "zh": "生病", "tier": "high", "stop": false, "l1": false, "tip": "河内特色：ê + -nh 带短 i 滑音"}, {"k": "r_eech", "sk": "s_r_eech", "wk": "w_r_eech", "nk": "", "bp": 67, "cue": "ếch", "nl": "", "l": "êch", "z": "rhyme", "f": "nhch", "ex": "con ếch", "zh": "青蛙", "tier": "mid", "stop": true, "l1": false, "tip": "河内特色：塞音尾 ếch"}, {"k": "r_inh", "sk": "s_r_inh", "wk": "w_r_inh", "nk": "", "bp": 69, "cue": "inh", "nl": "", "l": "inh", "z": "rhyme", "f": "nhch", "ex": "mình", "zh": "我/自己", "tier": "high", "stop": false, "l1": false, "tip": "高频！i + -nh（河内严守舌面尾）"}, {"k": "r_ich", "sk": "s_r_ich", "wk": "w_r_ich", "nk": "", "bp": 67, "cue": "ích", "nl": "", "l": "ich", "z": "rhyme", "f": "nhch", "ex": "thích", "zh": "喜欢", "tier": "high", "stop": true, "l1": false, "tip": "高频！塞音尾 ích"}, {"k": "r_aau", "sk": "s_r_aau", "wk": "w_r_aau", "nk": "", "bp": 44, "cue": "âu", "nl": "", "l": "âu", "z": "rhyme", "f": "open", "ex": "đâu", "zh": "哪里", "tier": "high", "stop": false, "l1": false, "tip": "短 â 滑向 u（勿读成英文 o）"}, {"k": "r_aay", "sk": "s_r_aay", "wk": "w_r_aay", "nk": "", "bp": 40, "cue": "ây", "nl": "", "l": "ây", "z": "rhyme", "f": "open", "ex": "đây", "zh": "这里", "tier": "high", "stop": false, "l1": false, "tip": "短 â 滑向 y（接近汉语“诶”）"}, {"k": "r_eo", "sk": "s_r_eo", "wk": "w_r_eo", "nk": "", "bp": 42, "cue": "eo", "nl": "", "l": "eo", "z": "rhyme", "f": "open", "ex": "mèo", "zh": "猫", "tier": "high", "stop": false, "l1": false, "tip": "大开口 e 滑向 o"}, {"k": "r_eeu", "sk": "s_r_eeu", "wk": "w_r_eeu", "nk": "", "bp": 44, "cue": "êu", "nl": "", "l": "êu", "z": "rhyme", "f": "open", "ex": "kêu", "zh": "叫/喊", "tier": "high", "stop": false, "l1": false, "tip": "收紧 ê 滑向 u"}, {"k": "r_iu", "sk": "s_r_iu", "wk": "w_r_iu", "nk": "", "bp": 45, "cue": "iu", "nl": "", "l": "iu", "z": "rhyme", "f": "open", "ex": "xíu", "zh": "一点点", "tier": "high", "stop": false, "l1": false, "tip": "i 滑向 u（接近汉语“优”）"}, {"k": "r_uwu", "sk": "s_r_uwu", "wk": "w_r_uwu", "nk": "", "bp": 45, "cue": "ưu", "nl": "", "l": "ưu", "z": "rhyme", "f": "open", "ex": "lưu", "zh": "保存", "tier": "mid", "stop": false, "l1": false, "tip": "ư（不撮圆）滑向 u"}, {"k": "r_oi", "sk": "s_r_oi", "wk": "w_r_oi", "nk": "", "bp": 37, "cue": "oi", "nl": "", "l": "oi", "z": "rhyme", "f": "open", "ex": "hỏi", "zh": "问/问声", "tier": "high", "stop": false, "l1": false, "tip": "大圆 o 滑向 i"}, {"k": "r_ooi", "sk": "s_r_ooi", "wk": "w_r_ooi", "nk": "", "bp": 37, "cue": "ôi", "nl": "", "l": "ôi", "z": "rhyme", "f": "open", "ex": "tôi", "zh": "我", "tier": "high", "stop": false, "l1": false, "tip": "小圆 ô 滑向 i"}, {"k": "r_owi", "sk": "s_r_owi", "wk": "w_r_owi", "nk": "", "bp": 38, "cue": "ơi", "nl": "", "l": "ơi", "z": "rhyme", "f": "open", "ex": "chơi", "zh": "玩", "tier": "high", "stop": false, "l1": false, "tip": "放松 ơ 滑向 i（chị ơi!）"}, {"k": "r_ui", "sk": "s_r_ui", "wk": "w_r_ui", "nk": "", "bp": 38, "cue": "ui", "nl": "", "l": "ui", "z": "rhyme", "f": "open", "ex": "vui", "zh": "开心", "tier": "high", "stop": false, "l1": false, "tip": "圆唇 u 滑向 i"}, {"k": "r_uwi", "sk": "s_r_uwi", "wk": "w_r_uwi", "nk": "", "bp": 38, "cue": "ưi", "nl": "", "l": "ưi", "z": "rhyme", "f": "open", "ex": "gửi", "zh": "寄/发送", "tier": "high", "stop": false, "l1": false, "tip": "笑口型 ư 滑向 i"}, {"k": "r_uooi", "sk": "s_r_uooi", "wk": "w_r_uooi", "nk": "", "bp": 83, "cue": "uôi", "nl": "", "l": "uôi", "z": "rhyme", "f": "open", "ex": "cuối", "zh": "最后/末", "tier": "high", "stop": false, "l1": false, "tip": "三元音：uô 滑向 i"}, {"k": "r_uowi", "sk": "s_r_uowi", "wk": "w_r_uowi", "nk": "", "bp": 80, "cue": "ươi", "nl": "", "l": "ươi", "z": "rhyme", "f": "open", "ex": "người", "zh": "人", "tier": "high", "stop": false, "l1": false, "tip": "高频三元音：ươ 滑向 i"}, {"k": "r_ieeu", "sk": "s_r_ieeu", "wk": "w_r_ieeu", "nk": "", "bp": 78, "cue": "iêu", "nl": "", "l": "iêu", "z": "rhyme", "f": "open", "ex": "nhiều", "zh": "多", "tier": "high", "stop": false, "l1": false, "tip": "高频三元音：iê 滑向 u"}, {"k": "r_yeeu", "sk": "s_r_yeeu", "wk": "w_r_yeeu", "nk": "", "bp": 78, "cue": "yêu", "nl": "", "l": "yêu", "z": "rhyme", "f": "open", "ex": "yêu thương", "zh": "喜爱", "tier": "high", "stop": false, "l1": false, "tip": "读音同 iêu，零声母写 yêu"}, {"k": "r_uowu", "sk": "s_r_uowu", "wk": "w_r_uowu", "nk": "", "bp": 81, "cue": "ươu", "nl": "", "l": "ươu", "z": "rhyme", "f": "open", "ex": "rượu", "zh": "酒", "tier": "mid", "stop": false, "l1": false, "tip": "三元音：ươ 滑向 u（河内 r 读 /z/）"}, {"k": "r_oa", "sk": "s_r_oa", "wk": "w_r_oa", "nk": "", "bp": 34, "cue": "oa", "nl": "", "l": "oa", "z": "rhyme", "f": "round", "ex": "hoa", "zh": "花", "tier": "high", "stop": false, "l1": false, "tip": "圆唇介音 o + a"}, {"k": "r_oe", "sk": "s_r_oe", "wk": "w_r_oe", "nk": "", "bp": 74, "cue": "oe", "nl": "", "l": "oe", "z": "rhyme", "f": "round", "ex": "khỏe", "zh": "健康/好", "tier": "high", "stop": false, "l1": false, "tip": "圆唇介音 o + e"}, {"k": "r_uee", "sk": "s_r_uee", "wk": "w_r_uee", "nk": "", "bp": 75, "cue": "uê", "nl": "", "l": "uê", "z": "rhyme", "f": "round", "ex": "quê", "zh": "家乡", "tier": "high", "stop": false, "l1": false, "tip": "介音 u + ê"}, {"k": "r_uy", "sk": "s_r_uy", "wk": "w_r_uy", "nk": "", "bp": 40, "cue": "uy", "nl": "", "l": "uy", "z": "rhyme", "f": "round", "ex": "quý", "zh": "贵重", "tier": "high", "stop": false, "l1": false, "tip": "介音 u + y"}, {"k": "r_uya", "sk": "s_r_uya", "wk": "w_r_uya", "nk": "", "bp": 92, "cue": "uya", "nl": "", "l": "uya", "z": "rhyme", "f": "round", "ex": "khuya", "zh": "深夜", "tier": "mid", "stop": false, "l1": false, "tip": "三元音 u+y+a"}, {"k": "r_oan", "sk": "s_r_oan", "wk": "w_r_oan", "nk": "", "bp": 88, "cue": "oan", "nl": "", "l": "oan", "z": "rhyme", "f": "round", "ex": "ngoan", "zh": "乖", "tier": "mid", "stop": false, "l1": false, "tip": "oa + -n"}, {"k": "r_oat", "sk": "s_r_oat", "wk": "w_r_oat", "nk": "", "bp": 90, "cue": "oát", "nl": "", "l": "oat", "z": "rhyme", "f": "round", "ex": "thoát", "zh": "逃脱", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 oát"}, {"k": "r_oawn", "sk": "s_r_oawn", "wk": "w_r_oawn", "nk": "", "bp": 96, "cue": "oăn", "nl": "", "l": "oăn", "z": "rhyme", "f": "round", "ex": "xoăn", "zh": "卷(发)", "tier": "mid", "stop": false, "l1": false, "tip": "oă + -n"}, {"k": "r_oawt", "sk": "s_r_oawt", "wk": "w_r_oawt", "nk": "", "bp": 96, "cue": "oắt", "nl": "", "l": "oăt", "z": "rhyme", "f": "round", "ex": "thoắt", "zh": "倏地", "tier": "rare", "stop": true, "l1": false, "tip": "塞音尾配锐声 oắt（少见）"}, {"k": "r_oen", "sk": "s_r_oen", "wk": "w_r_oen", "nk": "", "bp": 98, "cue": "oen", "nl": "", "l": "oen", "z": "rhyme", "f": "round", "ex": "quen", "zh": "熟悉", "tier": "high", "stop": false, "l1": false, "tip": "oe + -n（搭配 q 常写 quen）"}, {"k": "r_oet", "sk": "s_r_oet", "wk": "w_r_oet", "nk": "", "bp": 98, "cue": "oét", "nl": "", "l": "oet", "z": "rhyme", "f": "round", "ex": "quét", "zh": "扫(地)", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 oét"}, {"k": "r_uaan", "sk": "s_r_uaan", "wk": "w_r_uaan", "nk": "", "bp": 86, "cue": "uân", "nl": "", "l": "uân", "z": "rhyme", "f": "round", "ex": "xuân", "zh": "春天", "tier": "high", "stop": false, "l1": false, "tip": "uâ + -n"}, {"k": "r_uaat", "sk": "s_r_uaat", "wk": "w_r_uaat", "nk": "", "bp": 86, "cue": "uất", "nl": "", "l": "uât", "z": "rhyme", "f": "round", "ex": "luật", "zh": "法律", "tier": "high", "stop": true, "l1": false, "tip": "塞音尾配锐声 uất"}, {"k": "r_uyn", "sk": "s_r_uyn", "wk": "w_r_uyn", "nk": "", "bp": 92, "cue": "uyn", "nl": "", "l": "uyn", "z": "rhyme", "f": "round", "ex": "tuyn", "zh": "薄纱", "tier": "rare", "stop": false, "l1": false, "tip": "少见，了解即可"}, {"k": "r_uyt", "sk": "s_r_uyt", "wk": "w_r_uyt", "nk": "", "bp": 92, "cue": "uýt", "nl": "", "l": "uyt", "z": "rhyme", "f": "round", "ex": "buýt", "zh": "公交车", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 uýt（xe buýt）"}, {"k": "r_uyeen", "sk": "s_r_uyeen", "wk": "w_r_uyeen", "nk": "", "bp": 94, "cue": "uyên", "nl": "", "l": "uyên", "z": "rhyme", "f": "round", "ex": "chuyện", "zh": "故事/事", "tier": "high", "stop": false, "l1": false, "tip": "高频！nói chuyện 聊天"}, {"k": "r_uyeet", "sk": "s_r_uyeet", "wk": "w_r_uyeet", "nk": "", "bp": 94, "cue": "uyết", "nl": "", "l": "uyết", "z": "rhyme", "f": "round", "ex": "tuyết", "zh": "雪", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 uyết"}, {"k": "r_oam", "sk": "s_r_oam", "wk": "w_r_oam", "nk": "", "bp": 89, "cue": "oam", "nl": "", "l": "oam", "z": "rhyme", "f": "round", "ex": "ngoạm", "zh": "猛咬", "tier": "rare", "stop": false, "l1": false, "tip": "极冷门，了解即可"}, {"k": "r_oawm", "sk": "s_r_oawm", "wk": "w_r_oawm", "nk": "", "bp": 96, "cue": "oăm", "nl": "", "l": "oăm", "z": "rhyme", "f": "round", "ex": "ngoằm", "zh": "勾住", "tier": "rare", "stop": false, "l1": false, "tip": "极冷门，了解即可"}, {"k": "r_oap", "sk": "s_r_oap", "wk": "w_r_oap", "nk": "", "bp": 90, "cue": "oáp", "nl": "", "l": "oap", "z": "rhyme", "f": "round", "ex": "ngoáp", "zh": "打哈欠", "tier": "rare", "stop": true, "l1": false, "tip": "塞音尾配锐声 oáp（少见）"}, {"k": "r_oang", "sk": "s_r_oang", "wk": "w_r_oang", "nk": "", "bp": 89, "cue": "oang", "nl": "", "l": "oang", "z": "rhyme", "f": "round", "ex": "hoàng", "zh": "黄/皇", "tier": "high", "stop": false, "l1": false, "tip": "oa + 后鼻音 -ng"}, {"k": "r_oac", "sk": "s_r_oac", "wk": "w_r_oac", "nk": "", "bp": 88, "cue": "oác", "nl": "", "l": "oac", "z": "rhyme", "f": "round", "ex": "khoác", "zh": "披/外套", "tier": "mid", "stop": true, "l1": false, "tip": "塞音尾配锐声 oác"}, {"k": "r_oawng", "sk": "s_r_oawng", "wk": "w_r_oawng", "nk": "", "bp": 96, "cue": "oăng", "nl": "", "l": "oăng", "z": "rhyme", "f": "round", "ex": "hoăng", "zh": "少见", "tier": "rare", "stop": false, "l1": false, "tip": "极冷门，了解即可"}, {"k": "r_oawc", "sk": "s_r_oawc", "wk": "w_r_oawc", "nk": "", "bp": 96, "cue": "oắc", "nl": "", "l": "oăc", "z": "rhyme", "f": "round", "ex": "ngoặc", "zh": "括号", "tier": "rare", "stop": true, "l1": false, "tip": "塞音尾配锐声 oắc（少见）"}, {"k": "r_oanh", "sk": "s_r_oanh", "wk": "w_r_oanh", "nk": "", "bp": 89, "cue": "oanh", "nl": "", "l": "oanh", "z": "rhyme", "f": "round", "ex": "doanh", "zh": "营业", "tier": "high", "stop": false, "l1": false, "tip": "高频！doanh nghiệp 企业"}, {"k": "r_oach", "sk": "s_r_oach", "wk": "w_r_oach", "nk": "", "bp": 88, "cue": "oách", "nl": "", "l": "oach", "z": "rhyme", "f": "round", "ex": "hoạch", "zh": "计划", "tier": "high", "stop": true, "l1": false, "tip": "高频！塞音尾 oách（kế hoạch 计划）"}, {"k": "r_uynh", "sk": "s_r_uynh", "wk": "w_r_uynh", "nk": "", "bp": 92, "cue": "uynh", "nl": "", "l": "uynh", "z": "rhyme", "f": "round", "ex": "huynh", "zh": "兄长", "tier": "rare", "stop": false, "l1": false, "tip": "少见（huynh đệ 兄弟）"}, {"k": "r_uych", "sk": "s_r_uych", "wk": "w_r_uych", "nk": "", "bp": 92, "cue": "uých", "nl": "", "l": "uych", "z": "rhyme", "f": "round", "ex": "huých", "zh": "轻肘碰", "tier": "rare", "stop": true, "l1": false, "tip": "塞音尾配锐声 uých（少见）"}, {"k": "r_oai", "sk": "s_r_oai", "wk": "w_r_oai", "nk": "", "bp": 88, "cue": "oai", "nl": "", "l": "oai", "z": "rhyme", "f": "round", "ex": "xoài", "zh": "芒果", "tier": "high", "stop": false, "l1": false, "tip": "高频！o+a+i"}, {"k": "r_oay", "sk": "s_r_oay", "wk": "w_r_oay", "nk": "", "bp": 90, "cue": "oay", "nl": "", "l": "oay", "z": "rhyme", "f": "round", "ex": "xoay", "zh": "旋转", "tier": "mid", "stop": false, "l1": false, "tip": "o+a+y（比 oai 短）"}, {"k": "r_uaay", "sk": "s_r_uaay", "wk": "w_r_uaay", "nk": "", "bp": 3, "cue": "uây", "nl": "", "l": "uây", "z": "rhyme", "f": "round", "ex": "khuấy", "zh": "搅拌", "tier": "mid", "stop": false, "l1": false, "tip": "u+â+y"}, {"k": "r_ooong", "sk": "s_r_ooong", "wk": "w_r_ooong", "nk": "", "bp": 99, "cue": "oong", "nl": "", "l": "oong", "z": "rhyme", "f": "round", "ex": "xoong", "zh": "锅", "tier": "rare", "stop": false, "l1": false, "tip": "外来词特例双 o，极少见"}, {"k": "r_oooc", "sk": "s_r_oooc", "wk": "w_r_oooc", "nk": "", "bp": 99, "cue": "oóc", "nl": "", "l": "ooc", "z": "rhyme", "f": "round", "ex": "boóc", "zh": "驳船/短裤", "tier": "rare", "stop": true, "l1": false, "tip": "外来词双 o，极少见"}, {"k": "r_uow", "sk": "s_r_uow", "wk": "w_r_uow", "nk": "", "bp": 32, "cue": "uơ", "nl": "", "l": "uơ", "z": "rhyme", "f": "round", "ex": "huơ", "zh": "挥舞", "tier": "rare", "stop": false, "l1": false, "tip": "少见双元音"}, {"k": "r_ueenh", "sk": "s_r_ueenh", "wk": "w_r_ueenh", "nk": "", "bp": 99, "cue": "uênh", "nl": "", "l": "uênh", "z": "rhyme", "f": "round", "ex": "khuênh", "zh": "少见", "tier": "rare", "stop": false, "l1": false, "tip": "极冷门，了解即可"}, {"k": "r_ueech", "sk": "s_r_ueech", "wk": "w_r_ueech", "nk": "", "bp": 99, "cue": "uếch", "nl": "", "l": "uêch", "z": "rhyme", "f": "round", "ex": "khuếch", "zh": "扩大", "tier": "rare", "stop": true, "l1": false, "tip": "塞音尾配锐声 uếch（少见）"}, {"k": "r_uaang", "sk": "s_r_uaang", "wk": "w_r_uaang", "nk": "", "bp": 86, "cue": "uâng", "nl": "", "l": "uâng", "z": "rhyme", "f": "round", "ex": "khuâng", "zh": "怅然", "tier": "rare", "stop": false, "l1": false, "tip": "极冷门（bâng khuâng）"}, {"k": "r_uyp", "sk": "s_r_uyp", "wk": "w_r_uyp", "nk": "", "bp": 92, "cue": "uýp", "nl": "", "l": "uyp", "z": "rhyme", "f": "round", "ex": "tuýp", "zh": "一支(牙膏)", "tier": "rare", "stop": true, "l1": false, "tip": "外来词，塞音尾配锐声 uýp"}];
+const AUDIO = {"s_l_a": "./audio/d9/d9019fafc2343767.mp3", "s_l_aw": "./audio/5e/5eb10fe6ed6554e5.mp3", "s_l_aa": "./audio/83/83d59f485cb5c991.mp3", "s_l_b": "./audio/ab/ab894fca9b2ceda4.mp3", "s_l_c": "./audio/07/07af7eb13cc78af1.mp3", "s_l_d": "./audio/f2/f2028144a42f40ce.mp3", "s_l_dd": "./audio/94/94d0f995a0c49a8f.mp3", "s_l_e": "./audio/4a/4af5fe98a09c85fa.mp3", "s_l_ee": "./audio/ac/ac4850ddc88a8899.mp3", "s_l_g": "./audio/ba/baf58e17ff6b6136.mp3", "s_l_h": "./audio/d4/d4ea81e0c44d4168.mp3", "s_l_i": "./audio/f0/f0ba4e6909f33839.mp3", "s_l_k": "./audio/9e/9e53abdca9bbb2b4.mp3", "s_l_l": "./audio/31/310219d2f221f17b.mp3", "s_l_m": "./audio/26/26e68e4f5ecff1f4.mp3", "s_l_n": "./audio/c6/c6126ee4c0d6fe9c.mp3", "s_l_o": "./audio/2a/2ad4f6328ed8c4cc.mp3", "s_l_oo": "./audio/ae/aec0359968b3536e.mp3", "s_l_ow": "./audio/a8/a89e74154440c555.mp3", "s_l_p": "./audio/3e/3e4873147007658c.mp3", "s_l_q": "./audio/b5/b55c9f5e550f573f.mp3", "s_l_r": "./audio/86/8638d2ea2a963726.mp3", "s_l_s": "./audio/0c/0c3b5ff835817144.mp3", "s_l_t": "./audio/7b/7b1b2dbf649f0c8f.mp3", "s_l_u": "./audio/aa/aadde47956a89db0.mp3", "s_l_uw": "./audio/49/49891d9daea41d65.mp3", "s_l_v": "./audio/d8/d8beeff8cc600ff0.mp3", "s_l_x": "./audio/da/da143a759ef48123.mp3", "s_l_y": "./audio/f0/f0ba4e6909f33839.mp3", "n_l_aw": "./audio/5e/5eb10fe6ed6554e5.mp3", "n_l_aa": "./audio/83/83d59f485cb5c991.mp3", "n_l_i": "./audio/1c/1c1a54b12a98716d.mp3", "n_l_y": "./audio/3f/3f5dd8c2b96c951a.mp3", "n_l_b": "./audio/63/6363c113a7f5cf2a.mp3", "n_l_c": "./audio/e5/e52a0c18e517392d.mp3", "n_l_d": "./audio/3e/3e38765994878c7c.mp3", "n_l_dd": "./audio/4a/4ad14e21e7ffd52b.mp3", "n_l_g": "./audio/44/446b10ea48685da0.mp3", "n_l_h": "./audio/18/18b51389a6c9733c.mp3", "n_l_k": "./audio/9e/9e53abdca9bbb2b4.mp3", "n_l_l": "./audio/de/de36e1f8d12d947b.mp3", "n_l_m": "./audio/79/7903b0d4c903830f.mp3", "n_l_n": "./audio/cd/cd4e47471b9ae4b5.mp3", "n_l_p": "./audio/a6/a6b675c56a025420.mp3", "n_l_q": "./audio/f5/f5642246dac49f5e.mp3", "n_l_r": "./audio/69/69910dca63d7f278.mp3", "n_l_s": "./audio/a5/a5d40cea0be3f854.mp3", "n_l_t": "./audio/a6/a6080c18f01374e9.mp3", "n_l_v": "./audio/65/651908566d9311c0.mp3", "n_l_x": "./audio/fa/fa4e8ff475a170ae.mp3", "s_g_ch": "./audio/1d/1d95673a4471eed3.mp3", "s_g_gh": "./audio/ba/baf58e17ff6b6136.mp3", "s_g_gi": "./audio/85/85b33af242243054.mp3", "s_g_ng": "./audio/8f/8f5224532694155b.mp3", "s_g_nh": "./audio/f0/f0967de98e3a4a9a.mp3", "s_g_kh": "./audio/69/6911147fc3625371.mp3", "s_g_ph": "./audio/3e/3e27edd1971e4f1b.mp3", "s_g_qu": "./audio/4c/4cc53784d64e2034.mp3", "s_g_th": "./audio/b9/b96e4c66d195e132.mp3", "s_g_tr": "./audio/db/db7a16e9f0a89c5c.mp3", "s_g_ngh": "./audio/8f/8f5224532694155b.mp3", "w_l_a": "./audio/a1/a16d675c7425e910.mp3", "w_l_aw": "./audio/6c/6c83c31533cf69a4.mp3", "w_l_aa": "./audio/87/87d455b47c9ffb19.mp3", "w_l_b": "./audio/a1/a16d675c7425e910.mp3", "w_l_c": "./audio/9e/9e53abdca9bbb2b4.mp3", "w_l_d": "./audio/2e/2e0464a73fc36a9f.mp3", "w_l_dd": "./audio/5a/5a0a62dfd68c168b.mp3", "w_l_e": "./audio/85/858e99c7c985e9b6.mp3", "w_l_ee": "./audio/40/402f8a71987fd16c.mp3", "w_l_g": "./audio/6a/6a84922e5c51606d.mp3", "w_l_h": "./audio/2e/2ee4b16447bc23b7.mp3", "w_l_i": "./audio/5a/5a0a62dfd68c168b.mp3", "w_l_k": "./audio/61/6141b7b78bc32bb3.mp3", "w_l_l": "./audio/40/402f8a71987fd16c.mp3", "w_l_m": "./audio/3f/3fa161a26a746fd9.mp3", "w_l_n": "./audio/ad/ad132fd13e244d18.mp3", "w_l_o": "./audio/32/32b554aa05513b08.mp3", "w_l_oo": "./audio/53/533bc536189d5447.mp3", "w_l_ow": "./audio/07/07af7eb13cc78af1.mp3", "w_l_p": "./audio/be/beb6bde13851aaba.mp3", "w_l_q": "./audio/dd/dd5ed1367bdf5b43.mp3", "w_l_r": "./audio/f4/f4c99688ca86babb.mp3", "w_l_s": "./audio/78/785367d60f1769a7.mp3", "w_l_t": "./audio/da/dadf9cc84c7bbd32.mp3", "w_l_u": "./audio/34/341bd76b4ada75d0.mp3", "w_l_uw": "./audio/bd/bd74dc564a899533.mp3", "w_l_v": "./audio/a9/a9847ed5ad198e53.mp3", "w_l_x": "./audio/85/858e99c7c985e9b6.mp3", "w_l_y": "./audio/53/53642a290d3ec51e.mp3", "w_g_ch": "./audio/55/55937aee03e37a89.mp3", "w_g_gh": "./audio/4c/4c6fd28aa7ca289d.mp3", "w_g_gi": "./audio/35/358bcf39ff4fd744.mp3", "w_g_ng": "./audio/78/78ce11b6b0beba76.mp3", "w_g_nh": "./audio/05/05c1c9bc6d8e0267.mp3", "w_g_kh": "./audio/c4/c487eaac467db9f2.mp3", "w_g_ph": "./audio/33/33335420165011bb.mp3", "w_g_qu": "./audio/dd/dd5ed1367bdf5b43.mp3", "w_g_th": "./audio/b7/b7d2adffb47e95e9.mp3", "w_g_tr": "./audio/d7/d744457c1b82016f.mp3", "w_g_ngh": "./audio/56/5619575ce37759c9.mp3", "s_r_ia": "./audio/56/56b2557ceeb0f47e.mp3", "w_r_ia": "./audio/72/72df2ba6ad3cd21d.mp3", "s_r_ua": "./audio/bb/bbe42443299ab115.mp3", "w_r_ua": "./audio/69/694dea924eb7d6fe.mp3", "s_r_uwa": "./audio/69/691dc38ce76f04fb.mp3", "w_r_uwa": "./audio/c2/c2834a5378c97367.mp3", "s_r_an": "./audio/44/447a63bb78ff5579.mp3", "w_r_an": "./audio/f3/f39e181f895dc2e5.mp3", "s_r_at": "./audio/34/34150bbea870310b.mp3", "w_r_at": "./audio/52/52b1bc35d7c3cadf.mp3", "s_r_am": "./audio/7b/7b58d018ced9f9bf.mp3", "w_r_am": "./audio/4c/4cc20c87753cc9b5.mp3", "s_r_ap": "./audio/3b/3b39bbfbf539613d.mp3", "w_r_ap": "./audio/70/707a18948bfe48b1.mp3", "s_r_ang": "./audio/51/51b47b3da1de2847.mp3", "w_r_ang": "./audio/9a/9adb04aa0ad84768.mp3", "s_r_ac": "./audio/c3/c3375ef9e7b7925b.mp3", "w_r_ac": "./audio/70/705631c65675a80d.mp3", "s_r_anh": "./audio/2f/2ff5a8992a0b70fb.mp3", "w_r_anh": "./audio/3e/3e110d645ae13c88.mp3", "s_r_ach": "./audio/59/59d9734059f2ef6a.mp3", "w_r_ach": "./audio/5b/5bdd407517eeb577.mp3", "s_r_ai": "./audio/39/3942b07924eda047.mp3", "w_r_ai": "./audio/fc/fcdd993d981831e2.mp3", "s_r_ay": "./audio/56/5684b5090eec17e3.mp3", "w_r_ay": "./audio/82/827a13c62984c99a.mp3", "s_r_ao": "./audio/01/01f7410aac46fd7a.mp3", "w_r_ao": "./audio/b3/b3481e0d3cfc48ca.mp3", "s_r_au": "./audio/b1/b17829f2cbf1d0a9.mp3", "w_r_au": "./audio/7b/7b0ec9578b120966.mp3", "s_r_awn": "./audio/6c/6c83c31533cf69a4.mp3", "w_r_awn": "./audio/ac/ac96434ee0d81004.mp3", "s_r_awt": "./audio/2e/2e15ca7891e46aed.mp3", "w_r_awt": "./audio/84/844c43e84147acd9.mp3", "s_r_aan": "./audio/b3/b3fc5e6e3cf4fcaa.mp3", "w_r_aan": "./audio/b4/b4d13b0981b1c934.mp3", "s_r_aat": "./audio/9b/9b9c1311caf78e6c.mp3", "w_r_aat": "./audio/15/150f36a367c40a90.mp3", "s_r_en": "./audio/be/be303dfd1fc5f645.mp3", "w_r_en": "./audio/de/de1ed0847bfda8f6.mp3", "s_r_et": "./audio/23/23f9f25273c8c676.mp3", "w_r_et": "./audio/ea/ea14235f3a829ed5.mp3", "s_r_een": "./audio/43/4369c9ce89c07f2c.mp3", "w_r_een": "./audio/5a/5a496c8319b1e0f6.mp3", "s_r_eet": "./audio/88/886bf950aa3156b8.mp3", "w_r_eet": "./audio/91/91bbc483671c096e.mp3", "s_r_in": "./audio/4a/4a3075d092fc8fb6.mp3", "w_r_in": "./audio/ee/eefef8c69a896e3b.mp3", "s_r_it": "./audio/b3/b3406f9d7fd78b67.mp3", "w_r_it": "./audio/87/8731cb4fad5ce561.mp3", "s_r_on": "./audio/0d/0d11763fbb4c305f.mp3", "w_r_on": "./audio/b6/b6800d18f4332022.mp3", "s_r_ot": "./audio/cf/cf43b44e8b915d59.mp3", "w_r_ot": "./audio/75/755a382e5144e3a2.mp3", "s_r_oon": "./audio/97/976be61144f808b7.mp3", "w_r_oon": "./audio/a1/a1e26e07b04ddae2.mp3", "s_r_oot": "./audio/d5/d525607024158333.mp3", "w_r_oot": "./audio/08/08b39ff79c4f5dc7.mp3", "s_r_own": "./audio/05/058e8f2f95865495.mp3", "w_r_own": "./audio/cd/cd1b38babc534a9e.mp3", "s_r_owt": "./audio/8d/8de5891939bcd57c.mp3", "w_r_owt": "./audio/9f/9f1d3c2ad74fbe4b.mp3", "s_r_un": "./audio/d8/d8b25cd666586ffe.mp3", "w_r_un": "./audio/82/8284b060e4f7bb41.mp3", "s_r_ut": "./audio/75/75a4aacfcd5d9931.mp3", "w_r_ut": "./audio/86/865bca3bad877aee.mp3", "s_r_uwt": "./audio/3a/3a00d1ac4324c28a.mp3", "w_r_uwt": "./audio/6f/6fe9c428e1e02c35.mp3", "s_r_ieen": "./audio/4b/4b5c30e17bfcf401.mp3", "w_r_ieen": "./audio/45/45a4b095b684cbdb.mp3", "s_r_ieet": "./audio/f1/f10829f8ebfffbe6.mp3", "w_r_ieet": "./audio/67/6746ee4072d14cce.mp3", "s_r_yeen": "./audio/1e/1e7025b343ff1486.mp3", "w_r_yeen": "./audio/5d/5d899d090d9f15eb.mp3", "s_r_yeet": "./audio/e3/e33903be171c3496.mp3", "w_r_yeet": "./audio/af/afabaa6a82d23a8d.mp3", "s_r_uoon": "./audio/22/22072ff6165624f9.mp3", "w_r_uoon": "./audio/2c/2c8725307d410ed4.mp3", "s_r_uoot": "./audio/7f/7fca05a2a1bd8cce.mp3", "w_r_uoot": "./audio/df/dfee79dad76299ed.mp3", "s_r_uown": "./audio/b2/b27323f813d8a60f.mp3", "w_r_uown": "./audio/da/da991cb7afad4c4b.mp3", "s_r_uowt": "./audio/62/620a2f4e535b9677.mp3", "w_r_uowt": "./audio/e7/e7a7cfca753c3988.mp3", "s_r_awm": "./audio/8f/8faf81e7690f24af.mp3", "w_r_awm": "./audio/0a/0a9e777f1ce8b176.mp3", "s_r_awp": "./audio/da/da960469fffa95e0.mp3", "w_r_awp": "./audio/76/7606ba173e6b8f1d.mp3", "s_r_aam": "./audio/e0/e08bae3e5e79c465.mp3", "w_r_aam": "./audio/d7/d71020ce9d9753f0.mp3", "s_r_aap": "./audio/e6/e69b19dfeee1cea9.mp3", "w_r_aap": "./audio/31/314a9b1f68576afd.mp3", "s_r_em": "./audio/fc/fce5bd4416340458.mp3", "w_r_em": "./audio/e2/e2aa34e798d9a9ad.mp3", "s_r_ep": "./audio/58/58a51a9c2b8566b0.mp3", "w_r_ep": "./audio/99/99517814344d24e6.mp3", "s_r_eem": "./audio/62/6289e01e70748a50.mp3", "w_r_eem": "./audio/f1/f132e1e8620e4938.mp3", "s_r_eep": "./audio/74/7464a48b0a3ba9d1.mp3", "w_r_eep": "./audio/6b/6bbd267141e4049a.mp3", "s_r_im": "./audio/9b/9b11140c702af0f1.mp3", "w_r_im": "./audio/32/3274e36989e0680c.mp3", "s_r_ip": "./audio/f6/f6ab93370ef87663.mp3", "w_r_ip": "./audio/bc/bc1cf9e9e9a5115c.mp3", "s_r_om": "./audio/6e/6ebbff48a11efdac.mp3", "w_r_om": "./audio/3f/3f99c732b7feb0fd.mp3", "s_r_op": "./audio/70/703275d464ebf730.mp3", "w_r_op": "./audio/7f/7ff08eaf280cfab0.mp3", "s_r_oom": "./audio/4a/4a475986039ef4e5.mp3", "w_r_oom": "./audio/fd/fd21f16274d2b3bb.mp3", "s_r_oop": "./audio/be/becacd6c70aa860f.mp3", "w_r_oop": "./audio/63/63b7d696325831e7.mp3", "s_r_owm": "./audio/36/36ebe7e6d08de658.mp3", "w_r_owm": "./audio/44/44ff5068b1c5a137.mp3", "s_r_owp": "./audio/3b/3b3f342664fc8d82.mp3", "w_r_owp": "./audio/86/86fca9a08ad8fb26.mp3", "s_r_um": "./audio/c3/c341b6ae66feb7af.mp3", "w_r_um": "./audio/eb/ebba03ad88ca6d83.mp3", "s_r_up": "./audio/ac/ac0ee2dfe67050fd.mp3", "w_r_up": "./audio/c2/c2520cbfa3569d11.mp3", "s_r_uoom": "./audio/24/24d95ee265d8cb85.mp3", "w_r_uoom": "./audio/d5/d5294e99dbb0a04e.mp3", "s_r_uowm": "./audio/cc/ccd19b32f2ecf510.mp3", "w_r_uowm": "./audio/42/42f073b70c7deb73.mp3", "s_r_uowp": "./audio/2c/2c9e1741424753e6.mp3", "w_r_uowp": "./audio/e5/e56d9f54a861adf6.mp3", "s_r_ieem": "./audio/bf/bf2c65356b1b400a.mp3", "w_r_ieem": "./audio/7a/7a4a4d042290cb7e.mp3", "s_r_ieep": "./audio/58/581b9307a576cec7.mp3", "w_r_ieep": "./audio/00/00992adae736301a.mp3", "s_r_yeem": "./audio/9d/9df1c2d0df6bce95.mp3", "w_r_yeem": "./audio/c3/c32aab6a4dbca637.mp3", "s_r_awng": "./audio/07/0716babcdb58e806.mp3", "w_r_awng": "./audio/5e/5e46eb304e25e261.mp3", "s_r_awc": "./audio/a6/a611323278740e01.mp3", "w_r_awc": "./audio/1e/1eb6ce5fcc0a2f04.mp3", "s_r_aang": "./audio/34/3437fda92b0254fa.mp3", "w_r_aang": "./audio/81/8104a9351a951a0d.mp3", "s_r_aac": "./audio/f9/f9df502651617c55.mp3", "w_r_aac": "./audio/04/049eaf56f14f523b.mp3", "s_r_eng": "./audio/b9/b971c53719f11b7c.mp3", "w_r_eng": "./audio/d3/d3272b08668468e5.mp3", "s_r_ec": "./audio/57/57451f71140127ce.mp3", "w_r_ec": "./audio/df/dfa3c130aa69b531.mp3", "s_r_ong": "./audio/b9/b97b0c83aeb4b39d.mp3", "w_r_ong": "./audio/57/5765cbc18956ae4a.mp3", "s_r_oc": "./audio/db/db022c1a3f2cc498.mp3", "w_r_oc": "./audio/02/02377b718ecef705.mp3", "s_r_oong": "./audio/1a/1ada7a84978dc977.mp3", "w_r_oong": "./audio/a6/a61b70e0a0f2955e.mp3", "s_r_ooc": "./audio/e8/e8e25c0822f626a1.mp3", "w_r_ooc": "./audio/39/39a8374c28b3be9d.mp3", "s_r_ung": "./audio/6c/6cdd531b950af0bf.mp3", "w_r_ung": "./audio/e7/e741d6d225c907a7.mp3", "s_r_uc": "./audio/f2/f23419e70d466409.mp3", "w_r_uc": "./audio/80/80854300b513b270.mp3", "s_r_uwng": "./audio/99/99b45c6fa057c28d.mp3", "w_r_uwng": "./audio/67/67cf140df0cadf56.mp3", "s_r_uwc": "./audio/c9/c9405c3c5f9fe62b.mp3", "w_r_uwc": "./audio/d0/d03028bb441f2716.mp3", "s_r_ieeng": "./audio/ac/ac22415a791c6b0c.mp3", "w_r_ieeng": "./audio/ff/ff33bf4e92e3dab6.mp3", "s_r_ieec": "./audio/a1/a15eadcc791174b5.mp3", "w_r_ieec": "./audio/d8/d800e37b2bfc1767.mp3", "s_r_yeeng": "./audio/b0/b0434d52d0c14567.mp3", "w_r_yeeng": "./audio/96/96d90c6eadc78dd1.mp3", "s_r_uoong": "./audio/2d/2dc56f438bbbab65.mp3", "w_r_uoong": "./audio/14/1402bf51af1d16b8.mp3", "s_r_uooc": "./audio/83/834db566998cc329.mp3", "w_r_uooc": "./audio/bd/bdff8c3883ed3057.mp3", "s_r_uowng": "./audio/e8/e8bd11659da1a3fb.mp3", "w_r_uowng": "./audio/eb/eb6c7c686824d298.mp3", "s_r_uowc": "./audio/69/6922f5fceeb1bbef.mp3", "w_r_uowc": "./audio/15/15086faef7734a33.mp3", "s_r_eenh": "./audio/59/5940b53129e461ac.mp3", "w_r_eenh": "./audio/63/63b3cbc24a4890c4.mp3", "s_r_eech": "./audio/24/249e1293479ac53a.mp3", "w_r_eech": "./audio/10/1086bf157ea9bc18.mp3", "s_r_inh": "./audio/02/02e1f4962d26d162.mp3", "w_r_inh": "./audio/ac/ac06a9d1c5fa4342.mp3", "s_r_ich": "./audio/61/61dbe04e27242435.mp3", "w_r_ich": "./audio/35/35be2e7f3dedeacc.mp3", "s_r_aau": "./audio/7a/7aea6cf358af1b38.mp3", "w_r_aau": "./audio/54/544a4f74d2c0baba.mp3", "s_r_aay": "./audio/6d/6d5e6f7f9e423cf4.mp3", "w_r_aay": "./audio/4a/4ad7861489f0560d.mp3", "s_r_eo": "./audio/35/358772f8ce0fd6f7.mp3", "w_r_eo": "./audio/f1/f160f0a40f0b4d75.mp3", "s_r_eeu": "./audio/1e/1e8d11b60f0a7a77.mp3", "w_r_eeu": "./audio/cb/cb94276e0f848cf9.mp3", "s_r_iu": "./audio/b6/b6e91962ffc64a8c.mp3", "w_r_iu": "./audio/44/44ba64f6014a3ef7.mp3", "s_r_uwu": "./audio/c2/c263ae6a456c1c37.mp3", "w_r_uwu": "./audio/51/51937aadd4608e55.mp3", "s_r_oi": "./audio/bb/bb484e833a8bbf6c.mp3", "w_r_oi": "./audio/27/27038b9c0527787b.mp3", "s_r_ooi": "./audio/83/8397dc363eb89d3d.mp3", "w_r_ooi": "./audio/e2/e2f92f946a673c6e.mp3", "s_r_owi": "./audio/8d/8dce55cd3ce87eb8.mp3", "w_r_owi": "./audio/59/59e7ccbd5257f277.mp3", "s_r_ui": "./audio/74/7445cc215f5eae24.mp3", "w_r_ui": "./audio/ed/ed0071cbc192824f.mp3", "s_r_uwi": "./audio/cc/cc02dcbf51c6857e.mp3", "w_r_uwi": "./audio/13/136120433fc2d5d3.mp3", "s_r_uooi": "./audio/59/5905a3b53427a9ea.mp3", "w_r_uooi": "./audio/d2/d26e1302c5bbba0a.mp3", "s_r_uowi": "./audio/c9/c9e4f901304cf789.mp3", "w_r_uowi": "./audio/bc/bc3e27339225b4b0.mp3", "s_r_ieeu": "./audio/88/8848bc9f97971121.mp3", "w_r_ieeu": "./audio/f4/f47f71b1be3d1977.mp3", "s_r_yeeu": "./audio/0a/0a0e18855ff99483.mp3", "w_r_yeeu": "./audio/e8/e8fb78dec0714640.mp3", "s_r_uowu": "./audio/ce/cedf7bd6d70ce45c.mp3", "w_r_uowu": "./audio/47/473dd199f0fd586c.mp3", "s_r_oa": "./audio/e7/e7c1a701b590ee96.mp3", "w_r_oa": "./audio/6e/6ed4b2534263530e.mp3", "s_r_oe": "./audio/3d/3d4b4b3658500906.mp3", "w_r_oe": "./audio/6d/6d6efec1fd252fee.mp3", "s_r_uee": "./audio/0e/0e52963ab303f0eb.mp3", "w_r_uee": "./audio/dd/dd5ed1367bdf5b43.mp3", "s_r_uy": "./audio/ce/ce28f38ce3d8835f.mp3", "w_r_uy": "./audio/7b/7bb3d8c2f4983405.mp3", "s_r_uya": "./audio/13/13a6da9fe99a96b5.mp3", "w_r_uya": "./audio/34/34fc55b4348711b6.mp3", "s_r_oan": "./audio/b8/b84bd2c9102b445c.mp3", "w_r_oan": "./audio/d9/d952d844065d26c2.mp3", "s_r_oat": "./audio/dd/dd0f25275aaff225.mp3", "w_r_oat": "./audio/d2/d205784e034e089e.mp3", "s_r_oawn": "./audio/67/67da22e3a363179b.mp3", "w_r_oawn": "./audio/d2/d2773366afedfe24.mp3", "s_r_oawt": "./audio/d1/d1488c2c48ef5546.mp3", "w_r_oawt": "./audio/5c/5ced08c756cacdfe.mp3", "s_r_oen": "./audio/9a/9ae9ee02e304b2f9.mp3", "w_r_oen": "./audio/78/7887f0508f840330.mp3", "s_r_oet": "./audio/41/4140add6f5e6d068.mp3", "w_r_oet": "./audio/74/74010877a2348722.mp3", "s_r_uaan": "./audio/ac/ac87f50e4a841560.mp3", "w_r_uaan": "./audio/a3/a32e4ab960ebe10a.mp3", "s_r_uaat": "./audio/66/66aba7e95e056bd2.mp3", "w_r_uaat": "./audio/bc/bc21681a431e215f.mp3", "s_r_uyn": "./audio/23/236a1f6d5a8e3ed2.mp3", "w_r_uyn": "./audio/78/780dfbd2d640a255.mp3", "s_r_uyt": "./audio/ef/ef6927bed8567dd1.mp3", "w_r_uyt": "./audio/6e/6e754e7971db8278.mp3", "s_r_uyeen": "./audio/0b/0b7629a0759f2954.mp3", "w_r_uyeen": "./audio/f7/f77994c79b4ace29.mp3", "s_r_uyeet": "./audio/20/2008349820ef41a3.mp3", "w_r_uyeet": "./audio/d7/d78229d060de3d76.mp3", "s_r_oam": "./audio/97/978b434e6217beff.mp3", "w_r_oam": "./audio/6d/6dc8a2eed08b10f4.mp3", "s_r_oawm": "./audio/a9/a98c888322c9e71e.mp3", "w_r_oawm": "./audio/ac/ac8cead2ed6bd875.mp3", "s_r_oap": "./audio/23/2301e0bc654faf83.mp3", "w_r_oap": "./audio/1c/1c701575cd184e54.mp3", "s_r_oang": "./audio/d3/d3b139386359606e.mp3", "w_r_oang": "./audio/55/55ae233449ef4d19.mp3", "s_r_oac": "./audio/12/120604fe0c1b324b.mp3", "w_r_oac": "./audio/d1/d1b36b5ef0c0817e.mp3", "s_r_oawng": "./audio/78/781d2468d09d55a4.mp3", "w_r_oawng": "./audio/81/811fa71d91d041b2.mp3", "s_r_oawc": "./audio/f1/f1d44db7f79ca88b.mp3", "w_r_oawc": "./audio/e1/e159c4ee4ef0993c.mp3", "s_r_oanh": "./audio/ff/ff9b9f1a2447619d.mp3", "w_r_oanh": "./audio/a2/a21bc8dea39d9f74.mp3", "s_r_oach": "./audio/57/577e7848e5bdce34.mp3", "w_r_oach": "./audio/a4/a4b766951d68fcd0.mp3", "s_r_uynh": "./audio/96/9698470923a6e806.mp3", "w_r_uynh": "./audio/e0/e0ae6484da8fe75e.mp3", "s_r_uych": "./audio/60/60c699c56f08b72c.mp3", "w_r_uych": "./audio/ad/ad39583b69005c3b.mp3", "s_r_oai": "./audio/b5/b503160e2eaf9e6a.mp3", "w_r_oai": "./audio/22/22a664ced4adc466.mp3", "s_r_oay": "./audio/ab/ab053d16eb46343d.mp3", "w_r_oay": "./audio/93/93ba45fc46b48371.mp3", "s_r_uaay": "./audio/f8/f86fbda63c0c3ef7.mp3", "w_r_uaay": "./audio/3d/3d5a4b001afd9391.mp3", "s_r_ooong": "./audio/8f/8fafe96a4597e8df.mp3", "w_r_ooong": "./audio/d1/d1257bd5440ce494.mp3", "s_r_oooc": "./audio/b2/b27eb95dc968452e.mp3", "w_r_oooc": "./audio/7c/7c14b3fe81fc459c.mp3", "s_r_uow": "./audio/9e/9e49aa13d7155ad2.mp3", "w_r_uow": "./audio/b1/b1a51ce45f15b3ae.mp3", "s_r_ueenh": "./audio/07/07b039a9fe8b096e.mp3", "w_r_ueenh": "./audio/d8/d8156a30d346361d.mp3", "s_r_ueech": "./audio/06/060bfab9fa4e10ac.mp3", "w_r_ueech": "./audio/14/14c306e4e2a5de64.mp3", "s_r_uaang": "./audio/2b/2bc5e9a64321cc74.mp3", "w_r_uaang": "./audio/3c/3c433829b295dc07.mp3", "s_r_uyp": "./audio/1f/1fb124e656fbdbff.mp3", "w_r_uyp": "./audio/3e/3e1e9a76284e668f.mp3"};
+
+let playRate = 0.85, playMode = 'combo', curView = 'orig', curFilter = 'all', curTile = null, curEl = null, curAudio = null, playSeq = 0;
+let gameOn = false, gameTarget = null, gameRight = 0, gameTotal = 0;
+let dockRecUrl = null, dockMr = null, dockChunks = [];
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(window._to); window._to = setTimeout(() => t.style.display = 'none', 2200);
+}
+
+function clearPlayingHighlights() {
+  document.querySelectorAll('.spk-btn.playing-snd').forEach(x => x.classList.remove('playing-snd'));
+  document.querySelectorAll('.tile-ex-btn.playing-word').forEach(x => x.classList.remove('playing-word'));
+}
+
+function stopPlayback() {
+  playSeq++;
+  clearPlayingHighlights();
+  if (curAudio) { curAudio.pause(); curAudio = null; }
+}
+
+function playKey(k, rate = playRate, seq = null) {
+  return new Promise(res => {
+    if (seq !== null && seq !== playSeq) { res(); return; }
+    const src = AUDIO[k];
+    if (!src) { toast('缺失音频: ' + k); res(); return; }
+    if (curAudio) { curAudio.pause(); curAudio = null; }
+    const a = new Audio(src);
+    a.preservesPitch = true;
+    a.mozPreservesPitch = true;
+    a.webkitPreservesPitch = true;
+    a.playbackRate = rate;
+    curAudio = a;
+    a.onended = () => res();
+    a.onerror = () => res();
+    a.play().catch(() => res());
+  });
+}
+
+async function playCombo(tile, rate = playRate, el = null) {
+  stopPlayback();
+  const seq = playSeq;
+  const targetEl = el || curEl;
+  const spk = targetEl ? targetEl.querySelector('.spk-btn') : null;
+  const exBtn = targetEl ? targetEl.querySelector('.tile-ex-btn') : null;
+  if (spk) spk.classList.add('playing-snd');
+  await playKey(tile.sk, rate, seq);
+  if (spk) spk.classList.remove('playing-snd');
+  if (seq !== playSeq) return;
+  await new Promise(r => setTimeout(r, 880));
+  if (seq !== playSeq) return;
+  if (exBtn) exBtn.classList.add('playing-word');
+  await playKey(tile.wk, rate, seq);
+  if (exBtn) exBtn.classList.remove('playing-word');
+}
+
+function updateDock(tile, el) {
+  curTile = tile;
+  if (el) curEl = el;
+  document.querySelectorAll('.tile.active').forEach(x => x.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.getElementById('dockSym').textContent = `${tile.l} [${tile.cue}]`;
+  const nameTxt = tile.nl ? ` ｜ 字母名：${tile.nl}` : '';
+  document.getElementById('dockEx').textContent = `例：${tile.ex}（${tile.zh}）${nameTxt}`;
+  document.getElementById('dockTip').textContent = tile.tip;
+  const nb = document.getElementById('dockNameBtn');
+  if (tile.nk) {
+    nb.style.display = 'inline-flex';
+    nb.textContent = `🔤 字母名(${tile.nl})`;
+  } else {
+    nb.style.display = 'none';
+  }
+  const bb = document.getElementById('dockBookBtn');
+  if (bb && tile.bp) {
+    bb.href = `./book.html#p=${tile.bp}&t=${encodeURIComponent(tile.label)}`;
+    bb.textContent = `📖 发音书发散(P${tile.bp})`;
+  }
+}
+
+function selectTile(tile, el, isUserClick = true) {
+  if (gameOn && isUserClick && gameTarget) {
+    gameTotal++;
+    if (tile.k === gameTarget.k) {
+      gameRight++;
+      el.classList.add('right-flash');
+      setTimeout(() => el.classList.remove('right-flash'), 650);
+      document.getElementById('gamePrompt').textContent = `✅ 答对啦！就是【${tile.l}】（本音 ${tile.cue} · 例：${tile.ex} ${tile.zh}）`;
+      document.getElementById('gameScore').textContent = `得分：${gameRight} / ${gameTotal}`;
+      playCombo(tile, playRate, el).then(() => setTimeout(() => { if (gameOn) nextGameRound(); }, 600));
+    } else {
+      el.classList.add('wrong-flash');
+      setTimeout(() => el.classList.remove('wrong-flash'), 550);
+      document.getElementById('gamePrompt').textContent = `❌ 你点的是【${tile.l}】，再听一遍目标本身音！`;
+      document.getElementById('gameScore').textContent = `得分：${gameRight} / ${gameTotal}`;
+      stopPlayback();
+      playKey(gameTarget.sk, Math.min(playRate, 0.85), playSeq);
+    }
+    return;
+  }
+  updateDock(tile, el);
+  if (playMode === 'combo') {
+    playCombo(tile, playRate, el);
+  } else {
+    stopPlayback();
+    playKey(tile.sk, playRate, playSeq);
+  }
+}
+
+function playTileName(tile, el, ev) {
+  ev.stopPropagation();
+  if (gameOn) { toast('游戏中请先点格子猜本音哦！'); return; }
+  updateDock(tile, el);
+  stopPlayback();
+  playKey(tile.nk, playRate, playSeq);
+}
+
+function playTileWord(tile, el, ev) {
+  ev.stopPropagation();
+  if (gameOn) { toast('游戏中请点顶部“听例词提示”按钮！'); return; }
+  updateDock(tile, el);
+  stopPlayback();
+  playKey(tile.wk, playRate, playSeq);
+}
+
+function playDockSound() {
+  if (!curTile) { toast('请先点击任意一个挂图格子！'); return; }
+  stopPlayback(); playKey(curTile.sk, playRate, playSeq);
+}
+function playDockName() {
+  if (!curTile || !curTile.nk) return;
+  stopPlayback(); playKey(curTile.nk, playRate, playSeq);
+}
+function playDockWord() {
+  if (!curTile) { toast('请先点击任意一个挂图格子！'); return; }
+  stopPlayback(); playKey(curTile.wk, playRate, playSeq);
+}
+function playDockCombo() {
+  if (!curTile) { toast('请先点击任意一个挂图格子！'); return; }
+  playCombo(curTile, playRate);
+}
+
+async function toggleDockRec() {
+  const btn = document.getElementById('dockRecBtn');
+  if (dockMr && dockMr.state === 'recording') { dockMr.stop(); return; }
+  if (!curTile) { toast('请先点一个想跟读的格子！'); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    dockChunks = [];
+    dockMr = new MediaRecorder(stream);
+    dockMr.ondataavailable = e => { if (e.data.size > 0) dockChunks.push(e.data); };
+    dockMr.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(dockChunks, { type: 'audio/webm' });
+      if (dockRecUrl) URL.revokeObjectURL(dockRecUrl);
+      dockRecUrl = URL.createObjectURL(blob);
+      btn.classList.remove('rec-active');
+      btn.textContent = '🎙️ 重录';
+      document.getElementById('dockCmpBtn').disabled = false;
+      toast('录好了！点“原声 vs 我”立刻对比本身音');
+    };
+    dockMr.start();
+    btn.classList.add('rec-active');
+    btn.textContent = '⏹ 停止';
+  } catch (e) {
+    toast('请允许浏览器使用麦克风！');
+  }
+}
+
+async function compareDock() {
+  if (!curTile || !dockRecUrl) return;
+  stopPlayback();
+  if (playMode === 'combo') {
+    await playCombo(curTile, playRate, curEl);
+  } else {
+    await playKey(curTile.sk, playRate, playSeq);
+  }
+  const seq = playSeq;
+  await new Promise(r => setTimeout(r, 320));
+  if (seq !== playSeq) return;
+  if (curAudio) curAudio.pause();
+  const mine = new Audio(dockRecUrl);
+  curAudio = mine;
+  mine.play();
+}
+
+function setRate(r) {
+  playRate = r;
+  document.getElementById('spd065').classList.toggle('active', r === 0.65);
+  document.getElementById('spd085').classList.toggle('active', r === 0.85);
+  document.getElementById('spd1').classList.toggle('active', r === 1.0);
+  document.getElementById('spd12').classList.toggle('active', r === 1.2);
+}
+function setPlayMode(m) {
+  playMode = m;
+  document.getElementById('modePure').classList.toggle('active', m === 'pure');
+  document.getElementById('modeCombo').classList.toggle('active', m === 'combo');
+  toast(m === 'pure' ? '已切换：点格子只读【本身音】' : '已切换：点格子读【本身音 → 停1秒 → 例词】');
+}
+function setView(v) {
+  curView = v;
+  document.getElementById('viewOrig').classList.toggle('active', v === 'orig');
+  document.getElementById('viewFam').classList.toggle('active', v === 'family');
+  renderChart();
+}
+function setFilter(f) {
+  curFilter = f;
+  document.getElementById('fltAll').classList.toggle('active', f === 'all');
+  document.getElementById('fltHigh').classList.toggle('active', f === 'high');
+  document.getElementById('fltL1').classList.toggle('active', f === 'l1');
+  renderChart();
+}
+
+function getFiltered() {
+  const kw = document.getElementById('searchBox').value.trim().toLowerCase();
+  return TILES.filter(t => {
+    if (curFilter === 'high' && t.tier !== 'high') return false;
+    if (curFilter === 'l1' && !t.l1) return false;
+    if (kw && !(t.l + ' ' + t.cue + ' ' + t.nl + ' ' + t.ex + ' ' + t.zh + ' ' + t.tip).toLowerCase().includes(kw)) return false;
+    return true;
+  });
+}
+
+function toggleGame() {
+  gameOn = !gameOn;
+  document.getElementById('gameBar').classList.toggle('on', gameOn);
+  if (gameOn) {
+    gameRight = 0; gameTotal = 0;
+    document.getElementById('gameScore').textContent = '得分：0 / 0';
+    nextGameRound();
+  } else {
+    gameTarget = null;
+    stopPlayback();
+  }
+}
+function nextGameRound() {
+  const pool = getFiltered();
+  if (!pool.length) { toast('当前筛选下没有格子，切回“全部”吧'); return; }
+  gameTarget = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById('gamePrompt').textContent = '正在播报本身音... 请听音点出对应格子！';
+  stopPlayback();
+  playKey(gameTarget.sk, playRate, playSeq);
+}
+function replayGameSound() {
+  if (gameTarget) { stopPlayback(); playKey(gameTarget.sk, playRate, playSeq); }
+}
+function playGameHintWord() {
+  if (gameTarget) { stopPlayback(); playKey(gameTarget.wk, playRate, playSeq); }
+}
+
+function makeTileEl(t) {
+  const d = document.createElement('div');
+  const zcls = t.z === 'letter' ? 'z-letter' : (t.z === 'cluster' ? 'z-cluster' : 'z-rhyme');
+  d.className = `tile ${zcls}` + (t.tier === 'rare' ? ' rare' : '') + (curTile && curTile.k === t.k ? ' active' : '');
+  const tags = [];
+  if (t.l1) tags.push('<span class="mini-tag t-l1">第1课</span>');
+  else if (t.tier === 'high') tags.push('<span class="mini-tag t-star">★高频</span>');
+  else if (t.tier === 'rare') tags.push('<span class="mini-tag t-rare">低频</span>');
+  if (t.stop) tags.push('<span class="mini-tag t-stop">塞音尾</span>');
+  if (t.bp) tags.push(`<span class="mini-tag" style="background:#ffedd5;color:#9a3412;">P${t.bp}</span>`);
+  const showCue = t.cue && t.cue !== t.l;
+  d.innerHTML = `
+    <div class="tile-top">
+      <div class="tile-sym-wrap">
+        <span class="tile-sym">${t.l}</span>${showCue ? `<span class="tile-cue">${t.cue}</span>` : ''}
+      </div>
+      <button class="spk-btn" type="button" title="点击听本身音 [${t.cue}]">🔊</button>
+    </div>
+    ${t.nk ? `<button class="tile-name-btn" type="button" title="点击听字母表名称：${t.nl}">名: ${t.nl}</button>` : ''}
+    <button class="tile-ex-btn" type="button" title="点击单独听例词：${t.ex}（${t.zh}）">📖 ${t.ex} · ${t.zh}</button>
+    <div class="tile-tags">${tags.join('')}</div>
+  `;
+  d.onclick = () => selectTile(t, d, true);
+  if (t.nk) {
+    d.querySelector('.tile-name-btn').onclick = (ev) => playTileName(t, d, ev);
+  }
+  d.querySelector('.tile-ex-btn').onclick = (ev) => playTileWord(t, d, ev);
+  return d;
+}
+
+function renderZone(root, title, sub, zoneCls, items) {
+  if (!items.length) return;
+  const sec = document.createElement('div');
+  sec.className = `zone ${zoneCls}`;
+  sec.innerHTML = `<div class="zone-title"><h2>${title}</h2><span class="zone-sub">${sub}（${items.length} 格）</span></div>`;
+  const grid = document.createElement('div');
+  grid.className = 'poster-grid';
+  items.forEach(t => grid.appendChild(makeTileEl(t)));
+  sec.appendChild(grid);
+  root.appendChild(sec);
+}
+
+function renderChart() {
+  const root = document.getElementById('chartRoot');
+  root.innerHTML = '';
+  const list = getFiltered();
+  if (!list.length) {
+    root.innerHTML = '<div class="zone" style="text-align:center;color:#64748b;padding:30px;">没有找到匹配的格子，清空搜索词试试。</div>';
+    return;
+  }
+  if (curView === 'orig') {
+    renderZone(root, '🔴 第一区：29 个基础字母（Chữ cái）', '红字原版区 · 第 1 课已学', 'letter-zone', list.filter(t => t.z === 'letter'));
+    renderZone(root, '🟣 第二区：11 个辅音组合（Chữ ghép）', '粉字组合区 · 第 1 课已学', 'cluster-zone', list.filter(t => t.z === 'cluster'));
+    renderZone(root, '🔵 第三区：145 个复合韵母全景墙（Vần）', '含 ia / ua / ưa + 参考图全部 142 格', 'rhyme-zone', list.filter(t => t.z === 'rhyme'));
+  } else {
+    renderZone(root, '① 29 个单字母（Chữ cái）', '12 元音 + 17 单辅音', 'letter-zone', list.filter(t => t.z === 'letter'));
+    renderZone(root, '② 11 个辅音组合（Chữ ghép）', '整体拼读，不可拆开', 'cluster-zone', list.filter(t => t.z === 'cluster'));
+    renderZone(root, '③ 开尾双/三元音组（无辅音尾）', '最顺嘴的滑音组合（ia, ua, ai, ôi, ươi...）', 'rhyme-zone', list.filter(t => t.f === 'open'));
+    renderZone(root, '④ 双唇闭口组（-m / -p）', '结尾闭紧双唇；-p 标锐声实读', 'rhyme-zone', list.filter(t => t.f === 'mp'));
+    renderZone(root, '⑤ 舌尖抵齿组（-n / -t）', '河内与 -ng/-c 严分；-t 标锐声实读', 'rhyme-zone', list.filter(t => t.f === 'nt'));
+    renderZone(root, '⑥ 舌根后鼻组（-ng / -c）', '舌根抬高后鼻音；-c 标锐声实读', 'rhyme-zone', list.filter(t => t.f === 'ngc'));
+    renderZone(root, '⑦ 河内特色滑音组（-nh / -ch）', '河内带极短 i 过渡滑音（anh 近 ai-nh）', 'cluster-zone', list.filter(t => t.f === 'nhch'));
+    renderZone(root, '⑧ 圆唇介音组（oa- / oe- / uê- / uy- / uơ-）', '先撮圆嘴发介音再接主体韵母', 'rhyme-zone', list.filter(t => t.f === 'round'));
+  }
+}
+
+renderChart();
+</script>
+</body>
+</html>

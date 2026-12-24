@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>第 01 课：字母、辅音组合与六声调（北部标准音交互巩固训练）</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --border: #dde3ee;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --err: #b91c1c;
+      --err-soft: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55; font-size: 14px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 18px 16px 48px; }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff; border-radius: 14px; padding: 20px 24px; margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.16);
+    }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .badge {
+      display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 600;
+    }
+    .hero h1 { margin: 8px 0 6px; font-size: 22px; line-height: 1.3; }
+    .hero p { margin: 0; color: #dbeafe; font-size: 13.5px; }
+    .nav-home { color: #fff; text-decoration: none; font-size: 13px; background: rgba(255,255,255,0.16); padding: 5px 12px; border-radius: 8px; }
+    .nav-home:hover { background: rgba(255,255,255,0.28); }
+    .progress-bar-wrap {
+      margin-top: 14px; background: rgba(255,255,255,0.18); border-radius: 999px; height: 9px; overflow: hidden;
+    }
+    .progress-bar-fill { background: #4ade80; height: 100%; width: 0%; transition: width 0.25s ease; }
+    .progress-meta { margin-top: 5px; font-size: 12px; color: #e0e7ff; display: flex; justify-content: space-between; }
+
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+    .tab-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 9px 15px; border-radius: 10px 10px 0 0; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 17px; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+    .card h3 { margin: 14px 0 8px; font-size: 15px; color: var(--text); }
+
+    .callout {
+      border-radius: 8px; padding: 11px 14px; margin: 10px 0; font-size: 13.2px;
+      border-left: 4px solid var(--primary); background: var(--primary-soft);
+    }
+    .callout.warn { border-left-color: #d97706; background: var(--warn-soft); }
+    .callout.ok { border-left-color: #16a34a; background: var(--ok-soft); }
+    .callout.teal { border-left-color: var(--accent); background: var(--accent-soft); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 11px; }
+
+    .sound-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 11px; padding: 12px 13px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .sound-card.mastered { border-color: #22c55e; background: #f0fdf4; }
+    .sc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .sc-main { font-size: 21px; font-weight: 800; color: var(--primary); line-height: 1.25; }
+    .sc-sub { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+    .sc-tag {
+      font-size: 11px; background: #e2e8f0; color: #334155; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+    }
+    .sc-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .sc-controls { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+    .btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 5px 9px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; transition: all 0.12s;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--primary-soft); border-color: #93c5fd; color: var(--primary); }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.primary:hover { background: var(--primary-dark); color: #fff; }
+    .btn.teal { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.teal:hover { background: #115e59; color: #fff; }
+    .btn.rec-active { background: #dc2626; color: #fff; border-color: #dc2626; animation: pulse 1.1s infinite; }
+    .btn.done { background: #16a34a; color: #fff; border-color: #16a34a; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.72; } }
+
+    .rep-badge {
+      font-size: 11.5px; font-weight: 700; color: var(--primary);
+      background: var(--primary-soft); padding: 3px 7px; border-radius: 6px; margin-left: auto;
+    }
+    .sound-card.mastered .rep-badge { background: #dcfce7; color: #166534; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; }
+    th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+    th { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
+
+    .quiz-item {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fafcff;
+    }
+    .quiz-q { font-weight: 700; margin-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .quiz-opts { display: flex; flex-wrap: wrap; gap: 7px; }
+    .quiz-feedback { margin-top: 7px; font-size: 12.6px; font-weight: 600; }
+    .quiz-feedback.ok { color: var(--ok); }
+    .quiz-feedback.err { color: var(--err); }
+
+    .dict-input {
+      border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 6px 10px; font-size: 14px;
+      width: 210px; max-width: 100%; outline: none;
+    }
+    .dict-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+
+    .hw-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+      border: 2px solid #0d9488; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .timer { font-family: Consolas, monospace; font-size: 22px; font-weight: 800; color: #0f766e; }
+
+    .phrase-card {
+      background: #fff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .phrase-card .p-num {
+      display: inline-block; background: var(--primary); color: #fff; font-weight: 700;
+      font-size: 12px; padding: 2px 8px; border-radius: 999px; margin-right: 6px;
+    }
+    .phrase-card .p-vn { font-size: 20px; font-weight: 800; color: var(--primary-dark); margin: 6px 0 3px; }
+    .hl { background: #fef08a; padding: 0 3px; border-radius: 3px; font-weight: 800; }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 8px;
+      font-size: 13px; display: none; z-index: 999; box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    }
+    .small-note { font-size: 12px; color: var(--muted); }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 18px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+.sw-card {
+  background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px;
+  padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  transition: border-color 0.2s, background 0.2s;
+}
+.sw-card.sw-loop-active { border-color: #0f766e; background: #f0fdfa; box-shadow: 0 0 0 3px rgba(15,118,110,0.16); }
+.sw-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.sw-num { display: inline-block; background: #1e40af; color: #fff; font-weight: 800; font-size: 12px; padding: 2px 9px; border-radius: 999px; margin-right: 6px; }
+.sw-tier { display: inline-block; background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.sw-day { display: inline-block; background: #f1f5f9; color: #475569; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 4px; }
+
+.sw-chips-label { font-size: 12px; color: #64748b; margin: 6px 0 6px; font-weight: 600; }
+.sw-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-bottom: 8px; }
+.sw-chip {
+  border: 2px solid #bfdbfe; background: #eff6ff; border-radius: 11px;
+  padding: 7px 12px; cursor: pointer; display: inline-flex; flex-direction: column;
+  align-items: center; justify-content: center; transition: all 0.14s; user-select: none; min-width: 62px;
+}
+.sw-chip:hover { border-color: #2563eb; background: #dbeafe; transform: translateY(-1px); }
+.sw-chip.active { border-color: #0f766e; background: #ccfbf1; }
+.sw-chip.speaking { border-color: #eab308 !important; background: #fef08a !important; transform: scale(1.06); box-shadow: 0 4px 12px rgba(234,179,8,0.35); }
+.sw-chip-vn { font-size: 19px; font-weight: 800; color: #1e3a8a; line-height: 1.2; }
+.sw-chip-zh { font-size: 11.5px; font-weight: 700; color: #475569; margin-top: 2px; }
+
+.sw-full-zh { font-size: 15.5px; font-weight: 800; color: #0f172a; margin: 4px 0 8px; }
+.sw-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 10px; }
+.sw-btn {
+  border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b;
+  padding: 5px 11px; border-radius: 8px; font-size: 12.6px; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.12s;
+}
+.sw-btn:hover { background: #eff6ff; border-color: #60a5fa; color: #1d4ed8; }
+.sw-btn.primary { background: #1e40af; color: #fff; border-color: #1e40af; }
+.sw-btn.primary:hover { background: #1e3a8a; }
+.sw-btn.karaoke { background: #d97706; color: #fff; border-color: #d97706; }
+.sw-btn.karaoke:hover { background: #b45309; }
+.sw-btn.teal { background: #0f766e; color: #fff; border-color: #0f766e; }
+.sw-btn.rec-on { background: #dc2626; color: #fff; border-color: #dc2626; animation: swBlink 1s infinite; }
+.sw-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+@keyframes swBlink { 0%,100%{opacity:1} 50%{opacity:0.68} }
+
+.sw-dissect {
+  display: none; background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 4px solid #0f766e;
+  border-radius: 0 10px 10px 0; padding: 10px 13px; margin: 8px 0 10px; font-size: 13px;
+}
+.sw-dissect.on { display: block; }
+.sw-dis-word { font-size: 16px; font-weight: 800; color: #0f766e; margin-right: 8px; }
+.sw-dis-phon { color: #334155; font-weight: 600; margin-top: 3px; }
+.sw-dis-note { color: #1e40af; font-weight: 700; margin-top: 4px; background: #eff6ff; display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 12.6px; }
+.sw-syl-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 7px; }
+.sw-syl-btn {
+  border: 1px solid #99f6e4; background: #fff; color: #0f766e; border-radius: 999px;
+  padding: 2px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.sw-syl-btn:hover { background: #ccfbf1; }
+
+.sw-slot-box {
+  background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 9px 12px; margin: 8px 0;
+}
+.sw-slot-label { font-size: 12.2px; font-weight: 700; color: #92400e; margin-bottom: 6px; }
+.sw-slot-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.sw-slot-pill {
+  border: 1.5px solid #fcd34d; background: #fff; color: #78350f; border-radius: 999px;
+  padding: 3px 11px; font-size: 12.4px; font-weight: 700; cursor: pointer; transition: all 0.12s;
+}
+.sw-slot-pill:hover { background: #fef3c7; }
+.sw-slot-pill.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+.sw-meta { font-size: 12.6px; color: #475569; margin-top: 6px; line-height: 1.55; }
+.sw-liaison {
+  background: #f0fdf4; border-left: 3px solid #16a34a; padding: 6px 10px;
+  border-radius: 0 7px 7px 0; font-size: 12.6px; color: #166534; margin-top: 7px;
+}
+
+.sw-scramble {
+  display: none; margin-top: 10px; background: #eef2ff; border: 1.5px dashed #818cf8;
+  border-radius: 10px; padding: 11px 13px;
+}
+.sw-scramble.on { display: block; }
+.sw-scr-ans {
+  min-height: 44px; background: #fff; border: 1.5px solid #c7d2fe; border-radius: 8px;
+  padding: 6px 9px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 7px 0;
+}
+.sw-scr-pool { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.sw-scr-chip {
+  border: 1.5px solid #6366f1; background: #fff; color: #312e81; font-weight: 800;
+  font-size: 14px; padding: 5px 11px; border-radius: 8px; cursor: pointer;
+}
+.sw-scr-chip:hover { background: #e0e7ff; }
+.sw-scr-chip.used { opacity: 0.3; pointer-events: none; }
+.sw-scr-chip.placed { background: #4338ca; color: #fff; border-color: #4338ca; }
+.sw-scr-fb { font-size: 13px; font-weight: 700; margin-top: 4px; }
+.sw-scr-fb.ok { color: #15803d; }
+.sw-scr-fb.err { color: #b91c1c; }
+
+  </style>
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="河内越语" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./pwa_shell.css?v=20261224092536" />
+  <script src="./pwa_shell.js?v=20261224092536"></script>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="hero-top">
+      <span class="badge">晨曦语言 · Vỡ lòng tiếng Việt · Bài 1（北部标准河内音）</span>
+      <div>
+        <a class="nav-home" href="./index.html">🏠 返回总目录</a>
+        <a class="nav-home" href="./lesson02.html">📘 第02课</a>
+        <a class="nav-home" href="./chart.html">🔊 全景挂图</a>
+        <a class="nav-home" href="./book.html">📖 拼读全书</a>
+        <a class="nav-home" href="./phrases.html">⭐ 高频金句总库</a>
+      </div>
+    </div>
+    <h1>第 01 课：越南语字母表、辅音组合与六个声调（全有声巩固训练）</h1>
+    <p>完全紧扣你今天上传的 8 页讲义（P1–P8）与手写笔记｜内嵌纯正北部标准女声（HoaiMy）｜离线双击即用，点哪读哪！</p>
+    <div class="progress-bar-wrap"><div id="overallBar" class="progress-bar-fill"></div></div>
+    <div class="progress-meta">
+      <span id="overallText">今日跟读进度加载中...</span>
+      <span>💡 每张卡片可：听常速 / 听慢速 / 录我的声音对比原声 / 跟读计数</span>
+    </div>
+  </div>
+
+  <div style="background:#fff; border:1.5px solid #dbe2ee; border-radius:11px; padding:9px 14px; margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; position:sticky; top:8px; z-index:40; box-shadow:0 4px 12px rgba(15,23,42,0.06);">
+    <span style="font-weight:700; color:#1e3a8a; font-size:13px;">🎚️ 全局语速（已默认慢速）：</span>
+    <button class="btn" id="gspd062" onclick="setGlobalRate(0.62)">🐌 0.62x 超慢听口型</button>
+    <button class="btn active" id="gspd080" onclick="setGlobalRate(0.80)">🐢 0.80x 初学慢速（默认）</button>
+    <button class="btn" id="gspd100" onclick="setGlobalRate(1.0)">🔉 1.0x 标准教学速</button>
+    <span class="small-note" style="margin-left:auto;">💡 点蓝色 <code>🔊 本音+例词</code> 会先慢读本身发音、停顿后再读举例词；也可点旁边按钮单独听本音、字母名或例词。</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('t1', this)">📌 1. 今日要点与笔记复盘</button>
+    <button class="tab-btn" onclick="switchTab('t2', this)">🔊 2. 课本全量点读卡（P1–P8）</button>
+    <button class="tab-btn" onclick="switchTab('t3', this)">🎯 3. 课后小测 &amp; 今晚录音作业特训</button>
+    <button class="tab-btn" onclick="switchTab('t4', this)">🌱 4. +15% 微延伸 &amp; 今日高频金句 (#001–#005)</button>
+  </div>
+
+  <!-- TAB 1: 今日要点与笔记复盘 -->
+  <div id="t1" class="tab-panel active">
+    <div class="card">
+      <h2>📝 你的手写笔记复盘与精准纠偏（对照讲义 P1–P5）</h2>
+      <div class="callout ok">
+        <strong>✅ 你的笔迹抓得非常准的核心规律（点赞巩固！）：</strong>
+        <ul style="margin:6px 0 0;">
+          <li><strong><code>k</code> vs <code>gh / ngh</code> 的拼写铁律（你在 P4 圈出来的重点！）</strong>：
+            <br />• <code>k</code> 可以跟 <strong><code>e, ê, i, y</code></strong> 这 4 个在一起（例：<code>kê, ký</code>），而 <code>c</code> 跟 <code>a, o, ô, ơ, u, ư</code>；
+            <br />• <code>gh / ngh</code> <strong>只跟 <code>e, ê, i</code> 这 3 个在一起</strong>（例：<code>ghế, nghe, nghĩ</code>），不跟 <code>a, o, ô, ơ, u, ư</code>。</li>
+          <li><strong><code>q</code> 必须和 <code>u</code> 绑在一起（你在 P5 写的笔记！）</strong>：越南语里 <code>q</code> 永远不能单独出现，必须写成 <code>qu + 元音</code>（如 <code>quê, qua, quà</code> <button class="btn" onclick="play('c_qu')">🔊 听</button>）。</li>
+          <li><strong><code>ê</code> / <code>ơ</code> / <code>ư</code> 易混元音标记</strong>：你在 P1 标了 <code>ê = ei</code> 提示、<code>ư</code> 标了嘴型，记得发音时<strong>不要把 <code>ê</code> 滑成 <code>ei</code></strong>，嘴角拉紧定住即可 <button class="btn" onclick="play('v_ee')">🔊 ê</button>；<code>ư</code> 千万别撮圆嘴唇，像微笑着发“乌” <button class="btn" onclick="play('v_uw')">🔊 ư</button>。</li>
+        </ul>
+      </div>
+
+      <div class="callout warn">
+        <strong>⚠️ 讲义里最容易误解的 4 个关键点（按“北部河内标准音”特别提醒）：</strong>
+        <ol style="margin:6px 0 0;">
+          <li><strong>P2 表格里写 <code>Ă ă</code>“声音上扬”是怎么回事？</strong><br />
+            那是<strong>背诵字母表时它的“字母名”读作 <button class="btn" onclick="play('vn_aw')">🔊 á</button></strong>（锐声上扬）；但在实际单词里（比如 <code>ăn</code> 吃 <button class="btn" onclick="play('v_aw')">🔊 ăn</button>），<code>ă</code> 本身只是一个<strong>短促的 a</strong>，该读什么声调看头顶上标的调号！同理 <code>Â â</code> 字母名读 <button class="btn" onclick="play('vn_aa')">🔊 ớ</button>，在词里是短促的 <code>ơ/e</code> 央元音。</li>
+          <li><strong>P3 讲义写了 <code>r</code>“卷舌”、<code>s</code>“有卷舌”、<code>d</code>“舌尖抵上齿龈”——北部日常怎么读？</strong><br />
+            讲义兼顾了书面/教科书标准说明；但你既然定好学<strong>北部河内标准音</strong>，日常口语中：
+            <br />• <strong><code>d / gi / r</code> 三者几乎同音，统一读英语 <code>zoo</code> 的 <code>/z/</code></strong>！点听对比：<button class="btn" onclick="play('w_dade')">🔊 da dê</button> <button class="btn" onclick="play('c_gi')">🔊 gì</button> <button class="btn" onclick="play('w_rada')">🔊 ra đa</button>
+            <br />• <strong><code>s / x</code> 合流读平舌 <code>/s/</code></strong>，<strong><code>ch / tr</code> 日常轻读接近</strong>（不过老师课堂做 <code>chợ – trò</code> <button class="btn" onclick="play('c_pair_ch_tr')">🔊 听对比</button> 时可以跟着体会清晰度）。
+            <br />• <strong><code>v</code> 清晰咬下唇发 <code>/v/</code></strong>（绝不读成南越的 <code>y</code>）<button class="btn" onclick="play('c_v')">🔊 về, vị</button>；<strong><code>đ</code></strong> 才是真正发汉语 <code>d</code>“得”的字母 <button class="btn" onclick="play('c_dd')">🔊 đi, đèn</button>。</li>
+          <li><strong>千万区分“不送气”和“送气”</strong>：越南语 <code>t</code> 不送气（读近汉语“得”，<code>ti vi</code> 绝不读“踢 vi” <button class="btn" onclick="play('w_tivi')">🔊 听</button>），<strong><code>th</code> 才送气</strong>（<code>thỏ</code> 兔子 <button class="btn" onclick="play('c_th')">🔊 听</button>）；<code>c/k</code> 不送气（<code>cá</code> 读近“嘎”），<code>kh</code> 是喉咙摩擦音（<code>khó</code> 难 <button class="btn" onclick="play('c_kh')">🔊 听</button>）。</li>
+          <li><strong>P6 重要提醒：别把锐声当普通话二声、玄声当四声！</strong><br />
+            • <strong>玄声 (<code>à</code>)</strong> 比汉语四声平缓得多，像轻轻叹气下滑；<br />
+            • <strong>问声 (<code>ả</code>)</strong> 河内读温和低降微折，喉咙放松；<br />
+            • <strong>跌声 (<code>ã</code>)</strong> <strong>北部灵魂标志！</strong>先微降 → <strong>喉咙瞬间卡顿半拍（喉塞音）</strong> → 再高高扬起；<br />
+            • <strong>重声 (<code>ạ</code>)</strong> 急速沉底，用喉塞音<strong>干脆刹死</strong>，绝不拖长。
+            <br />一键对比： <button class="btn primary" onclick="play('t_ba_all')">🔊 连听 ba - bá - bà - bả - bã - bạ</button></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎯 讲义 P6–P7：声调符号标在哪里？（点击立刻听发音）</h2>
+      <table>
+        <thead><tr><th style="width:22%;">情况</th><th style="width:42%;">标注规则</th><th style="width:36%;">讲义例词（点一下听）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1 个元音</strong></td><td>直接标在这个元音的上方（重声在下方）</td><td><code>má, mạ</code> <button class="btn" onclick="play('tp_1')">🔊 听</button></td></tr>
+          <tr><td><strong>多个元音（一般）</strong></td><td>标在韵母的<strong>主要元音</strong>上（有帽/钩字母优先）</td><td><code>lụa, thoại, buồn</code> <button class="btn" onclick="play('tp_2')">🔊 听</button></td></tr>
+          <tr><td><strong><code>uê, uơ</code> 组合</strong></td><td>优先标在 <strong><code>ê</code> 或 <code>ơ</code></strong> 上</td><td><code>Huế, tuệ, thuở</code> <button class="btn" onclick="play('tp_3')">🔊 听</button></td></tr>
+        </tbody>
+      </table>
+      <p class="small-note">📌 <strong>P8 课堂四步发音法</strong>：① 先盲听 1–2 遍不急着读 → ② 观察嘴型与音高 → ③ 从单音节到短词 → ④ 用下面第 2/3 标签页的“🎙️ 录音对比”录 10–15 秒对照纠偏。</p>
+    </div>
+  </div>
+
+  <!-- TAB 2: 课本全量点读巩固卡 -->
+  <div id="t2" class="tab-panel">
+    <div class="card">
+      <h2>🅰️ 1. 12 个单元音全收录（对应讲义 P1–P3）</h2>
+      <p class="small-note">点蓝色 <code>🔊 本音+例词</code> 会先慢读纯元音、停顿 0.9 秒后再读例词；也可点 <code>单听本音</code>、<code>🔤 名(...)</code> 或 <code>📖 词(...)</code> 分开练。每读 1 遍点 <code>+1</code>，读满变绿！</p>
+      <div id="vowelsGrid" class="grid-3"></div>
+    </div>
+
+    <div class="card">
+      <h2>🅱️ 2. 17 个单辅音（对应讲义 P3–P4）</h2>
+      <div class="callout teal"><strong>🎉 本音 + 例词默认连读</strong>：点蓝色 <strong><code>🔊 本音+例词</code></strong> 会先慢读辅音本身（如 <code>bờ, nờ, sờ</code>）→ 停顿约 0.9 秒 → 再慢读讲义例词（如 <code>ba, ni cô, sơ ri</code>）！想分开听就点旁边的 <code>单听(...)</code>、<code>🔤 名(...)</code> 或 <code>📖 词(...)</code>。</div>
+      <div id="consonantsGrid" class="grid-3"></div>
+    </div>
+
+    <div class="card">
+      <h2>🔗 3. 11 个辅音组合 + 拼写规则对比（对应讲义 P4–P5）</h2>
+      <p class="small-note">点蓝色 <code>🔊 本音+例词</code> 先慢读组合本身（如 <code>chờ, ngờ, quờ</code>），停顿后再读例词（如 <code>chợ, ngô, quê</code>）；成对对比也已加入清晰停顿。</p>
+      <div id="combosGrid" class="grid-3"></div>
+      <h3>拼写规则成对对比（P4 &amp; P8）</h3>
+      <div id="spellingPairsGrid" class="grid-3"></div>
+    </div>
+
+    <div class="card">
+      <h2>📖 4. 基础拼读练习 10 词（对应讲义 P5 <code>Luyện đọc từ cơ bản</code>）</h2>
+      <div id="basicWordsGrid" class="grid-2"></div>
+    </div>
+
+    <div class="card">
+      <h2>🎵 5. 六个声调对比 + 按主题练声调 11 组（对应讲义 P6–P8）</h2>
+      <div style="margin-bottom:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <button class="btn primary" onclick="play('t_ba_all')">🔊 连听（每音停顿）：ba ... bá ... bà ... bả ... bã ... bạ</button>
+        <button class="btn" onclick="play('t_ba_all', 0.65)">🐢 超慢连听 (0.65x)</button>
+      </div>
+      <div id="tonesGrid" class="grid-3"></div>
+      <h3>讲义 P6 声调总表例词</h3>
+      <div id="toneTableGrid" class="grid-3"></div>
+      <h3>讲义 P7–P8 按主题练声调（11 组全覆盖）</h3>
+      <div id="thematicGrid" class="grid-2"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: 课后小测 & 今晚回家录音作业特训舱 -->
+  <div id="t3" class="tab-panel">
+    <div class="hw-box">
+      <h2 style="margin-top:0; color:#0f766e;">🎙️ 今晚回家作业特训舱（P8 <code>BÀI TẬP VỀ NHÀ</code>）</h2>
+      <p style="margin:4px 0 8px;"><strong>老师作业要求</strong>：录制 <strong>30–45 秒</strong>音频——① 朗读<strong>12 个元音表</strong>（字母名：<code>a, á, ớ, e, ê, i, o, ô, ơ, u, ư, i dài</code>）；② 朗读 <strong><code>ba</code> 的 6 个声调</strong>（<code>ba – bá – bà – bả – bã – bạ</code>）。</p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <button class="btn primary" onclick="play('hw_full_demo')">🔊 完整交作业示范（慢稳连读）</button>
+        <button class="btn" onclick="play('hw_vowels_slow')">▶ 只听元音表示范</button>
+        <button class="btn" onclick="play('hw_ba6_slow', 0.75)">▶ 只听 ba 六声调示范</button>
+      </div>
+      <div style="background:#fff; border:1px solid #99f6e4; border-radius:10px; padding:12px 14px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+          <span class="timer" id="hwTimer">00:00</span>
+          <button class="btn teal" id="hwRecBtn" onclick="toggleHwRecord()">🎙️ 开始录制我的作业（目标 30–45 秒）</button>
+          <button class="btn" id="hwPlayBtn" onclick="playHwRecord()" disabled>▶ 回放我的作业录音</button>
+          <a class="btn" id="hwDownloadBtn" style="display:none;" download="第01课作业_元音表与ba六声调.webm">💾 下载录音发给老师</a>
+        </div>
+        <p class="small-note" style="margin:8px 0 0;">提示：浏览器会弹窗请求麦克风权限，点“允许”即可。如果录音不能直接发微信，可直接用手机录音机对照上面的示范录，录完交差！</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>✅ 小测 A（P8 必读 10 词通关自检）</h2>
+      <p class="small-note">点击听标准河内音，自己读对一个就勾一个：</p>
+      <div id="testAGrid" class="grid-3"></div>
+    </div>
+
+    <div class="card">
+      <h2>✍️ 小测 B：拼写规则互动刷题（10 题，覆盖 P8 原题 + 变式）</h2>
+      <p class="small-note">牢记你的笔记：<code>a/o/ô/ơ/u/ư</code> 前用 <code>g / ng / c</code>；<code>e/ê/i</code> 前用 <code>gh / ngh</code>；<code>e/ê/i/y</code> 前用 <code>k</code>；<code>q</code> 必配 <code>u</code>。</p>
+      <div id="spellQuizBox"></div>
+    </div>
+
+    <div class="card">
+      <h2>👂 盲听辨音 / 辨调闯关（8 题，全部取自今天讲义）</h2>
+      <p class="small-note">先点喇叭盲听（不看答案），凭耳朵选出正确的越语单词或声调！</p>
+      <div id="listenQuizBox"></div>
+    </div>
+
+    <div class="card">
+      <h2>⌨️ 盲听 Telex 拼写听写闯关（8 题，Windows 按 Win+空格 切到 VIE 输入法）</h2>
+      <p class="small-note">提示：如果暂时没切越语输入法，点一下题目下方的“参考提示”看怎么用 Telex 敲出带声调的字。</p>
+      <div id="dictationBox"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: +15% 微延伸 & 今日高频金句积攒 -->
+  <div id="t4" class="tab-panel">
+    <div class="card">
+      <h2>🌱 +15% 同源微延伸（8 个纯开音节高频生活词）</h2>
+      <p class="small-note"><strong>严格不超纲！</strong>下面这 8 个词<strong>100% 由你今天刚学的声母/组合 + 12 个单元音 + 6 个声调拼成</strong>（零复杂闭音节韵尾），让你第一天就能直接拼真词、听真音！</p>
+      <div id="extGrid" class="grid-2"></div>
+    </div>
+
+    <div class="card">
+      <h2>⭐ 每日最高频实战金句积攒（Day 1：<code>#001 – #005</code>）</h2>
+      <div class="callout ok">
+        <strong>使用说明</strong>：每句话都已升级为<b>5 合 1 互动拆解卡片</b>：① <b>点任意词块</b>单独慢读并看中文直译；② 点 <b><code>🎯 逐词带读→连读</code></b> 卡拉 OK 高亮跟读；③ 点词块看<b>河内拼读解剖 + <code>🀄 汉越词</code> 外挂</b>（双音节还能逐字拆听）；④ 点 <b><code>🔄 替换槽</code></b> 一句变 3–4 句；⑤ 配 <b>河内连读提示 + <code>🧩 排词自测</code> + 录音对比</b>！已同步收录进 <a href="./phrases.html">《高频日常金句总库.html》</a>。
+      </div>
+      <div id="phrasesBox"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const AUDIO = {"v_aw": "./audio/76/765a30875e7bbf2f.mp3", "v_a": "./audio/06/06d8c6c501480bc2.mp3", "v_aa": "./audio/3b/3b92411676d86d6c.mp3", "v_e": "./audio/3c/3c63dd2a6d6fe65d.mp3", "v_ee": "./audio/27/27feb8bf361e9de9.mp3", "v_i": "./audio/bf/bf828317e2a3af00.mp3", "v_o": "./audio/3b/3b5970dbc5b1ca64.mp3", "v_oo": "./audio/13/13697955f7a9049f.mp3", "v_ow": "./audio/3e/3e13ca740e875fce.mp3", "v_u": "./audio/9a/9a38a9aad4b9e37f.mp3", "v_uw": "./audio/75/757823964504855f.mp3", "v_y": "./audio/2e/2ee5a4208ab6e1d2.mp3", "vn_a": "./audio/6a/6a3e79fde6634311.mp3", "vn_aw": "./audio/5e/5eb10fe6ed6554e5.mp3", "vn_aa": "./audio/83/83d59f485cb5c991.mp3", "vn_e": "./audio/bb/bb92d65e546168f6.mp3", "vn_ee": "./audio/cf/cf46880568f8720a.mp3", "vn_i": "./audio/1c/1c1a54b12a98716d.mp3", "vn_o": "./audio/4e/4eb7a19a8a290001.mp3", "vn_oo": "./audio/40/408e9f1fe3585bc5.mp3", "vn_ow": "./audio/37/37606dcb4a286a67.mp3", "vn_u": "./audio/8f/8fe647df8f3d5c22.mp3", "vn_uw": "./audio/70/70acddb5ad3e5b7b.mp3", "vn_y": "./audio/3f/3f5dd8c2b96c951a.mp3", "c_b": "./audio/d1/d1b154089a577bee.mp3", "c_c": "./audio/ae/ae1bf0ba33b38658.mp3", "c_d": "./audio/0e/0e75bc720b10cfcb.mp3", "c_dd": "./audio/09/09a3744535756d28.mp3", "c_g": "./audio/48/48120d4f8379301e.mp3", "c_h": "./audio/ac/ac1d753e5813a1b0.mp3", "c_k": "./audio/4d/4dc258c54bffbcbc.mp3", "c_l": "./audio/e1/e18f683d8bf61747.mp3", "c_n": "./audio/2b/2be2d51cab9f0e12.mp3", "c_m": "./audio/5b/5b4e639850764018.mp3", "c_p": "./audio/e7/e77f9b97579321da.mp3", "c_q": "./audio/14/14950880f4c8c9df.mp3", "c_r": "./audio/e4/e4c2fddb016dc3a8.mp3", "c_s": "./audio/83/83ce779c96388713.mp3", "c_t": "./audio/d7/d7b286760e2d7bb4.mp3", "c_x": "./audio/b9/b978d50dc87db575.mp3", "c_ch": "./audio/75/75900b153be1d372.mp3", "c_kh": "./audio/ae/ae07b3311566726f.mp3", "c_nh": "./audio/44/44faad90788c7725.mp3", "c_ph": "./audio/dd/dd9c07008952a8f2.mp3", "c_th": "./audio/87/87db0b4c90ad2690.mp3", "c_tr": "./audio/ff/ffb28deda73211cf.mp3", "c_pair_ch_tr": "./audio/c6/c64eb0c2b12f3a40.mp3", "c_ng": "./audio/2b/2baf62b558062d4f.mp3", "c_ngh": "./audio/e3/e3e01549353ab7f7.mp3", "c_gh": "./audio/df/dfc15e963ff91cee.mp3", "c_gi": "./audio/17/17261131330df6ec.mp3", "c_qu": "./audio/f5/f579a52dcb6a0704.mp3", "sp_ga_ghe": "./audio/e2/e20ca3ab8465f406.mp3", "sp_ngo_nghe": "./audio/f6/f6bd69e8af2d6b87.mp3", "sp_ca_ke": "./audio/16/16345e4721780aad.mp3", "w_ca": "./audio/de/deaa3d23fa12bc70.mp3", "w_ke": "./audio/f8/f851078f793ccb78.mp3", "w_ga": "./audio/5a/5add05c79b936c79.mp3", "w_ghe": "./audio/ec/ec0c243735c143b4.mp3", "w_ngo": "./audio/8d/8dc6d39f72e5ca1a.mp3", "w_nghe": "./audio/5b/5b1f6ebcff309309.mp3", "w_cho": "./audio/c1/c1b105007d82768a.mp3", "w_que": "./audio/5f/5fcb89ee9b2d2975.mp3", "w_nghi": "./audio/72/723f25e7209f594a.mp3", "w_thuvi": "./audio/a7/a7d4031f76a86fe5.mp3", "w_da": "./audio/56/5673038c39fb5e91.mp3", "w_ddi": "./audio/e5/e5f866c5b433d5a9.mp3", "w_va": "./audio/d9/d9f9f466b6074468.mp3", "w_coca": "./audio/5a/5aef4200ada43bd2.mp3", "w_balo": "./audio/c2/c2c223f34a94e491.mp3", "w_socola": "./audio/4c/4c405d1ebbf2c449.mp3", "w_xeoto": "./audio/d3/d375399c7e4cbda8.mp3", "w_tivi": "./audio/88/889ce1ef4ae0b868.mp3", "w_dixe": "./audio/41/419e99a8570550be.mp3", "w_dade": "./audio/ea/ea0b674a7743ec1f.mp3", "c_v": "./audio/7d/7dc4588fad26e12b.mp3", "w_nico": "./audio/c3/c36f7fa07725d1f3.mp3", "w_sori": "./audio/aa/aae6039c35e45c9e.mp3", "t_ba1": "./audio/0c/0c7c18ad08c7f2a7.mp3", "t_ba2": "./audio/ae/aeb87d18ee9e36fb.mp3", "w_rada": "./audio/a8/a8a10eccce8037f8.mp3", "t_ba3": "./audio/7c/7c6950c3b4274f23.mp3", "t_ba4": "./audio/61/61d2c95c885c3c47.mp3", "t_ba5": "./audio/c6/c69cb10381ad2ca0.mp3", "t_ba6": "./audio/d5/d54195c264da1f3d.mp3", "t_ba_all": "./audio/62/62d1b1269c4e451b.mp3", "t_ngang": "./audio/65/6520f742e62c7bd0.mp3", "t_sac": "./audio/73/73990b0dad5f429a.mp3", "t_huyen": "./audio/98/98ccb2717747f5de.mp3", "t_hoi": "./audio/aa/aa6ff9a3bafebbd3.mp3", "t_nga": "./audio/27/276eb9258e1ebd3b.mp3", "t_nang": "./audio/9c/9cb432c6f4ad3f9c.mp3", "tp_1": "./audio/14/14b5f0a78c063707.mp3", "tp_2": "./audio/26/264cf0f8d6de36df.mp3", "tp_3": "./audio/af/af4c788933076044.mp3", "th_thuvi": "./audio/a7/a7d4031f76a86fe5.mp3", "th_baba": "./audio/cf/cf4f5800b7e2babe.mp3", "th_coco": "./audio/4d/4d08431dba8c196f.mp3", "th_cama": "./audio/f1/f112744670381bc7.mp3", "th_trada": "./audio/96/965eda37f5301ea2.mp3", "th_venha": "./audio/7f/7f079895bb7afe29.mp3", "th_chagio": "./audio/53/5335650d6a3b6de7.mp3", "th_phobo": "./audio/f4/f45b1fb42ad5b801.mp3", "th_tenga": "./audio/2a/2ae7efb4d2811433.mp3", "th_lyle": "./audio/49/491f92da5363eeeb.mp3", "th_dicho": "./audio/bf/bf9ca74f64969770.mp3", "hw_vowels_slow": "./audio/11/114aaf4f57daafad.mp3", "hw_full_demo": "./audio/75/752fe5b7706fa991.mp3", "ex_caphe": "./audio/75/75b32abae5c29b38.mp3", "ex_capheda": "./audio/8a/8a995888df223c3b.mp3", "ex_trasua": "./audio/4d/4df204b05fe71a7b.mp3", "ex_bome": "./audio/01/018c0b4e416e80e0.mp3", "ex_chioi": "./audio/ca/cad36764da04a04b.mp3", "ex_odau": "./audio/b3/b3e50febf23466dd.mp3", "ex_dibo": "./audio/48/48e214b2813eea82.mp3", "s001_m": "./audio/97/97953398187a4cfd.mp3", "s001_m_slow": "./audio/c7/c7e88e6ae74d03f9.mp3", "s001_f": "./audio/c8/c85d3d4ed6c45db4.mp3", "s001_f_slow": "./audio/8b/8b9fb83890b9b4b5.mp3", "s002": "./audio/55/557195d0d846ea71.mp3", "s002_slow": "./audio/09/09bbf5c19b5f27dc.mp3", "s003": "./audio/68/68cb0a96f54871bc.mp3", "s003_slow": "./audio/bb/bbcda09dd1efff15.mp3", "s004": "./audio/54/54b246305857437a.mp3", "s004_slow": "./audio/79/79a6429b51615ff3.mp3", "s005": "./audio/b4/b4eab856d0dbed2f.mp3", "s005_slow": "./audio/eb/eb042fa9e11a26a2.mp3", "ex_chaca": "./audio/df/df953847784c09bc.mp3", "hw_ba6_slow": "./audio/a0/a0aff2f37d1d5c21.mp3", "vs_a": "./audio/d9/d9019fafc2343767.mp3", "vw_a": "./audio/a1/a16d675c7425e910.mp3", "vs_aw": "./audio/5e/5eb10fe6ed6554e5.mp3", "vw_aw": "./audio/6c/6c83c31533cf69a4.mp3", "vs_aa": "./audio/83/83d59f485cb5c991.mp3", "vw_aa": "./audio/87/87d455b47c9ffb19.mp3", "vs_e": "./audio/4a/4af5fe98a09c85fa.mp3", "vw_e": "./audio/85/858e99c7c985e9b6.mp3", "vs_ee": "./audio/ac/ac4850ddc88a8899.mp3", "vw_ee": "./audio/40/402f8a71987fd16c.mp3", "vs_i": "./audio/f0/f0ba4e6909f33839.mp3", "vw_i": "./audio/5a/5a0a62dfd68c168b.mp3", "vs_o": "./audio/2a/2ad4f6328ed8c4cc.mp3", "vw_o": "./audio/32/32b554aa05513b08.mp3", "vs_oo": "./audio/ae/aec0359968b3536e.mp3", "vw_oo": "./audio/53/533bc536189d5447.mp3", "vs_ow": "./audio/a8/a89e74154440c555.mp3", "vw_ow": "./audio/07/07af7eb13cc78af1.mp3", "vs_u": "./audio/aa/aadde47956a89db0.mp3", "vw_u": "./audio/34/341bd76b4ada75d0.mp3", "vs_uw": "./audio/49/49891d9daea41d65.mp3", "vw_uw": "./audio/bd/bd74dc564a899533.mp3", "vs_y": "./audio/f0/f0ba4e6909f33839.mp3", "vw_y": "./audio/53/53642a290d3ec51e.mp3", "cs_b": "./audio/ab/ab894fca9b2ceda4.mp3", "cn_b": "./audio/63/6363c113a7f5cf2a.mp3", "cw_b": "./audio/a1/a16d675c7425e910.mp3", "cs_c": "./audio/07/07af7eb13cc78af1.mp3", "cn_c": "./audio/e5/e52a0c18e517392d.mp3", "cw_c": "./audio/9e/9e53abdca9bbb2b4.mp3", "cs_d": "./audio/f2/f2028144a42f40ce.mp3", "cn_d": "./audio/3e/3e38765994878c7c.mp3", "cw_d": "./audio/2e/2e0464a73fc36a9f.mp3", "cs_dd": "./audio/94/94d0f995a0c49a8f.mp3", "cn_dd": "./audio/4a/4ad14e21e7ffd52b.mp3", "cw_dd": "./audio/5a/5a0a62dfd68c168b.mp3", "cs_g": "./audio/ba/baf58e17ff6b6136.mp3", "cn_g": "./audio/44/446b10ea48685da0.mp3", "cw_g": "./audio/6a/6a84922e5c51606d.mp3", "cs_h": "./audio/d4/d4ea81e0c44d4168.mp3", "cn_h": "./audio/18/18b51389a6c9733c.mp3", "cw_h": "./audio/2e/2ee4b16447bc23b7.mp3", "cs_k": "./audio/9e/9e53abdca9bbb2b4.mp3", "cn_k": "./audio/9e/9e53abdca9bbb2b4.mp3", "cw_k": "./audio/61/6141b7b78bc32bb3.mp3", "cs_l": "./audio/31/310219d2f221f17b.mp3", "cn_l": "./audio/de/de36e1f8d12d947b.mp3", "cw_l": "./audio/40/402f8a71987fd16c.mp3", "cs_m": "./audio/26/26e68e4f5ecff1f4.mp3", "cn_m": "./audio/79/7903b0d4c903830f.mp3", "cw_m": "./audio/3f/3fa161a26a746fd9.mp3", "cs_n": "./audio/c6/c6126ee4c0d6fe9c.mp3", "cn_n": "./audio/cd/cd4e47471b9ae4b5.mp3", "cw_n": "./audio/ad/ad132fd13e244d18.mp3", "cs_p": "./audio/3e/3e4873147007658c.mp3", "cn_p": "./audio/a6/a6b675c56a025420.mp3", "cw_p": "./audio/be/beb6bde13851aaba.mp3", "cs_q": "./audio/b5/b55c9f5e550f573f.mp3", "cn_q": "./audio/f5/f5642246dac49f5e.mp3", "cw_q": "./audio/dd/dd5ed1367bdf5b43.mp3", "cs_r": "./audio/86/8638d2ea2a963726.mp3", "cn_r": "./audio/69/69910dca63d7f278.mp3", "cw_r": "./audio/f4/f4c99688ca86babb.mp3", "cs_s": "./audio/0c/0c3b5ff835817144.mp3", "cn_s": "./audio/a5/a5d40cea0be3f854.mp3", "cw_s": "./audio/78/785367d60f1769a7.mp3", "cs_t": "./audio/7b/7b1b2dbf649f0c8f.mp3", "cn_t": "./audio/a6/a6080c18f01374e9.mp3", "cw_t": "./audio/da/dadf9cc84c7bbd32.mp3", "cs_v": "./audio/d8/d8beeff8cc600ff0.mp3", "cn_v": "./audio/65/651908566d9311c0.mp3", "cw_v": "./audio/a9/a9847ed5ad198e53.mp3", "cs_x": "./audio/da/da143a759ef48123.mp3", "cn_x": "./audio/fa/fa4e8ff475a170ae.mp3", "cw_x": "./audio/85/858e99c7c985e9b6.mp3", "cs_ch": "./audio/1d/1d95673a4471eed3.mp3", "cw_ch": "./audio/55/55937aee03e37a89.mp3", "cs_gh": "./audio/ba/baf58e17ff6b6136.mp3", "cw_gh": "./audio/4c/4c6fd28aa7ca289d.mp3", "cs_gi": "./audio/85/85b33af242243054.mp3", "cw_gi": "./audio/35/358bcf39ff4fd744.mp3", "cs_ng": "./audio/8f/8f5224532694155b.mp3", "cw_ng": "./audio/78/78ce11b6b0beba76.mp3", "cs_nh": "./audio/f0/f0967de98e3a4a9a.mp3", "cw_nh": "./audio/05/05c1c9bc6d8e0267.mp3", "cs_kh": "./audio/69/6911147fc3625371.mp3", "cw_kh": "./audio/c4/c487eaac467db9f2.mp3", "cs_ph": "./audio/3e/3e27edd1971e4f1b.mp3", "cw_ph": "./audio/33/33335420165011bb.mp3", "cs_qu": "./audio/4c/4cc53784d64e2034.mp3", "cw_qu": "./audio/dd/dd5ed1367bdf5b43.mp3", "cs_th": "./audio/b9/b96e4c66d195e132.mp3", "cw_th": "./audio/b7/b7d2adffb47e95e9.mp3", "cs_tr": "./audio/db/db7a16e9f0a89c5c.mp3", "cw_tr": "./audio/d7/d744457c1b82016f.mp3", "cs_ngh": "./audio/8f/8f5224532694155b.mp3", "cw_ngh": "./audio/56/5619575ce37759c9.mp3"};
+
+// Audio engine
+let currentAudio = null;
+let globalRate = 0.80;
+let playSeq = 0;
+function stopLessonAudio() {
+  playSeq++;
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+}
+function setGlobalRate(r) {
+  globalRate = r;
+  document.getElementById('gspd062').classList.toggle('active', r === 0.62);
+  document.getElementById('gspd080').classList.toggle('active', r === 0.80);
+  document.getElementById('gspd100').classList.toggle('active', r === 1.0);
+  toast(`全局语速已切换为 ${r}x`);
+}
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => { el.style.display = 'none'; }, 2400);
+}
+
+function playRaw(key, rate = null, seq = null) {
+  const useRate = rate === null ? globalRate : rate;
+  return new Promise((resolve) => {
+    if (seq !== null && seq !== playSeq) { resolve(); return; }
+    const src = AUDIO[key];
+    if (!src) { toast('未找到音频：' + key); resolve(); return; }
+    if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+    const a = new Audio(src);
+    a.preservesPitch = true;
+    a.mozPreservesPitch = true;
+    a.webkitPreservesPitch = true;
+    a.playbackRate = useRate;
+    currentAudio = a;
+    a.onended = () => resolve();
+    a.onerror = () => resolve();
+    a.play().catch(() => { toast('音频播放被浏览器拦截，请再点一次'); resolve(); });
+  });
+}
+
+function play(key, rate = null) {
+  stopLessonAudio();
+  return playRaw(key, rate, playSeq);
+}
+
+async function playPair(sk, wk) {
+  stopLessonAudio();
+  const seq = playSeq;
+  await playRaw(sk, null, seq);
+  if (seq !== playSeq) return;
+  await new Promise(r => setTimeout(r, 880));
+  if (seq !== playSeq) return;
+  await playRaw(wk, null, seq);
+}
+
+// Per-card mic recorder
+const recStore = {};
+let activeRec = null;
+
+async function toggleCardRec(id, btn) {
+  if (activeRec && activeRec.id === id) {
+    activeRec.mr.stop();
+    return;
+  }
+  if (activeRec) {
+    activeRec.mr.stop();
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const chunks = [];
+    const mr = new MediaRecorder(stream);
+    mr.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+    mr.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(chunks, { type: 'audio/webm' });
+      if (recStore[id]?.url) URL.revokeObjectURL(recStore[id].url);
+      recStore[id] = { blob, url: URL.createObjectURL(blob) };
+      btn.classList.remove('rec-active');
+      btn.textContent = '🎙️ 重录';
+      const cmpBtn = document.getElementById('cmp_' + id);
+      if (cmpBtn) cmpBtn.disabled = false;
+      activeRec = null;
+      toast('录音完成！点击“对比”听原声 vs 你的声音');
+    };
+    activeRec = { id, mr };
+    btn.classList.add('rec-active');
+    btn.textContent = '⏹ 停止';
+    mr.start();
+  } catch (err) {
+    toast('无法打开麦克风，请在浏览器地址栏允许麦克风权限');
+  }
+}
+
+async function compareCard(id, audioKey, wordKey = '') {
+  if (!recStore[id]) { toast('请先点击“录我”录下你的发音'); return; }
+  if (wordKey) {
+    await playPair(audioKey, wordKey);
+  } else {
+    await play(audioKey);
+  }
+  const seq = playSeq;
+  await new Promise(r => setTimeout(r, 320));
+  if (seq !== playSeq) return;
+  if (currentAudio) currentAudio.pause();
+  const mine = new Audio(recStore[id].url);
+  currentAudio = mine;
+  mine.play();
+}
+
+// Homework 45s recorder
+let hwMr = null, hwChunks = [], hwBlobUrl = null, hwTimerInt = null, hwSec = 0;
+async function toggleHwRecord() {
+  const btn = document.getElementById('hwRecBtn');
+  if (hwMr && hwMr.state === 'recording') {
+    hwMr.stop();
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    hwChunks = [];
+    hwSec = 0;
+    document.getElementById('hwTimer').textContent = '00:00';
+    hwMr = new MediaRecorder(stream);
+    hwMr.ondataavailable = e => { if (e.data.size > 0) hwChunks.push(e.data); };
+    hwMr.onstop = () => {
+      clearInterval(hwTimerInt);
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(hwChunks, { type: 'audio/webm' });
+      if (hwBlobUrl) URL.revokeObjectURL(hwBlobUrl);
+      hwBlobUrl = URL.createObjectURL(blob);
+      document.getElementById('hwPlayBtn').disabled = false;
+      const dl = document.getElementById('hwDownloadBtn');
+      dl.href = hwBlobUrl;
+      dl.style.display = 'inline-flex';
+      btn.classList.remove('rec-active');
+      btn.textContent = '🎙️ 重新录制';
+      toast(`作业录音完成，时长 ${hwSec} 秒！可回放自检或下载`);
+    };
+    hwMr.start();
+    btn.classList.add('rec-active');
+    btn.textContent = '⏹ 停止录音';
+    hwTimerInt = setInterval(() => {
+      hwSec++;
+      const m = String(Math.floor(hwSec / 60)).padStart(2, '0');
+      const s = String(hwSec % 60).padStart(2, '0');
+      document.getElementById('hwTimer').textContent = `${m}:${s}`;
+      if (hwSec >= 55 && hwMr.state === 'recording') hwMr.stop();
+    }, 1000);
+  } catch (e) {
+    toast('无法打开麦克风，请在浏览器允许权限或直接用手机录音机录制');
+  }
+}
+function playHwRecord() {
+  if (!hwBlobUrl) return;
+  if (currentAudio) currentAudio.pause();
+  const a = new Audio(hwBlobUrl);
+  currentAudio = a;
+  a.play();
+}
+
+// Progress storage
+const STORE_KEY = 'vn_north_lesson01_progress_v1';
+let progress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+function saveProgress() { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); updateOverallBar(); }
+function addRep(id, target) {
+  progress[id] = (progress[id] || 0) + 1;
+  saveProgress();
+  const badge = document.getElementById('rep_' + id);
+  const card = document.getElementById('card_' + id);
+  if (badge) badge.textContent = `${progress[id]}/${target} 遍`;
+  if (card && progress[id] >= target) card.classList.add('mastered');
+}
+
+// Tab switcher
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Data strictly matching Handout Bài 1 P1-P8 (standalone sound + alphabet name + example word)
+const VOWELS = [
+  { id:'va', main:'A a', sub:'本身音: a ｜ 例: ba', tag:'元音 1', key:'vs_a', wordKey:'vw_a', wordLabel:'ba', desc:'嘴张大、舌放平，响亮拉长（例：ba 三/爸）', target:10 },
+  { id:'vaw', main:'Ă ă', sub:'字母名: á ｜ 例: ăn', tag:'元音 2', key:'vs_aw', nameKey:'vn_aw', nameLabel:'á', wordKey:'vw_aw', wordLabel:'ăn', desc:'⚠️ 字母名上扬读 á；在词里是短促的 a（不单独结尾）', target:10 },
+  { id:'vaa', main:'Â â', sub:'字母名: ớ ｜ 例: cân', tag:'元音 3', key:'vs_aa', nameKey:'vn_aa', nameLabel:'ớ', wordKey:'vw_aa', wordLabel:'cân', desc:'字母名读 ớ；在词里是极短促的央元音“呃”（不单独结尾）', target:10 },
+  { id:'ve', main:'E e', sub:'本身音: e ｜ 例: xe', tag:'元音 4', key:'vs_e', wordKey:'vw_e', wordLabel:'xe', desc:'嘴角向两边拉，舌尖抵下齿，开口较大（例：xe 车）', target:10 },
+  { id:'vee', main:'Ê ê', sub:'本身音: ê ｜ 例: lê', tag:'元音 5', key:'vs_ee', wordKey:'vw_ee', wordLabel:'lê', desc:'比 e 开口小更收紧，定住别滑成 ei（例：lê 梨）', target:10 },
+  { id:'vi', main:'I i', sub:'本身音: i ｜ 名: i ngắn ｜ 例: đi', tag:'元音 6', key:'vs_i', nameKey:'vn_i', nameLabel:'i ngắn', wordKey:'vw_i', wordLabel:'đi', desc:'短促微笑状，类似汉语“衣”（例：đi 去）', target:10 },
+  { id:'vo', main:'O o', sub:'本身音: o ｜ 例: to', tag:'元音 7', key:'vs_o', wordKey:'vw_o', wordLabel:'to', desc:'唇成圆形开口大（例：to 大）', target:10 },
+  { id:'voo', main:'Ô ô', sub:'本身音: ô ｜ 例: cô', tag:'元音 8', key:'vs_oo', wordKey:'vw_oo', wordLabel:'cô', desc:'比 o 开口小且更撮圆（例：cô 姑姑/女士）', target:10 },
+  { id:'vow', main:'Ơ ơ', sub:'本身音: ơ ｜ 例: cờ', tag:'元音 9', key:'vs_ow', wordKey:'vw_ow', wordLabel:'cờ', desc:'嘴唇放松不撮圆，汉语“饿/鹅”长音（例：cờ 旗）', target:10 },
+  { id:'vu', main:'U u', sub:'本身音: u ｜ 例: thu', tag:'元音 10', key:'vs_u', wordKey:'vw_u', wordLabel:'thu', desc:'嘴唇撮成小圆圈前突（例：thu 秋）', target:10 },
+  { id:'vuw', main:'Ư ư', sub:'本身音: ư ｜ 例: thư', tag:'难点！', key:'vs_uw', wordKey:'vw_uw', wordLabel:'thư', desc:'核心难点：舌在 u 位但嘴唇拉平裂开微笑（例：thư 信）', target:15 },
+  { id:'vy', main:'Y y', sub:'本身音: i ｜ 名: i dài ｜ 例: y tá', tag:'元音 12', key:'vs_y', nameKey:'vn_y', nameLabel:'i dài', wordKey:'vw_y', wordLabel:'y tá', desc:'字母名 i dài（长 i）；发音与 i 相同（例：y tá 护士）', target:10 },
+];
+
+const CONSONANTS = [
+  { id:'cb', main:'B b', sub:'本音: bờ ｜ 名: bê ｜ 例: ba', key:'cs_b', soundLabel:'bờ', nameKey:'cn_b', nameLabel:'bê', wordKey:'cw_b', wordLabel:'ba', desc:'双唇浊音，略带饱满内吸感', target:5 },
+  { id:'cc', main:'C c', sub:'本音: cờ ｜ 名: xê ｜ 例: ca', key:'cs_c', soundLabel:'cờ', nameKey:'cn_c', nameLabel:'xê', wordKey:'cw_c', wordLabel:'ca', desc:'不送气“哥”；只接 a/o/ô/ơ/u/ư', target:5 },
+  { id:'cd', main:'D d', sub:'本音: dờ ｜ 名: dê ｜ 河内 /z/', key:'cs_d', soundLabel:'dờ', nameKey:'cn_d', nameLabel:'dê', wordKey:'cw_d', wordLabel:'da dê', desc:'⚠️ 北部河内读英语 zoo 的 /z/，绝不读 y！', target:10 },
+  { id:'cdd', main:'Đ đ', sub:'本音: đờ ｜ 名: đê ｜ 例: đi', key:'cs_dd', soundLabel:'đờ', nameKey:'cn_dd', nameLabel:'đê', wordKey:'cw_dd', wordLabel:'đi', desc:'带横线的 đ 才是汉语“得”音！', target:8 },
+  { id:'cg', main:'G g', sub:'本音: gờ ｜ 名: giê ｜ 例: ga', key:'cs_g', soundLabel:'gờ', nameKey:'cn_g', nameLabel:'giê', wordKey:'cw_g', wordLabel:'ga', desc:'浊音 g；只接 a/o/ô/ơ/u/ư', target:5 },
+  { id:'ch', main:'H h', sub:'本音: hờ ｜ 名: hát ｜ 例: ha', key:'cs_h', soundLabel:'hờ', nameKey:'cn_h', nameLabel:'hát', wordKey:'cw_h', wordLabel:'ha', desc:'轻柔呼气“喝”', target:5 },
+  { id:'ck', main:'K k', sub:'本音/名: ca ｜ 例: kê', key:'cs_k', soundLabel:'ca', nameKey:'cn_k', nameLabel:'ca', wordKey:'cw_k', wordLabel:'kê', desc:'同 c 不送气；接 e/ê/i/y（你的笔记✅）', target:6 },
+  { id:'cl', main:'L l', sub:'本音: lờ ｜ 名: e lờ ｜ 例: lê', key:'cs_l', soundLabel:'lờ', nameKey:'cn_l', nameLabel:'e lờ', wordKey:'cw_l', wordLabel:'lê', desc:'舌尖抵上齿龈，清晰边音', target:5 },
+  { id:'cm', main:'M m', sub:'本音: mờ ｜ 名: e mờ ｜ 例: má', key:'cs_m', soundLabel:'mờ', nameKey:'cn_m', nameLabel:'e mờ', wordKey:'cw_m', wordLabel:'má', desc:'双唇鼻音“摸”', target:5 },
+  { id:'cn', main:'N n', sub:'本音: nờ ｜ 名: e nờ ｜ 例: ni cô', key:'cs_n', soundLabel:'nờ', nameKey:'cn_n', nameLabel:'e nờ', wordKey:'cw_n', wordLabel:'ni cô', desc:'舌尖抵上龈“呢”', target:5 },
+  { id:'cp', main:'P p', sub:'本音: pờ ｜ 名: pê ｜ 例: pin', key:'cs_p', soundLabel:'pờ', nameKey:'cn_p', nameLabel:'pê', wordKey:'cw_p', wordLabel:'pin', desc:'双唇轻闭弹开（多见外来词或韵尾）', target:5 },
+  { id:'cq', main:'Q q', sub:'本音: cu ｜ 名: quy ｜ 例: quê', key:'cs_q', soundLabel:'cu', nameKey:'cn_q', nameLabel:'quy', wordKey:'cw_q', wordLabel:'quê', desc:'永远写成 qu，河内清晰发 kw', target:8 },
+  { id:'cr', main:'R r', sub:'本音: rờ ｜ 名: e rờ ｜ 河内 /z/', key:'cs_r', soundLabel:'rờ', nameKey:'cn_r', nameLabel:'e rờ', wordKey:'cw_r', wordLabel:'ra đa', desc:'河内口语常与 d/gi 同读 /z/（教科书教轻颤）', target:8 },
+  { id:'cs', main:'S s', sub:'本音: sờ ｜ 名: ét sì ｜ 例: sơ ri', key:'cs_s', soundLabel:'sờ', nameKey:'cn_s', nameLabel:'ét sì', wordKey:'cw_s', wordLabel:'sơ ri', desc:'河内日常与 x 合流读平舌 s（不重卷舌）', target:6 },
+  { id:'ct', main:'T t', sub:'本音: tờ ｜ 名: tê ｜ 例: ti vi', key:'cs_t', soundLabel:'tờ', nameKey:'cn_t', nameLabel:'tê', wordKey:'cw_t', wordLabel:'ti vi', desc:'⚠️ 绝不送气！读近汉语“得”，不是“特”', target:8 },
+  { id:'cv', main:'V v', sub:'本音: vờ ｜ 名: vê ｜ 例: về', key:'cs_v', soundLabel:'vờ', nameKey:'cn_v', nameLabel:'vê', wordKey:'cw_v', wordLabel:'về', desc:'⚠️ 北部上齿轻咬下唇振动声带，绝不读 y！', target:10 },
+  { id:'cx', main:'X x', sub:'本音: xờ ｜ 名: ích xì ｜ 例: xe', key:'cs_x', soundLabel:'xờ', nameKey:'cn_x', nameLabel:'ích xì', wordKey:'cw_x', wordLabel:'xe', desc:'平舌清音“丝/西”', target:5 },
+];
+
+const COMBOS = [
+  { id:'co_ch', main:'ch', sub:'本音: chờ ｜ 例: chợ（市场）', key:'cs_ch', soundLabel:'chờ', wordKey:'cw_ch', wordLabel:'chợ', desc:'作为整体读，轻而不送气', target:6 },
+  { id:'co_tr', main:'tr', sub:'本音: trờ ｜ 例: trà（茶）', key:'cs_tr', soundLabel:'trờ', wordKey:'cw_tr', wordLabel:'trà', desc:'讲义提示略重/微卷；河内日常趋近 ch', target:6 },
+  { id:'co_pair', main:'chợ – trò', sub:'P4 成对慢速对比（含停顿）', key:'c_pair_ch_tr', desc:'感受讲义标注的 ch（轻）vs tr（清晰重）', target:6 },
+  { id:'co_kh', main:'kh', sub:'本音: khờ ｜ 例: khó（难）', key:'cs_kh', soundLabel:'khờ', wordKey:'cw_kh', wordLabel:'khó', desc:'喉部擦音清音（不是送气 k）', target:8 },
+  { id:'co_nh', main:'nh', sub:'本音: nhờ ｜ 例: nhà（家）', key:'cs_nh', soundLabel:'nhờ', wordKey:'cw_nh', wordLabel:'nhà', desc:'舌面鼻音，类似“捏”声母', target:6 },
+  { id:'co_ph', main:'ph', sub:'本音: phờ ｜ 例: phố（街）', key:'cs_ph', soundLabel:'phờ', wordKey:'cw_ph', wordLabel:'phố', desc:'直接读英语 f（“夫”）', target:6 },
+  { id:'co_th', main:'th', sub:'本音: thờ ｜ 例: thỏ（兔子）', key:'cs_th', soundLabel:'thờ', wordKey:'cw_th', wordLabel:'thỏ', desc:'✅ 真正的送气清音（同汉语“特”）', target:6 },
+  { id:'co_ng', main:'ng', sub:'本音: ngờ ｜ 例: ngô（玉米）', key:'cs_ng', soundLabel:'ngờ', wordKey:'cw_ng', wordLabel:'ngô', desc:'后鼻音作声母；接 a/o/ô/ơ/u/ư', target:10 },
+  { id:'co_ngh', main:'ngh', sub:'本音: ngờ ｜ 例: nghe（听）', key:'cs_ngh', soundLabel:'ngờ', wordKey:'cw_ngh', wordLabel:'nghe', desc:'发音同 ng；只接 e/ê/i', target:10 },
+  { id:'co_gh', main:'gh', sub:'本音: gờ ｜ 例: ghế（椅子）', key:'cs_gh', soundLabel:'gờ', wordKey:'cw_gh', wordLabel:'ghế', desc:'发音同 g；只接 e/ê/i', target:6 },
+  { id:'co_gi', main:'gi', sub:'本音: giờ ｜ 河内 /z/ ｜ 例: gì', key:'cs_gi', soundLabel:'giờ', wordKey:'cw_gi', wordLabel:'gì', desc:'河内读 /z/，与 d/r 同音', target:8 },
+  { id:'co_qu', main:'qu', sub:'本音: quờ ｜ 例: quê（家乡）', key:'cs_qu', soundLabel:'quờ', wordKey:'cw_qu', wordLabel:'quê', desc:'与后面元音整体拼读，发 kw', target:8 },
+];
+
+const SPELL_PAIRS = [
+  { id:'sp1', main:'ga – ghế', sub:'g + a / gh + ê', key:'sp_ga_ghe', desc:'e/ê/i 前必加 h', target:6 },
+  { id:'sp2', main:'ngô – nghe', sub:'ng + ô / ngh + e', key:'sp_ngo_nghe', desc:'e/ê/i 前必用 ngh', target:6 },
+  { id:'sp3', main:'cá – kê', sub:'c + a / k + ê', key:'sp_ca_ke', desc:'e/ê/i/y 前必用 k', target:6 },
+];
+
+const BASIC_WORDS = [
+  { id:'bw1', main:'cô ca', sub:'可乐 ｜ 拆音: cô · ca', key:'w_coca', desc:'注意 c 不送气，ô 圆唇小', target:15 },
+  { id:'bw2', main:'ba lô', sub:'背包 ｜ 拆音: ba · lô', key:'w_balo', desc:'音译词，b 浊音饱满', target:15 },
+  { id:'bw3', main:'sô cô la', sub:'巧克力 ｜ 拆音: sô · cô · la', key:'w_socola', desc:'三个平声连稳不飘', target:15 },
+  { id:'bw4', main:'xe ô tô', sub:'汽车 ｜ 拆音: xe · ô · tô', key:'w_xeoto', desc:'注意 tô 读近“都”不送气！', target:15 },
+  { id:'bw5', main:'ti vi', sub:'电视 ｜ 拆音: ti · vi', key:'w_tivi', desc:'t 不送气，v 清晰咬唇', target:15 },
+  { id:'bw6', main:'đi xe', sub:'坐车 ｜ 拆音: đi · xe', key:'w_dixe', desc:'đ 读饱满 d 音，x 平舌', target:15 },
+  { id:'bw7', main:'da dê', sub:'羊皮 ｜ 拆音: da · dê', key:'w_dade', desc:'河内两个 d 全读 /z/！', target:15 },
+  { id:'bw8', main:'ra đa', sub:'雷达 ｜ 拆音: ra · đa', key:'w_rada', desc:'对比：r 读 /z/ vs đ 读 d！', target:15 },
+  { id:'bw9', main:'ni cô', sub:'尼姑 ｜ 拆音: ni · cô', key:'w_nico', desc:'cô 嘴圆小', target:15 },
+  { id:'bw10', main:'sơ ri', sub:'越南樱桃 ｜ 拆音: sơ · ri', key:'w_sori', desc:'ơ 放松不撮圆，r 在河内轻读 /z/', target:15 },
+];
+
+const TONES_BA = [
+  { id:'tb1', main:'ba', sub:'1. 平声 (ngang) ｜ 无符号', key:'t_ba1', desc:'中高平稳拉平', target:10 },
+  { id:'tb2', main:'bá', sub:'2. 锐声 (sắc) ｜ ´', key:'t_ba2', desc:'明显上扬，尾音更高（勿等同中文2声）', target:10 },
+  { id:'tb3', main:'bà', sub:'3. 玄声 (huyền) ｜ `', key:'t_ba3', desc:'平缓柔和下滑，不中断', target:10 },
+  { id:'tb4', main:'bả', sub:'4. 问声 (hỏi) ｜ ̉', key:'t_ba4', desc:'柔和下降再轻扬，喉咙放松不卡顿', target:15 },
+  { id:'tb5', main:'bã', sub:'5. 跌声 (ngã) ｜ ˜', key:'t_ba5', desc:'🔥 难点：微降→喉咙瞬间顿挫→高扬！', target:20 },
+  { id:'tb6', main:'bạ', sub:'6. 重声 (nặng) ｜ .', key:'t_ba6', desc:'短促低沉，喉塞干脆刹死', target:15 },
+];
+
+const TONE_TABLE = [
+  { id:'tt1', main:'ba, cô', sub:'平声例词', key:'t_ngang', desc:'平稳连贯', target:5 },
+  { id:'tt2', main:'má, cá, có', sub:'锐声例词', key:'t_sac', desc:'上扬清晰', target:5 },
+  { id:'tt3', main:'bà, cà, về', sub:'玄声例词', key:'t_huyen', desc:'柔和低降', target:5 },
+  { id:'tt4', main:'cả, khổ', sub:'问声例词', key:'t_hoi', desc:'先降再轻提', target:5 },
+  { id:'tt5', main:'mã, nghĩ, lễ', sub:'跌声例词', key:'t_nga', desc:'感受中间断折顿挫', target:10 },
+  { id:'tt6', main:'cụ, chợ, vị', sub:'重声例词', key:'t_nang', desc:'干脆利落收尾', target:8 },
+];
+
+const THEMATIC = [
+  { id:'tm1', main:'ba – bá', sub:'爸爸 – 抓 ｜ 平声 vs 锐声', key:'th_baba', desc:'先平后扬，拉出反差', target:10 },
+  { id:'tm2', main:'cô – có', sub:'女士/姑 – 有 ｜ 平声 vs 锐声', key:'th_coco', desc:'保持 ngang 稳定，sắc 上挑', target:10 },
+  { id:'tm3', main:'cá – má', sub:'鱼 – 妈妈/脸颊 ｜ 锐声连读', key:'th_cama', desc:'慢读 3 遍后跟节奏连读', target:10 },
+  { id:'tm4', main:'trà đá', sub:'冰茶 ｜ 玄声 + 锐声', key:'th_trada', desc:'trà 平缓下降，đá 干脆上扬', target:10 },
+  { id:'tm5', main:'về nhà', sub:'回家 ｜ 双玄声', key:'th_venha', desc:'v 清晰咬唇，自然连读不拖尾', target:10 },
+  { id:'tm6', main:'chả giò', sub:'炸春卷 ｜ 问声 + 玄声', key:'th_chagio', desc:'chả 柔和拐弯，gi 读 /z/', target:10 },
+  { id:'tm7', main:'phở bò', sub:'牛肉粉 ｜ 问声 + 玄声', key:'th_phobo', desc:'保持 hỏi 轻柔，别读成 ngã', target:10 },
+  { id:'tm8', main:'té ngã', sub:'跌倒 ｜ 锐声 + 跌声', key:'th_tenga', desc:'核心：体会 ngã 的喉部折断感！', target:15 },
+  { id:'tm9', main:'lý lẽ', sub:'道理 ｜ 锐声 + 跌声', key:'th_lyle', desc:'千万别把 lẽ 读成问声 lẻ！', target:15 },
+  { id:'tm10', main:'đi chợ', sub:'去市场 ｜ 平声 + 重声', key:'th_dicho', desc:'chợ 短、低、干脆刹住', target:10 },
+  { id:'tm11', main:'thú vị', sub:'有趣 ｜ 锐声 + 重声', key:'th_thuvi', desc:'vị 咬唇且收尾利落不拖长', target:10 },
+];
+
+const TEST_A_WORDS = [
+  { id:'ta1', main:'cô ca', key:'w_coca' }, { id:'ta2', main:'ba lô', key:'w_balo' },
+  { id:'ta3', main:'xe ô tô', key:'w_xeoto' }, { id:'ta4', main:'đi xe', key:'w_dixe' },
+  { id:'ta5', main:'quê', key:'w_que' }, { id:'ta6', main:'ghế', key:'w_ghe' },
+  { id:'ta7', main:'nghe', key:'w_nghe' }, { id:'ta8', main:'chợ', key:'w_cho' },
+  { id:'ta9', main:'nghĩ', key:'w_nghi' }, { id:'ta10', main:'thú vị', key:'w_thuvi' },
+];
+
+const SPELL_QUIZ = [
+  { q:'P8原题1：___a / ___ế（选 g 或 gh）', opts:['ga / ghế','gha / gế','ga / gế'], ans:0, exp:'a 前用 g；ê 前必加 h 用 gh。' },
+  { q:'P8原题2：___ô / ___e（选 ng 或 ngh）', opts:['nghô / nge','ngô / nghe','ngô / nge'], ans:1, exp:'ô 前用 ng；e 前必用 ngh。' },
+  { q:'P8原题3：___á / ___ê（选 c 或 k）', opts:['cá / kê','ká / cê','cá / cê'], ans:0, exp:'a 前用 c；e/ê/i/y 前必用 k。' },
+  { q:'“听”怎么拼？', opts:['nge','nghe'], ans:1, exp:'e 前后鼻音必须写 ngh → nghe。' },
+  { q:'“想/思考”怎么拼？', opts:['ngĩ','nghĩ'], ans:1, exp:'i 前必须写 ngh → nghĩ。' },
+  { q:'“什么”怎么拼？', opts:['giì','gì'], ans:1, exp:'越南语 gi + i 时只保留一个 i → gì。' },
+  { q:'“玉米”怎么拼？', opts:['ngô','nghô'], ans:0, exp:'ô 前不能加 h → ngô。' },
+  { q:'“车站”怎么拼？', opts:['ga','gha'], ans:0, exp:'a 前用 g → ga。' },
+  { q:'“家乡”怎么拼？', opts:['qê','quê'], ans:1, exp:'q 永远必须和 u 绑在一起！' },
+  { q:'“护士”相关：以 y 开头的音，配 c/k 应该选哪个？（例：ký）', opts:['cý','ký'], ans:1, exp:'你在 P4 笔记写对了：k 可以和 e, ê, i, y 这 4 个一起用！' },
+];
+
+const LISTEN_QUIZ = [
+  { key:'t_ba4', opts:['ba','bá','bả','bã'], ans:2, exp:'柔和低降轻勾、喉咙不卡顿 → 问声 bả！' },
+  { key:'t_ba5', opts:['bả','bã','bạ','bà'], ans:1, exp:'中间有明显喉塞顿挫再上扬 → 跌声 bã！' },
+  { key:'t_ba6', opts:['bà','bạ','ba','bả'], ans:1, exp:'极短促沉底刹死 → 重声 bạ！' },
+  { key:'t_ba3', opts:['bá','bà','bả','bạ'], ans:1, exp:'平缓持续下滑无断裂 → 玄声 bà！' },
+  { key:'w_da', opts:['da','đa','va'], ans:0, exp:'河内 d 读 /z/；đ 读 d；v 咬唇读 /v/。' },
+  { key:'w_ddi', opts:['di','đi','vi'], ans:1, exp:'清楚饱满的 d 音 → đi（去）。' },
+  { key:'th_tenga', opts:['té ngả','té ngã','tè ngã'], ans:1, exp:'锐声 té + 跌声 ngã（跌倒）。' },
+  { key:'th_phobo', opts:['phở bò','phỡ bò','phở bỏ'], ans:0, exp:'问声 phở + 玄声 bò（牛肉粉）。' },
+];
+
+const DICT_QUIZ = [
+  { key:'w_coca', ans:'cô ca', telex:'coo ca', hint:'可乐（两个音节，中间空格）' },
+  { key:'w_balo', ans:'ba lô', telex:'ba loo', hint:'背包' },
+  { key:'w_dixe', ans:'đi xe', telex:'ddi xe', hint:'坐车' },
+  { key:'w_ghe', ans:'ghế', telex:'ghees', hint:'椅子（ê 前用 gh + 锐声）' },
+  { key:'w_nghe', ans:'nghe', telex:'nghe', hint:'听（e 前用 ngh）' },
+  { key:'w_cho', ans:'chợ', telex:'chowj', hint:'市场（ơ + 重声）' },
+  { key:'w_que', ans:'quê', telex:'quee', hint:'家乡（q 必配 u + ê）' },
+  { key:'th_phobo', ans:'phở bò', telex:'phowr bof', hint:'牛肉粉（问声 + 玄声）' },
+];
+
+const EXT_WORDS = [
+  { id:'ex1', main:'cà phê', sub:'咖啡 ｜ 拆音: c+à · ph+ê', key:'ex_caphe', desc:'全由今天学过的 c, ph, a, ê, 玄声组成！', target:10 },
+  { id:'ex2', main:'cà phê đá', sub:'冰咖啡 ｜ + đ+á', key:'ex_capheda', desc:'加个 đ（d音）+ á（锐声），点咖啡必备', target:10 },
+  { id:'ex3', main:'trà sữa', sub:'奶茶 ｜ tr+à · s+ữ+a', key:'ex_trasua', desc:'复习 khó 的 s/tr 与难点元音 ư + 跌声!', target:15 },
+  { id:'ex4', main:'chả cá', sub:'鱼饼（河内名菜） ｜ ch+ả · c+á', key:'ex_chaca', desc:'问声 + 锐声，河内必吃名菜', target:10 },
+  { id:'ex5', main:'bố mẹ', sub:'爸爸妈妈 ｜ b+ố · m+ẹ', key:'ex_bome', desc:'锐声 + 重声，注意 mẹ 短促刹死', target:10 },
+  { id:'ex6', main:'chị ơi', sub:'姐姐（喊服务员） ｜ ch+ị · ơ+i', key:'ex_chioi', desc:'在餐厅叫女服务员开口就用它！', target:10 },
+  { id:'ex7', main:'ở đâu', sub:'在哪里 ｜ ở · đ+âu', key:'ex_odau', desc:'复习 ơ（放松）+ 问声 + đ', target:10 },
+  { id:'ex8', main:'đi bộ', sub:'走路/散步 ｜ đ+i · b+ộ', key:'ex_dibo', desc:'平声 + 重声，超高频日常动作', target:10 },
+];
+
+const PHRASES = [
+  {
+    num:'#001', tier:'第1梯队 · 每天用 10 次', vn:'Em chào <span class="hl">anh</span> / <span class="hl">chị</span> ạ.',
+    zh:'你好，哥 / 姐！', keys:[['🔊 喊哥版','s001_m','s001_m_slow'],['🔊 喊姐版','s001_f','s001_f_slow']],
+    match:'联动今天：<b>ch</b>（chào / chị）、<b>ạ</b>（重声干脆刹住）',
+    scene:'进任何咖啡店、粉店、便利店、上车第一句。对方大概率微笑回 <b>Chào em!</b> 或 <b>Em dùng gì ạ?</b>（你要点什么？）'
+  },
+  {
+    num:'#002', tier:'第1梯队 · 每天用 10+ 次', vn:'<span class="hl">V</span>âng ạ!',
+    zh:'好的！/ 是的！', keys:[['🔊 听原声','s002','s002_slow']],
+    match:'联动今天：<b>v</b>（清晰咬下唇读 /v/，北部绝不读 y！）、<b>ạ</b>（重声短促）',
+    scene:'北部最高频万能礼貌应答！听懂对方的话、答应店员/司机/老师都说这一句。'
+  },
+  {
+    num:'#003', tier:'第1梯队 · 每天用 5+ 次', vn:'<span class="hl">Ch</span>o em cái này ạ.',
+    zh:'请给我这个。', keys:[['🔊 听原声','s003','s003_slow']],
+    match:'联动今天：<b>ch</b>（轻声母）、<b>c</b>（不送气）、<b>o</b>（开口圆大）',
+    scene:'还不会念菜名时的救命神句！直接指着菜单图片说这句就能搞定点单。'
+  },
+  {
+    num:'#004', tier:'第1梯队 · 每天用 10 次', vn:'Em cảm <span class="hl">ơ</span>n ạ!',
+    zh:'谢谢您！', keys:[['🔊 听原声','s004','s004_slow']],
+    match:'联动今天：<b>ơ</b>（放松不撮圆，绝别读成 o/ô！）、<b>ạ</b>（重声）',
+    scene:'拿完咖啡、找完钱、下车、收到老师反馈收尾必说。'
+  },
+  {
+    num:'#005', tier:'第1梯队 · 每天用 5 次', vn:'<span class="hl">B</span>ao nhiêu tiền ạ?',
+    zh:'请问多少钱？', keys:[['🔊 听原声','s005','s005_slow']],
+    match:'联动今天：<b>b</b>（双唇饱满）、<b>t</b>（tiền 不送气！）、<b>ạ</b>',
+    scene:'买任何东西结账前问价。抓对方回复里的数字 + <b>nghìn</b>（千盾，比如 <i>ba mươi nghìn</i> = 30k）。'
+  },
+];
+
+function renderSoundCard(item, container, showNameBtn = false, showForvo = false) {
+  const reps = progress[item.id] || 0;
+  const done = reps >= item.target;
+  const div = document.createElement('div');
+  div.className = 'sound-card' + (done ? ' mastered' : '');
+  div.id = 'card_' + item.id;
+  const forvoWord = (item.main || '').split(/[–,/\s]+/)[0].toLowerCase();
+  const singleSoundLabel = item.soundLabel ? `单听(${item.soundLabel})` : '单听本音';
+  div.innerHTML = `
+    <div class="sc-head">
+      <div>
+        <div class="sc-main">${item.main}</div>
+        ${item.sub ? `<div class="sc-sub">${item.sub}</div>` : ''}
+      </div>
+      ${item.tag ? `<span class="sc-tag">${item.tag}</span>` : ''}
+    </div>
+    ${item.desc ? `<div class="sc-desc">${item.desc}</div>` : ''}
+    <div class="sc-controls">
+      ${item.wordKey
+        ? `<button class="btn primary" onclick="playPair('${item.key}', '${item.wordKey}')">🔊 本音+例词</button>
+           <button class="btn" onclick="play('${item.key}')">${singleSoundLabel}</button>`
+        : `<button class="btn primary" onclick="play('${item.key}')">🔊 播放</button>`}
+      ${showNameBtn && item.nameKey ? `<button class="btn" onclick="play('${item.nameKey}')">🔤 名(${item.nameLabel || '字母名'})</button>` : ''}
+      ${item.wordKey ? `<button class="btn" onclick="play('${item.wordKey}')">📖 词(${item.wordLabel})</button>` : `<button class="btn" onclick="play('${item.key}', 0.62)">🐢 超慢</button>`}
+      <button class="btn" onclick="toggleCardRec('${item.id}', this)">🎙️ 录我</button>
+      <button class="btn" id="cmp_${item.id}" onclick="compareCard('${item.id}', '${item.key}', '${item.wordKey || ''}')" disabled>🔁 对比</button>
+      ${showForvo ? `<a class="btn" href="https://forvo.com/search/${encodeURIComponent(forvoWord)}/vi/" target="_blank">Forvo</a>` : ''}
+      <button class="btn" onclick="addRep('${item.id}', ${item.target})">+1</button>
+      <span class="rep-badge" id="rep_${item.id}">${reps}/${item.target} 遍</span>
+    </div>
+  `;
+  container.appendChild(div);
+}
+
+// Render Tab 2
+VOWELS.forEach(x => renderSoundCard(x, document.getElementById('vowelsGrid'), true, false));
+CONSONANTS.forEach(x => renderSoundCard(x, document.getElementById('consonantsGrid'), true, true));
+COMBOS.forEach(x => renderSoundCard(x, document.getElementById('combosGrid'), false, false));
+SPELL_PAIRS.forEach(x => renderSoundCard(x, document.getElementById('spellingPairsGrid'), false, false));
+BASIC_WORDS.forEach(x => renderSoundCard(x, document.getElementById('basicWordsGrid'), false, false));
+TONES_BA.forEach(x => renderSoundCard(x, document.getElementById('tonesGrid'), false, false));
+TONE_TABLE.forEach(x => renderSoundCard(x, document.getElementById('toneTableGrid'), false, false));
+THEMATIC.forEach(x => renderSoundCard(x, document.getElementById('thematicGrid'), false, false));
+
+// Render Test A
+const testAGrid = document.getElementById('testAGrid');
+TEST_A_WORDS.forEach(w => {
+  const checked = !!progress['chk_' + w.id];
+  const d = document.createElement('div');
+  d.className = 'sound-card' + (checked ? ' mastered' : '');
+  d.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="sc-main" style="font-size:19px;">${w.main}</span>
+      <label style="font-size:12.5px; cursor:pointer; font-weight:700;">
+        <input type="checkbox" ${checked ? 'checked' : ''} onchange="progress['chk_${w.id}']=this.checked; this.closest('.sound-card').classList.toggle('mastered', this.checked); saveProgress();" /> 已读熟
+      </label>
+    </div>
+    <div class="sc-controls">
+      <button class="btn primary" onclick="play('${w.key}')">🔊 听</button>
+      <button class="btn" onclick="play('${w.key}', 0.62)">🐢 超慢</button>
+      <button class="btn" onclick="toggleCardRec('${w.id}', this)">🎙️ 录我</button>
+      <button class="btn" id="cmp_${w.id}" onclick="compareCard('${w.id}', '${w.key}')" disabled>🔁 对比</button>
+    </div>`;
+  testAGrid.appendChild(d);
+});
+
+// Render Spelling Quiz
+const sqBox = document.getElementById('spellQuizBox');
+SPELL_QUIZ.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'quiz-item';
+  div.innerHTML = `
+    <div class="quiz-q">${i + 1}. ${item.q}</div>
+    <div class="quiz-opts">
+      ${item.opts.map((o, oi) => `<button class="btn" onclick="checkQuiz('sq_${i}', ${oi}, ${item.ans}, '${item.exp.replace(/'/g, "\\'")}', this)">${o}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="sq_${i}"></div>`;
+  sqBox.appendChild(div);
+});
+
+// Render Listen Quiz
+const lqBox = document.getElementById('listenQuizBox');
+LISTEN_QUIZ.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'quiz-item';
+  div.innerHTML = `
+    <div class="quiz-q">第 ${i + 1} 题：
+      <button class="btn primary" onclick="play('${item.key}')">🔊 盲听</button>
+      <button class="btn" onclick="play('${item.key}', 0.62)">🐢 超慢</button>
+    </div>
+    <div class="quiz-opts">
+      ${item.opts.map((o, oi) => `<button class="btn" onclick="checkQuiz('lq_${i}', ${oi}, ${item.ans}, '${item.exp.replace(/'/g, "\\'")}', this)">${o}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="lq_${i}"></div>`;
+  lqBox.appendChild(div);
+});
+
+function checkQuiz(fbId, chosen, ans, exp, btn) {
+  const fb = document.getElementById(fbId);
+  btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('done'));
+  if (chosen === ans) {
+    btn.classList.add('done');
+    fb.className = 'quiz-feedback ok';
+    fb.textContent = '✅ 回答正确！' + exp;
+  } else {
+    fb.className = 'quiz-feedback err';
+    fb.textContent = '❌ 再听/再想一下：' + exp;
+  }
+}
+
+// Render Dictation Quiz
+const dqBox = document.getElementById('dictationBox');
+DICT_QUIZ.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'quiz-item';
+  div.innerHTML = `
+    <div class="quiz-q">第 ${i + 1} 题：
+      <button class="btn primary" onclick="play('${item.key}')">🔊 听写播放</button>
+      <button class="btn" onclick="play('${item.key}', 0.62)">🐢 超慢</button>
+      <span class="small-note">（${item.hint}）</span>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+      <input class="dict-input" id="dq_in_${i}" placeholder="用越语 Telex 敲答案..." />
+      <button class="btn teal" onclick="checkDict(${i})">批改</button>
+      <button class="btn" onclick="toast('Telex 按键参考：${item.telex} → ${item.ans}')">Telex 提示</button>
+    </div>
+    <div class="quiz-feedback" id="dq_fb_${i}"></div>`;
+  dqBox.appendChild(div);
+});
+
+function normVi(s) { return s.trim().toLowerCase().replace(/\s+/g, ' ').normalize('NFC'); }
+function checkDict(i) {
+  const item = DICT_QUIZ[i];
+  const val = normVi(document.getElementById('dq_in_' + i).value);
+  const ans = normVi(item.ans);
+  const fb = document.getElementById('dq_fb_' + i);
+  if (!val) { fb.className = 'quiz-feedback err'; fb.textContent = '请先输入答案哦！'; return; }
+  if (val === ans) {
+    fb.className = 'quiz-feedback ok';
+    fb.textContent = `✅ 完全正确！${item.ans}（Telex: ${item.telex}）`;
+  } else {
+    fb.className = 'quiz-feedback err';
+    fb.textContent = `❌ 你输入的是“${val}”，标准答案是“${item.ans}”（Telex 敲法：${item.telex}）。注意检查帽子/钩/声调！`;
+  }
+}
+
+// Render Tab 4
+EXT_WORDS.forEach(x => renderSoundCard(x, document.getElementById('extGrid'), false, false));
+
+const pBox = document.getElementById('phrasesBox');
+const PHRASE_DATA = [{"id": "s001", "num": "#001", "day": "Day 1", "tier": "第1梯队 · 每天用 10+ 次", "scene": "进咖啡店、粉店、便利店、上课、打车开口第一句万能问候。", "match": "联动第 01 课：ch（chào / chị / chú 轻而不送气）、c（cô 不送气）、重声 ạ（短促喉塞刹尾）。", "liaison": "Em 轻读带过，重音落在 chào 和称呼（anh/chị/cô/chú）上；句尾敬词 ạ 必须轻、短、低沉干脆刹住，绝不拖长。", "slotLabel": "🔄 换称呼对象（点一下直接换词并听整句）：", "variants": [{"slotText": "anh", "slotZh": "哥(男店员/同辈)", "slotSay": "anh", "fullVn": "Em chào anh ạ.", "fullZh": "你好，哥！", "chips": [{"t": "Em", "zh": "我·晚辈"}, {"t": "chào", "zh": "问好"}, {"t": "anh", "zh": "哥"}, {"t": "ạ.", "zh": "礼貌敬词"}]}, {"slotText": "chị", "slotZh": "姐(女店员/同辈)", "slotSay": "chị", "fullVn": "Em chào chị ạ.", "fullZh": "你好，姐！", "chips": [{"t": "Em", "zh": "我·晚辈"}, {"t": "chào", "zh": "问好"}, {"t": "chị", "zh": "姐"}, {"t": "ạ.", "zh": "礼貌敬词"}]}, {"slotText": "cô", "slotZh": "女老师/阿姨", "slotSay": "cô", "fullVn": "Em chào cô ạ.", "fullZh": "老师好！/ 阿姨好！", "chips": [{"t": "Em", "zh": "我·学生"}, {"t": "chào", "zh": "问好"}, {"t": "cô", "zh": "老师/阿姨"}, {"t": "ạ.", "zh": "礼貌敬词"}]}, {"slotText": "chú", "slotZh": "大叔(司机/保安)", "slotSay": "chú", "fullVn": "Em chào chú ạ.", "fullZh": "大叔好！", "chips": [{"t": "Em", "zh": "我·晚辈"}, {"t": "chào", "zh": "问好"}, {"t": "chú", "zh": "叔叔/大叔"}, {"t": "ạ.", "zh": "礼貌敬词"}]}], "date": "2026-12-21", "dayTopic": "第 01 课配套 · 万能问候、北部应答、点单结账与问价", "source": "lesson_01"}, {"id": "s002", "num": "#002", "day": "Day 1", "tier": "第1梯队 · 每天用 10+ 次", "scene": "北部最高频万能礼貌应答！听懂对方说话、答应店员/司机/老师都说这句。", "match": "联动第 01 课：v（北部清晰咬下唇读 /v/，绝不读 y！）、重声 ạ。", "liaison": "Vâng 清晰咬下唇发 /v/，后鼻音 -ng 共鸣饱满；紧接句尾 ạ 轻短下沉收住（注意：北越人说 Vâng ạ，南越才说 Dạ）。", "slotLabel": "🔄 换应答方式（北部高频回应）：", "variants": [{"slotText": "Vâng", "slotZh": "好的/是的", "slotSay": "Vâng", "fullVn": "Vâng ạ!", "fullZh": "好的！/ 是的！", "chips": [{"t": "Vâng", "zh": "好的/是的"}, {"t": "ạ!", "zh": "礼貌敬词"}]}, {"slotText": "Đúng rồi", "slotZh": "对的/没错", "slotSay": "Đúng rồi", "fullVn": "Đúng rồi ạ!", "fullZh": "对的！/ 没错！", "chips": [{"t": "Đúng rồi", "zh": "对的/没错"}, {"t": "ạ!", "zh": "礼貌敬词"}]}, {"slotText": "Được", "slotZh": "可以/行", "slotSay": "Được", "fullVn": "Được ạ!", "fullZh": "可以的！/ 行！", "chips": [{"t": "Được", "zh": "可以/行"}, {"t": "ạ!", "zh": "礼貌敬词"}]}], "date": "2026-12-21", "dayTopic": "第 01 课配套 · 万能问候、北部应答、点单结账与问价", "source": "lesson_01"}, {"id": "s003", "num": "#003", "day": "Day 1", "tier": "第1梯队 · 每天用 5+ 次", "scene": "不会念菜名时的救命点单神句，指着菜单图片或结账时直接套用。", "match": "联动第 01 课：ch（Cho）、c（cái / cốc / cà 不送气）、đ（đá 读饱满 d 音）。", "liaison": "Cho em 自然连成一个轻快节拍，核心重音放在你点的东西（如 cái này）上，末尾 ạ 轻短收尾。", "slotLabel": "🔄 换点单/结账内容（一招走遍餐厅咖啡馆）：", "variants": [{"slotText": "cái này", "slotZh": "这个(指菜单万能)", "slotSay": "cái này", "fullVn": "Cho em cái này ạ.", "fullZh": "请给我这个。", "chips": [{"t": "Cho", "zh": "给"}, {"t": "em", "zh": "我"}, {"t": "cái này", "zh": "这个"}, {"t": "ạ.", "zh": "礼貌敬词"}]}, {"slotText": "một cốc cà phê đá", "slotZh": "一杯冰咖啡(北部用cốc)", "slotSay": "một cốc cà phê đá", "fullVn": "Cho em một cốc cà phê đá ạ.", "fullZh": "请给我一杯冰咖啡。", "chips": [{"t": "Cho", "zh": "给"}, {"t": "em", "zh": "我"}, {"t": "một cốc", "zh": "一杯"}, {"t": "cà phê đá", "zh": "冰咖啡"}, {"t": "ạ.", "zh": "礼貌敬词"}]}, {"slotText": "thanh toán", "slotZh": "买单/结账(北部地道)", "slotSay": "thanh toán", "fullVn": "Cho em thanh toán ạ.", "fullZh": "请帮我买单/结账。", "chips": [{"t": "Cho", "zh": "给"}, {"t": "em", "zh": "我"}, {"t": "thanh toán", "zh": "买单/结账"}, {"t": "ạ.", "zh": "礼貌敬词"}]}], "date": "2026-12-21", "dayTopic": "第 01 课配套 · 万能问候、北部应答、点单结账与问价", "source": "lesson_01"}, {"id": "s004", "num": "#004", "day": "Day 1", "tier": "第1梯队 · 每天用 10+ 次", "scene": "接过咖啡、找完零钱、下车、下课道谢必说。", "match": "联动第 01 课：c（不送气）、ơ（ơn 嘴唇放松不撮圆，勿读成 o/ô！）、问声 cảm（柔和降折）。", "liaison": "cảm 结尾双唇一定要闭拢发 -m，自然语速下 -m 松开时顺势滑入元音 ơn（听感带一点轻柔的 cả-mơn 连音，但慢读绝不能吞掉双唇闭合！）。", "slotLabel": "🔄 加上称呼更地道亲切：", "variants": [{"slotText": "(通用不加称呼)", "slotZh": "谢谢您", "slotSay": "cảm ơn", "fullVn": "Em cảm ơn ạ!", "fullZh": "谢谢您！", "chips": [{"t": "Em", "zh": "我"}, {"t": "cảm ơn", "zh": "谢谢"}, {"t": "ạ!", "zh": "礼貌敬词"}]}, {"slotText": "anh", "slotZh": "谢谢哥", "slotSay": "anh", "fullVn": "Em cảm ơn anh ạ!", "fullZh": "谢谢哥！", "chips": [{"t": "Em", "zh": "我"}, {"t": "cảm ơn", "zh": "谢谢"}, {"t": "anh", "zh": "哥"}, {"t": "ạ!", "zh": "礼貌敬词"}]}, {"slotText": "chị", "slotZh": "谢谢姐", "slotSay": "chị", "fullVn": "Em cảm ơn chị ạ!", "fullZh": "谢谢姐！", "chips": [{"t": "Em", "zh": "我"}, {"t": "cảm ơn", "zh": "谢谢"}, {"t": "chị", "zh": "姐"}, {"t": "ạ!", "zh": "礼貌敬词"}]}, {"slotText": "cô", "slotZh": "谢谢老师/阿姨", "slotSay": "cô", "fullVn": "Em cảm ơn cô ạ!", "fullZh": "谢谢老师！/ 谢谢阿姨！", "chips": [{"t": "Em", "zh": "我"}, {"t": "cảm ơn", "zh": "谢谢"}, {"t": "cô", "zh": "老师/阿姨"}, {"t": "ạ!", "zh": "礼貌敬词"}]}], "date": "2026-12-21", "dayTopic": "第 01 课配套 · 万能问候、北部应答、点单结账与问价", "source": "lesson_01"}, {"id": "s005", "num": "#005", "day": "Day 1", "tier": "第1梯队 · 每天用 5+ 次", "scene": "买东西、打车、市场问价必说。", "match": "联动第 01 课：b（双唇浊音）、nh（nhiêu 舌面鼻音“捏”）、t（tiền 不送气，读近“颠”而非“天”！）。", "liaison": "Bao nhiêu 两个平声保持平稳不飘，tiền 玄声柔和下沉，句尾 ạ 短促点一下即可。", "slotLabel": "🔄 换问价主语：", "variants": [{"slotText": "(直接问)", "slotZh": "多少钱", "slotSay": "bao nhiêu", "fullVn": "Bao nhiêu tiền ạ?", "fullZh": "请问多少钱？", "chips": [{"t": "Bao nhiêu", "zh": "多少"}, {"t": "tiền", "zh": "钱"}, {"t": "ạ?", "zh": "礼貌敬词"}]}, {"slotText": "Cái này", "slotZh": "这个多少钱", "slotSay": "Cái này", "fullVn": "Cái này bao nhiêu tiền ạ?", "fullZh": "请问这个多少钱？", "chips": [{"t": "Cái này", "zh": "这个"}, {"t": "bao nhiêu", "zh": "多少"}, {"t": "tiền", "zh": "钱"}, {"t": "ạ?", "zh": "礼貌敬词"}]}, {"slotText": "Tổng cộng", "slotZh": "一共多少钱", "slotSay": "Tổng cộng", "fullVn": "Tổng cộng bao nhiêu tiền ạ?", "fullZh": "请问一共多少钱？", "chips": [{"t": "Tổng cộng", "zh": "一共/总共"}, {"t": "bao nhiêu", "zh": "多少"}, {"t": "tiền", "zh": "钱"}, {"t": "ạ?", "zh": "礼貌敬词"}]}], "date": "2026-12-21", "dayTopic": "第 01 课配套 · 万能问候、北部应答、点单结账与问价", "source": "lesson_01"}];
+const WORD_NOTES = {"em": {"phon": "元音 e + 双唇鼻音尾 -m · 平声", "note": "💡 越语按年龄辈分选代词：比对方年轻或对服务员/老师礼貌自称用 em。"}, "chào": {"phon": "ch（轻不送气）+ ao + 玄声（平缓降）", "note": "💡 见面打招呼、离开道别都能用 chào！"}, "anh": {"phon": "元音 a + -nh（河内带极短 i 滑音，近 ai-nh）· 平声", "note": "💡 称呼男同辈、年轻男店员、男司机（“哥”）。"}, "chị": {"phon": "ch + i + 重声（短促低沉刹住）", "note": "💡 称呼女同辈、女店员（“姐”）。"}, "cô": {"phon": "c（不送气“哥”）+ 小圆唇 ô · 平声", "note": "🀄 汉越词 = 汉字“姑”！用来尊称女老师，或与父母同辈的女性（阿姨）。"}, "chú": {"phon": "ch + 圆唇 u + 锐声（明显上扬）", "note": "🀄 汉越词 = 汉字“叔”！用来称呼比父亲略小的男性长辈、大叔司机、保安。"}, "ạ": {"phon": "单元音 a + 重声（. 低沉喉塞干脆刹死）", "note": "💡 万能礼貌句尾词：放在句末表示尊敬，切记读得又轻又短！"}, "vâng": {"phon": "v（咬下唇 /v/）+ 短 â + 后鼻音 -ng · 平声", "note": "💡 河内/北部标志应答词 = “好的/是的”（南越用 Dạ，学北越音必用 Vâng！）。"}, "đúng rồi": {"syls": [["Đúng", "对"], ["rồi", "了"]], "phon": "Đúng（đ 读“得”+ ung + 锐声）+ rồi（河内 r 读 /z/ + ôi + 玄声）", "note": "💡 口语超高频肯定句：“对啦 / 没错”！"}, "được": {"phon": "đ（“得”）+ 双元音 ươ（不撮圆）+ 塞音尾 -c · 重声", "note": "💡 万能词 = “可以 / 行 / 好”。"}, "cho": {"phon": "ch + 大圆唇 o · 平声", "note": "💡 本义“给”；点单固定句式 Cho + 自称(em) + 物品 = “请给我……”。"}, "cái này": {"syls": [["cái", "个/件"], ["này", "这"]], "phon": "cái（c 不送气 + ai + 锐声）+ này（n + ay 短 a + 玄声）", "note": "💡 越语定语后置核心规律：量词 cái（个）在前，指示词 này（这）在后 → 字面“个这”=“这个”！"}, "một cốc": {"syls": [["một", "一"], ["cốc", "杯"]], "phon": "một（m + ôt + 重声）+ cốc（c 不送气 + ôc + 锐声）", "note": "💡 北部地道词汇：河内“杯子”说 cốc（南越才说 ly）！"}, "cà phê đá": {"syls": [["cà", "咖"], ["phê", "啡"], ["đá", "冰"]], "phon": "cà phê（ph 读 f + 小口收紧 ê）+ đá（đ 读 d + á 锐声）", "note": "💡 越语修饰词后置：cà phê（咖啡）+ đá（冰块）= 冰咖啡！"}, "thanh toán": {"syls": [["thanh", "清"], ["toán", "算"]], "phon": "thanh（th 送气“特”+ anh）+ toán（t 不送气“得”+ oan + 锐声）", "note": "🀄 正宗汉越词 = 汉字“清算”！北部餐厅咖啡馆喊买单最地道得体的说法。"}, "cảm ơn": {"syls": [["cảm", "感"], ["ơn", "恩"]], "phon": "cảm（c 不送气 + am 闭双唇 + 问声）+ ơn（放松 ơ + 抵齿 -n）", "note": "🀄 汉越渊源 = 汉字“感恩”！注意 cảm 结尾一定要闭拢双唇发 -m。"}, "bao nhiêu": {"syls": [["Bao", "多"], ["nhiêu", "少"]], "phon": "Bao（b + ao · 平声）+ nhiêu（nh“捏”+ iêu · 平声）", "note": "💡 核心疑问词 = “多少”（不可只看单字，两个音节合起来表示多少）。"}, "tiền": {"phon": "t（不送气！读近“颠”绝不读“天”）+ iên + 玄声（平缓下滑）", "note": "🀄 正宗汉越词 = 汉字“钱”！中国人一秒记住。"}, "tổng cộng": {"syls": [["Tổng", "总"], ["cộng", "共"]], "phon": "Tổng（t 不送气 + ông + 问声）+ cộng（c 不送气 + ông + 重声）", "note": "🀄 正宗汉越词 = 汉字“总共”！结账问总价神词。"}, "xin lỗi": {"syls": [["Xin", "请/求"], ["lỗi", "错/罪"]], "phon": "Xin（x 平舌 + in 舌尖鼻音尾 · 平声）+ lỗi（l + ôi + 跌声 ngã 喉塞折扬）", "note": "💡 河内必练：lỗi 是跌声（~），中段必须轻轻顿一下再上扬！"}, "cho em hỏi": {"phon": "ch + o ｜ e + m ｜ h + oi + 问声", "note": "💡 固定礼貌开场：请问一下……（问路/找店/咨询万能）。"}, "cho em qua": {"phon": "ch + o ｜ e + m ｜ qu（介音 u）+ a", "note": "💡 联动第 02 课 P1/P2/P4 核心词 qua（u lướt + 韵腹 a）！人挤时说“借过”。"}, "hỏi": {"phon": "h + o（韵腹标调）+ i（半元音尾轻滑）+ 问声", "note": "💡 第 02 课韵尾类型：-i 半元音尾；问声本身在越语里就叫 thanh hỏi！"}, "qua": {"phon": "qu + 介音 u（lướt /w/）+ 韵腹 a · 平声", "note": "🀄 汉越同源 = “过”！第 02 课讲义 P1/P2/P4 重点分析词。"}, "không": {"phon": "kh（喉擦清音）+ ô + 后鼻音尾 -ng · 平声", "note": "💡 高频否定词 = “不 / 没有 / 不要”，结尾保持后鼻音 -ng 共鸣！"}, "hiểu": {"phon": "h + 双元音 iê（韵腹 ê 标调）+ u（半元音尾）+ 问声", "note": "🀄 汉越词 = 汉字“晓”（通晓/懂得）！问声柔和降折。"}, "không hiểu": {"syls": [["không", "不"], ["hiểu", "懂"]], "phon": "không（kh + ông）+ hiểu（h + iêu + 问声）", "note": "💡 实用保命词块：“听不懂 / 不明白”。"}, "nói": {"phon": "n + o（韵腹标调）+ i（半元音尾）+ 锐声", "note": "💡 高频动词 = “说 / 讲”（nói tiếng Việt = 说越南语）。"}, "chậm": {"phon": "ch（轻不送气）+ 短 â + 双唇鼻音尾 -m + 重声", "note": "💡 结尾 -m 必须闭拢双唇再干脆刹住重声（慢）！"}, "nói chậm": {"syls": [["nói", "说"], ["chậm", "慢"]], "phon": "nói（锐声上扬）+ chậm（重声闭唇短促）", "note": "💡 语序和中文一样：说(nói) + 慢(chậm)！"}, "lại": {"phon": "l + a（韵腹标调）+ i（半元音尾）+ 重声", "note": "💡 表示“再一次 / 重新”（nói lại = 再说一遍）。"}, "nói lại": {"syls": [["nói", "说"], ["lại", "再"]], "phon": "nói（锐声）+ lại（重声短促刹住）", "note": "💡 没听清对方的话时立刻接这句！"}, "giúp": {"phon": "gi（河内读 /z/！）+ u + 双唇塞音尾 -p（闭唇不喷气）+ 锐声", "note": "💡 第 02 课塞音尾范例：-p 只能配锐声/重声，嘴唇闭紧就停！"}, "nhà vệ sinh": {"syls": [["Nhà", "房/室"], ["vệ", "卫"], ["sinh", "生"]], "phon": "Nhà（P2词 nh+a+玄声）+ vệ（咬唇 /v/+ê+重声）+ sinh（s+i+舌面尾-nh）", "note": "🀄 汉越词核心：vệ sinh = 汉字“卫生”，前面加 nhà（房间）= 洗手间！"}, "khách sạn": {"syls": [["Khách", "客"], ["sạn", "栈"]], "phon": "Khách（kh+a+塞音尾-ch+锐声）+ sạn（s+a+舌尖尾-n+重声）", "note": "🀄 正宗汉越词 = 汉字“客栈”（现代越语指酒店/宾馆）！"}, "quán phở": {"syls": [["Quán", "馆/店"], ["phở", "河粉"]], "phon": "Quán（介音 u + 韵腹 a + -n + 锐声）+ phở（P2词 ph+ơ+问声）", "note": "🀄 quán = 汉越词“馆”（小店/餐馆），quán phở = 河粉店！"}, "ở đâu": {"syls": [["ở", "在"], ["đâu", "哪里"]], "phon": "ở（放松 ơ + 问声）+ đâu（đ“得”+ â + 半元音尾 u）", "note": "💡 越语问地点万能尾架：[地点] + ở đâu ạ?"}, "đá": {"phon": "đ（饱满 d 音）+ a + 锐声", "note": "💡 咖啡/饮料里的“冰块”（cà phê đá = 冰咖啡）。"}, "không đá": {"syls": [["không", "不要"], ["đá", "冰"]], "phon": "không（后鼻音 -ng）+ đá（锐声）", "note": "💡 点饮料高频：“去冰 / 不要冰”。"}, "cay": {"phon": "c（不送气）+ 短 a + 半元音尾 -y · 平声", "note": "💡 对比第 02 课 P3 的 tay：短 a 滑向 y，比 -ai 短促得多！"}, "không cay": {"syls": [["không", "不要"], ["cay", "辣"]], "phon": "không（-ng 尾）+ cay（短 -y 尾）", "note": "💡 吃粉/点菜防辣必说：“不要辣”！"}, "ít": {"phon": "i + 舌尖塞音尾 -t（闭气不爆破）+ 锐声", "note": "💡 “少 / 一点”（第 02 课塞音尾范例，绝不读成英文 it！）。"}, "đường": {"phon": "đ（“得”）+ 双元音 ươ（韵腹 ơ 标调）+ 后鼻音尾 -ng + 玄声", "note": "💡 对比第 02 课 P3 的 thưởng：同样是 ươ + ng，标调在 ơ 上！意思是“糖 / 路”。"}, "ít đường": {"syls": [["ít", "少"], ["đường", "糖"]], "phon": "ít（-t 锐声短促）+ đường（ươ+ng 玄声）", "note": "💡 点咖啡/奶茶神词：“少糖”！"}, "mang về": {"syls": [["mang", "带/拿"], ["về", "回"]], "phon": "mang（m+a+后鼻音 -ng）+ về（咬唇 /v/+ê+玄声）", "note": "💡 北部餐厅高频：“打包带走”！（máng 对比 mang，保持平声平稳）"}, "nhé": {"phon": "nh（舌面鼻音“捏”）+ 大开口 e + 锐声", "note": "💡 河内/北部标志性语气词！放句尾表示亲切、礼貌商量（“哦 / 吧”）。"}};
+const PHRASE_AUDIO = {"fs_s001_v0": "./audio/b8/b834353b211bd22d.mp3", "fn_s001_v0": "./audio/05/05c7f1642022e719.mp3", "w_anh": "./audio/e4/e4e70322fa160a0c.mp3", "w_em": "./audio/bd/bd8d92ec6bd978b1.mp3", "w_chào": "./audio/89/89418b15cc97cce6.mp3", "w_ạ": "./audio/11/11d517766d4dd995.mp3", "fs_s001_v1": "./audio/2f/2f203d4ccae2041b.mp3", "fn_s001_v1": "./audio/ca/ca65bc1ad287f3fc.mp3", "w_chị": "./audio/44/44d035698884ed33.mp3", "fs_s001_v2": "./audio/4d/4ded3ff43e6c2ead.mp3", "fn_s001_v2": "./audio/16/16f587408bd33ccd.mp3", "w_cô": "./audio/40/40e9b10beeef423f.mp3", "fs_s001_v3": "./audio/61/613f334644404b9d.mp3", "fn_s001_v3": "./audio/38/38565d27435ba60f.mp3", "w_chú": "./audio/e4/e4337c08839b4190.mp3", "fs_s002_v0": "./audio/4e/4ed5b6c58f9ada56.mp3", "fn_s002_v0": "./audio/a3/a341e01637461137.mp3", "w_vâng": "./audio/81/8104a9351a951a0d.mp3", "fs_s002_v1": "./audio/c5/c5f4111d408735f4.mp3", "fn_s002_v1": "./audio/9c/9c4df885f4c26afc.mp3", "w_đúng rồi": "./audio/1f/1f593c2750cee05a.mp3", "w_đúng": "./audio/e7/e741d6d225c907a7.mp3", "w_rồi": "./audio/d6/d6970c472964a75d.mp3", "fs_s002_v2": "./audio/a2/a2d57c678bbfaf29.mp3", "fn_s002_v2": "./audio/0b/0ba3ff10feff8ff4.mp3", "w_được": "./audio/58/58de96092ae34be9.mp3", "fs_s003_v0": "./audio/98/98c2c9334fb6cdf3.mp3", "fn_s003_v0": "./audio/fc/fcdf54051fa9823a.mp3", "w_cái này": "./audio/d8/d8baf716a752acd3.mp3", "w_cho": "./audio/d9/d92a8fa3b22bd20c.mp3", "w_cái": "./audio/49/49f36f6d5c557fec.mp3", "w_này": "./audio/9d/9dc425e0c788bad0.mp3", "fs_s003_v1": "./audio/42/4259cd8ba45923e2.mp3", "fn_s003_v1": "./audio/7c/7cd8f705091badf0.mp3", "w_một cốc cà phê đá": "./audio/d9/d942866cb870a8c3.mp3", "w_một cốc": "./audio/a3/a3d748ca332f510a.mp3", "w_một": "./audio/8d/8d3f137563c1a55f.mp3", "w_cốc": "./audio/39/39a8374c28b3be9d.mp3", "w_cà phê đá": "./audio/1b/1b6139e91859cf95.mp3", "w_cà": "./audio/2f/2f086239a42ea9fa.mp3", "w_phê": "./audio/3f/3f0f3856824f5c5e.mp3", "w_đá": "./audio/6f/6fc620f4613e6de8.mp3", "fs_s003_v2": "./audio/a7/a719626aea66402d.mp3", "fn_s003_v2": "./audio/c5/c558a0e0a6b60ecc.mp3", "w_thanh toán": "./audio/51/5139a2d1354cebeb.mp3", "w_thanh": "./audio/d9/d9ba69904bc696f0.mp3", "w_toán": "./audio/b8/b81cb40da72a722f.mp3", "fs_s004_v0": "./audio/0b/0b640ac646c83d31.mp3", "fn_s004_v0": "./audio/4f/4f8c217e1642b616.mp3", "w_cảm ơn": "./audio/44/4418371f81dce5f4.mp3", "w_cảm": "./audio/fb/fb18a007b7b5a8a6.mp3", "w_ơn": "./audio/c7/c7a8cc1528d21f63.mp3", "fs_s004_v1": "./audio/1f/1f84c17cd8a66cec.mp3", "fn_s004_v1": "./audio/df/df17379b53834852.mp3", "fs_s004_v2": "./audio/2c/2c9435057f1e895e.mp3", "fn_s004_v2": "./audio/d6/d6e47c456591e059.mp3", "fs_s004_v3": "./audio/29/2909bcd044b3156d.mp3", "fn_s004_v3": "./audio/84/84b03d7cbe9fa944.mp3", "fs_s005_v0": "./audio/bd/bd84baab0d58c0cb.mp3", "fn_s005_v0": "./audio/b7/b75ab723471ea539.mp3", "w_bao nhiêu": "./audio/2b/2bfaae72e6272242.mp3", "w_bao": "./audio/9a/9a2f76c59888e7d5.mp3", "w_nhiêu": "./audio/24/2435404521765b68.mp3", "w_tiền": "./audio/7f/7f6961e62fdbbd3d.mp3", "fs_s005_v1": "./audio/9d/9d4a1ef6972291a7.mp3", "fn_s005_v1": "./audio/e6/e6b1c9c15cb09a6b.mp3", "fs_s005_v2": "./audio/b1/b14a50ff6605ebb4.mp3", "fn_s005_v2": "./audio/80/807e32b12ce7a7b9.mp3", "w_tổng cộng": "./audio/70/70ffda76de953cde.mp3", "w_tổng": "./audio/20/20c018e76c9d9e97.mp3", "w_cộng": "./audio/69/6929c92adb0432ee.mp3", "fs_s006_v0": "./audio/c8/c8f57f380acc4508.mp3", "fn_s006_v0": "./audio/84/84f9e66f51cdd2c6.mp3", "w_cho em hỏi": "./audio/74/74e74a7621afe7ab.mp3", "w_xin lỗi": "./audio/d8/d84c7e7c84860ddd.mp3", "w_xin": "./audio/a6/a6c925d6646bd812.mp3", "w_lỗi": "./audio/57/572beeb03da6dd80.mp3", "w_hỏi": "./audio/27/27038b9c0527787b.mp3", "fs_s006_v1": "./audio/98/9879327e6543cb74.mp3", "fn_s006_v1": "./audio/87/87b2d64827d7b995.mp3", "fs_s006_v2": "./audio/79/794aebb0150c8a32.mp3", "fn_s006_v2": "./audio/15/15c1840ff0c8731f.mp3", "w_cho em qua": "./audio/69/6989323fc06b94d0.mp3", "w_qua": "./audio/52/52aa34e920203b6b.mp3", "fs_s007_v0": "./audio/58/58617d7e90e50ce4.mp3", "fn_s007_v0": "./audio/0a/0a6464ef414a9eb9.mp3", "w_nói chậm": "./audio/6b/6bbfd133879f230b.mp3", "w_không": "./audio/01/017e4f9d5ea9bed3.mp3", "w_hiểu": "./audio/96/969433551f5a2444.mp3", "w_nói": "./audio/8c/8c89bbbd4426c298.mp3", "w_chậm": "./audio/0d/0d2f3a27a73e15fe.mp3", "w_giúp": "./audio/c2/c2520cbfa3569d11.mp3", "fs_s007_v1": "./audio/20/203a2feeda19c355.mp3", "fn_s007_v1": "./audio/8a/8a200ff2486869e6.mp3", "w_không hiểu": "./audio/c7/c7b68e5ff5803f63.mp3", "fs_s007_v2": "./audio/be/be903a17a8ede0af.mp3", "fn_s007_v2": "./audio/57/575de7398e723b7e.mp3", "w_nói lại": "./audio/a2/a21c492a2db2728d.mp3", "w_lại": "./audio/48/489679324abf4034.mp3", "fs_s008_v0": "./audio/21/21eb6531927a891c.mp3", "fn_s008_v0": "./audio/3d/3d362c5bcf21b9a6.mp3", "w_nhà vệ sinh": "./audio/b3/b337b8881000c0c4.mp3", "w_nhà": "./audio/05/05c1c9bc6d8e0267.mp3", "w_vệ": "./audio/25/2588cde20daf20fb.mp3", "w_sinh": "./audio/b3/b35cbc13ecea11ac.mp3", "w_ở đâu": "./audio/db/db5d76662f6ed1b3.mp3", "w_ở": "./audio/f9/f9514186cf61495f.mp3", "w_đâu": "./audio/c7/c7f8cb6bd08fe1c4.mp3", "fs_s008_v1": "./audio/d1/d1355d19d7f9e06c.mp3", "fn_s008_v1": "./audio/79/795f33fdf1f290b4.mp3", "w_khách sạn": "./audio/f6/f6f8db398e8fdac4.mp3", "w_khách": "./audio/29/299bdaaa75ab8ffa.mp3", "w_sạn": "./audio/73/73bda11d8f9eb8b8.mp3", "fs_s008_v2": "./audio/a8/a82dbf5d38240af8.mp3", "fn_s008_v2": "./audio/38/38ba614a3bb51862.mp3", "w_quán phở": "./audio/fc/fc3b62d982ec8393.mp3", "w_quán": "./audio/1a/1aaa3333438ea906.mp3", "w_phở": "./audio/5e/5eb91208f0844e6d.mp3", "fs_s009_v0": "./audio/98/98620974a6126753.mp3", "fn_s009_v0": "./audio/6a/6a14f61a6d52e234.mp3", "w_không đá": "./audio/4e/4e490761da0e8de6.mp3", "w_nhé": "./audio/0b/0bae680656d9064d.mp3", "fs_s009_v1": "./audio/c9/c961be2da53a3ea8.mp3", "fn_s009_v1": "./audio/92/92fa278dbde38985.mp3", "w_không cay": "./audio/1a/1ae9c6e26a78bf15.mp3", "w_cay": "./audio/60/60d0b05e86ce77b3.mp3", "fs_s009_v2": "./audio/8b/8b118359e98aa7bb.mp3", "fn_s009_v2": "./audio/5c/5cc8242ba67a6404.mp3", "w_ít đường": "./audio/b3/b35de25fbbb3c64a.mp3", "w_ít": "./audio/a0/a09fc7a11969c86c.mp3", "w_đường": "./audio/0b/0b2fcd28fb3ecc46.mp3", "fs_s009_v3": "./audio/26/2697694c1e1ea945.mp3", "fn_s009_v3": "./audio/e5/e5da7c54bc6e0766.mp3", "w_mang về": "./audio/68/68cb4f29cd61ebff.mp3", "w_mang": "./audio/a0/a0513bad095ff4ac.mp3", "w_về": "./audio/5d/5d66e264deb39018.mp3"};
+
+function swNorm(t) {
+  return t.trim().toLowerCase().replace(/[.!?,;:。！？，、]+$/g, '').replace(/\s+/g, ' ');
+}
+
+function createSentenceWidget(opts) {
+  const { containerId, sentences, wordNotes, audio, getRate, toast } = opts;
+  const container = document.getElementById(containerId);
+  const state = {};
+  const recStore = {};
+  let activeAudio = null;
+  let activeMr = null;
+  let activeRecId = null;
+  let swSeq = 0;
+
+  function showMsg(m) {
+    if (toast) toast(m);
+  }
+  function stopAudio() {
+    swSeq++;
+    if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+    container.querySelectorAll('.sw-chip.speaking').forEach(x => x.classList.remove('speaking'));
+  }
+  function playKey(k, rateOverride = null, seq = null) {
+    const useRate = rateOverride !== null ? rateOverride : (getRate ? getRate() : 0.85);
+    return new Promise(res => {
+      if (seq !== null && seq !== swSeq) { res(); return; }
+      const src = audio[k];
+      if (!src) { showMsg('缺失音频: ' + k); res(); return; }
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      const a = new Audio(src);
+      a.preservesPitch = true;
+      a.mozPreservesPitch = true;
+      a.webkitPreservesPitch = true;
+      a.playbackRate = useRate;
+      activeAudio = a;
+      a.onended = () => res();
+      a.onerror = () => res();
+      a.play().catch(() => res());
+    });
+  }
+  function getVar(s) {
+    const st = state[s.id] || { vi: 0, scrOn: false };
+    return s.variants[st.vi] || s.variants[0];
+  }
+  function showDissect(s, chip) {
+    const box = document.getElementById(`sw_dis_${s.id}`);
+    if (!box) return;
+    const ck = swNorm(chip.t);
+    const info = wordNotes[ck] || {};
+    const sylBtns = (info.syls && info.syls.length > 1)
+      ? `<div class="sw-syl-row"><span style="font-size:12px;color:#475569;font-weight:700;">逐字单音节拆听：</span>` +
+        info.syls.map(([stxt, szh]) => `<button type="button" class="sw-syl-btn" data-syl="${swNorm(stxt)}">🔊 ${stxt}（${szh}）</button>`).join('') +
+        `</div>`
+      : '';
+    box.innerHTML = `
+      <div><span class="sw-dis-word">🔊 ${chip.t.replace(/[.!?,]+$/, '')}</span><span style="font-weight:700;color:#334155;">直译：${chip.zh}</span></div>
+      ${info.phon ? `<div class="sw-dis-phon">👄 河内拼读：${info.phon}</div>` : ''}
+      ${info.note ? `<div class="sw-dis-note">${info.note}</div>` : ''}
+      ${sylBtns}
+    `;
+    box.classList.add('on');
+    box.querySelectorAll('.sw-syl-btn').forEach(b => {
+      b.onclick = () => {
+        stopAudio();
+        playKey('w_' + b.dataset.syl, null, swSeq);
+      };
+    });
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    if (a.length > 1 && a.every((x, i) => x.t === arr[i].t)) {
+      [a[0], a[1]] = [a[1], a[0]];
+    }
+    return a;
+  }
+
+  function renderCard(s) {
+    if (!state[s.id]) state[s.id] = { vi: 0, scrOn: false, scrPool: [], scrPicked: [] };
+    const st = state[s.id];
+    const v = getVar(s);
+    const card = document.createElement('div');
+    card.className = 'sw-card';
+    card.id = 'sw_card_' + s.id;
+
+    const chipsHtml = v.chips.map((c, ci) => `
+      <button type="button" class="sw-chip" id="sw_ch_${s.id}_${ci}" data-ci="${ci}" title="点击慢读：${c.t}（${c.zh}）">
+        <span class="sw-chip-vn">${c.t}</span>
+        <span class="sw-chip-zh">${c.zh}</span>
+      </button>
+    `).join('');
+
+    const slotsHtml = (s.variants.length > 1) ? `
+      <div class="sw-slot-box">
+        <div class="sw-slot-label">${s.slotLabel || '🔄 替换练习（点一下直接换词并听新整句）：'}</div>
+        <div class="sw-slot-pills">
+          ${s.variants.map((vv, vi) => `<button type="button" class="sw-slot-pill ${vi === st.vi ? 'active' : ''}" data-vi="${vi}">${vv.slotText}（${vv.slotZh}）</button>`).join('')}
+        </div>
+      </div>
+    ` : '';
+
+    const recReady = !!recStore[s.id];
+    card.innerHTML = `
+      <div class="sw-head">
+        <div>
+          <span class="sw-num">${s.num}</span>
+          <span class="sw-tier">${s.tier}</span>
+          <span class="sw-day">${s.day}</span>
+        </div>
+      </div>
+      <div class="sw-chips-label">👆 点任意词块听慢速单词 + 看拼读与汉越词拆解：</div>
+      <div class="sw-chips">${chipsHtml}</div>
+      <div class="sw-full-zh">中文意思：${v.fullZh}</div>
+      <div class="sw-actions">
+        <button type="button" class="sw-btn primary" data-act="slow">🔊 整句慢读</button>
+        <button type="button" class="sw-btn" data-act="norm">🔉 整句常速</button>
+        <button type="button" class="sw-btn karaoke" data-act="karaoke">🎯 逐词带读→连读</button>
+        <button type="button" class="sw-btn" data-act="rec">${activeRecId === s.id ? '⏹ 停止' : (recReady ? '🎙️ 重录' : '🎙️ 录我')}</button>
+        <button type="button" class="sw-btn" data-act="cmp" ${recReady ? '' : 'disabled'}>🔁 对比</button>
+        <button type="button" class="sw-btn" data-act="scr">🧩 排词自测</button>
+      </div>
+      <div class="sw-dissect" id="sw_dis_${s.id}"></div>
+      ${slotsHtml}
+      <div class="sw-liaison">🗣️ <b>河内连读与轻重音：</b>${s.liaison}</div>
+      <div class="sw-meta">🔗 ${s.match}<br/>💬 <b>场景：</b>${s.scene}</div>
+      <div class="sw-scramble ${st.scrOn ? 'on' : ''}" id="sw_scr_${s.id}">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+          <strong style="font-size:13px;color:#312e81;">🧩 听音排词块挑战：先听整句，再按顺序点词块拼出句子！</strong>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="sw-btn" data-act="scrPlay">🔊 再听整句</button>
+            <button type="button" class="sw-btn" data-act="scrReset">🔄 重排</button>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:#4338ca;margin-top:4px;">目标中文：<b>${v.fullZh}</b></div>
+        <div class="sw-scr-ans" id="sw_scr_ans_${s.id}"></div>
+        <div class="sw-scr-pool" id="sw_scr_pool_${s.id}"></div>
+        <div class="sw-scr-fb" id="sw_scr_fb_${s.id}"></div>
+      </div>
+    `;
+
+    // Bind chip clicks
+    card.querySelectorAll('.sw-chip').forEach(btn => {
+      btn.onclick = () => {
+        const ci = Number(btn.dataset.ci);
+        const ch = v.chips[ci];
+        card.querySelectorAll('.sw-chip.active').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        showDissect(s, ch);
+        stopAudio();
+        btn.classList.add('speaking');
+        const seq = swSeq;
+        playKey('w_' + swNorm(ch.t), null, seq).then(() => {
+          btn.classList.remove('speaking');
+        });
+      };
+    });
+
+    // Bind slot pills
+    card.querySelectorAll('.sw-slot-pill').forEach(pill => {
+      pill.onclick = async () => {
+        const nvi = Number(pill.dataset.vi);
+        st.vi = nvi;
+        st.scrOn = false;
+        rerenderCard(s);
+        const nv = getVar(s);
+        stopAudio();
+        const seq = swSeq;
+        if (nv.slotSay) {
+          await playKey('w_' + swNorm(nv.slotSay), null, seq);
+          if (seq !== swSeq) return;
+          await new Promise(r => setTimeout(r, 700));
+          if (seq !== swSeq) return;
+        }
+        await playKey(`fs_${s.id}_v${nvi}`, 0.92, seq);
+      };
+    });
+
+    // Bind actions
+    card.querySelector('[data-act="slow"]').onclick = () => {
+      stopAudio();
+      playKey(`fs_${s.id}_v${st.vi}`, 0.92, swSeq);
+    };
+    card.querySelector('[data-act="norm"]').onclick = () => {
+      stopAudio();
+      playKey(`fn_${s.id}_v${st.vi}`, 1.0, swSeq);
+    };
+    card.querySelector('[data-act="karaoke"]').onclick = async () => {
+      stopAudio();
+      const seq = swSeq;
+      for (let i = 0; i < v.chips.length; i++) {
+        if (seq !== swSeq) return;
+        const ch = v.chips[i];
+        const el = document.getElementById(`sw_ch_${s.id}_${i}`);
+        card.querySelectorAll('.sw-chip.active,.sw-chip.speaking').forEach(x => x.classList.remove('active','speaking'));
+        if (el) el.classList.add('speaking','active');
+        showDissect(s, ch);
+        await playKey('w_' + swNorm(ch.t), null, seq);
+        if (el) el.classList.remove('speaking');
+        if (seq !== swSeq) return;
+        await new Promise(r => setTimeout(r, 850));
+      }
+      if (seq !== swSeq) return;
+      await new Promise(r => setTimeout(r, 250));
+      if (seq !== swSeq) return;
+      card.querySelectorAll('.sw-chip').forEach(x => x.classList.add('speaking'));
+      await playKey(`fs_${s.id}_v${st.vi}`, 0.92, seq);
+      card.querySelectorAll('.sw-chip.speaking').forEach(x => x.classList.remove('speaking'));
+    };
+
+    const recBtn = card.querySelector('[data-act="rec"]');
+    const cmpBtn = card.querySelector('[data-act="cmp"]');
+    recBtn.onclick = async () => {
+      if (activeMr && activeRecId === s.id) {
+        activeMr.stop();
+        return;
+      }
+      if (activeMr) activeMr.stop();
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = [];
+        const mr = new MediaRecorder(stream);
+        mr.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+        mr.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(chunks, { type: 'audio/webm' });
+          if (recStore[s.id]) URL.revokeObjectURL(recStore[s.id]);
+          recStore[s.id] = URL.createObjectURL(blob);
+          activeMr = null; activeRecId = null;
+          recBtn.classList.remove('rec-on');
+          recBtn.textContent = '🎙️ 重录';
+          cmpBtn.disabled = false;
+          showMsg('录音好了！点“对比”听原句 vs 你的发音');
+        };
+        activeMr = mr; activeRecId = s.id;
+        recBtn.classList.add('rec-on');
+        recBtn.textContent = '⏹ 停止';
+        mr.start();
+      } catch (err) {
+        showMsg('请允许浏览器使用麦克风权限');
+      }
+    };
+    cmpBtn.onclick = async () => {
+      if (!recStore[s.id]) return;
+      stopAudio();
+      const seq = swSeq;
+      await playKey(`fs_${s.id}_v${st.vi}`, 0.92, seq);
+      if (seq !== swSeq) return;
+      await new Promise(r => setTimeout(r, 320));
+      if (seq !== swSeq) return;
+      const mine = new Audio(recStore[s.id]);
+      activeAudio = mine;
+      mine.play();
+    };
+
+    card.querySelector('[data-act="scr"]').onclick = () => {
+      st.scrOn = !st.scrOn;
+      if (st.scrOn) {
+        st.scrPool = shuffle(v.chips.map((c, i) => ({ t: c.t, idx: i })));
+        st.scrPicked = [];
+        renderScramble(s);
+        card.querySelector('#sw_scr_' + s.id).classList.add('on');
+        stopAudio();
+        playKey(`fs_${s.id}_v${st.vi}`, 0.92, swSeq);
+      } else {
+        card.querySelector('#sw_scr_' + s.id).classList.remove('on');
+      }
+    };
+    card.querySelector('[data-act="scrPlay"]').onclick = () => {
+      stopAudio();
+      playKey(`fs_${s.id}_v${st.vi}`, 0.92, swSeq);
+    };
+    card.querySelector('[data-act="scrReset"]').onclick = () => {
+      st.scrPool = shuffle(v.chips.map((c, i) => ({ t: c.t, idx: i })));
+      st.scrPicked = [];
+      renderScramble(s);
+    };
+
+    if (st.scrOn) setTimeout(() => renderScramble(s), 0);
+    return card;
+  }
+
+  function renderScramble(s) {
+    const st = state[s.id];
+    const v = getVar(s);
+    const ansEl = document.getElementById(`sw_scr_ans_${s.id}`);
+    const poolEl = document.getElementById(`sw_scr_pool_${s.id}`);
+    const fbEl = document.getElementById(`sw_scr_fb_${s.id}`);
+    if (!ansEl || !poolEl || !fbEl) return;
+
+    ansEl.innerHTML = st.scrPicked.length
+      ? st.scrPicked.map((p, pos) => `<button type="button" class="sw-scr-chip placed" data-pos="${pos}">${p.t}</button>`).join('')
+      : '<span style="color:#94a3b8;font-size:12.5px;">点下面的词块依次拼句（已放好的词可再点移除）...</span>';
+
+    poolEl.innerHTML = st.scrPool.map((p, pi) => {
+      const used = st.scrPicked.some(x => x.idx === p.idx);
+      return `<button type="button" class="sw-scr-chip ${used ? 'used' : ''}" data-pi="${pi}">${p.t}</button>`;
+    }).join('');
+
+    ansEl.querySelectorAll('.sw-scr-chip').forEach(b => {
+      b.onclick = () => {
+        st.scrPicked.splice(Number(b.dataset.pos), 1);
+        fbEl.textContent = '';
+        renderScramble(s);
+      };
+    });
+    poolEl.querySelectorAll('.sw-scr-chip').forEach(b => {
+      b.onclick = () => {
+        const item = st.scrPool[Number(b.dataset.pi)];
+        st.scrPicked.push(item);
+        stopAudio();
+        playKey('w_' + swNorm(item.t), null, swSeq);
+        renderScramble(s);
+        if (st.scrPicked.length === v.chips.length) {
+          const ok = st.scrPicked.every((x, i) => x.t === v.chips[i].t);
+          if (ok) {
+            fbEl.className = 'sw-scr-fb ok';
+            fbEl.textContent = `🎉 语序完全正确！${v.fullVn}（${v.fullZh}）`;
+            setTimeout(() => playKey(`fs_${s.id}_v${st.vi}`, 0.92, swSeq), 450);
+          } else {
+            fbEl.className = 'sw-scr-fb err';
+            fbEl.textContent = '❌ 语序还差一点点，点上面已选词块拿下来重排试试（提示：再听一遍整句）！';
+          }
+        }
+      };
+    });
+  }
+
+  function rerenderCard(s) {
+    const old = document.getElementById('sw_card_' + s.id);
+    if (!old) return;
+    const nw = renderCard(s);
+    old.replaceWith(nw);
+  }
+
+  function renderAll(list) {
+    container.innerHTML = '';
+    list.forEach(s => container.appendChild(renderCard(s)));
+  }
+
+  if (opts.autoRender !== false) {
+    renderAll(sentences);
+  }
+  return { renderAll, renderCard, stopAudio, playKey, getVar };
+}
+
+createSentenceWidget({
+  containerId: 'phrasesBox',
+  sentences: PHRASE_DATA,
+  wordNotes: WORD_NOTES,
+  audio: PHRASE_AUDIO,
+  getRate: () => globalRate,
+  toast,
+});
+
+function updateOverallBar() {
+  const all = [...VOWELS, ...CONSONANTS, ...COMBOS, ...SPELL_PAIRS, ...BASIC_WORDS, ...TONES_BA, ...TONE_TABLE, ...THEMATIC, ...EXT_WORDS];
+  const done = all.filter(x => (progress[x.id] || 0) >= x.target).length;
+  const pct = Math.round((done / all.length) * 100);
+  document.getElementById('overallBar').style.width = pct + '%';
+  document.getElementById('overallText').textContent = `今日打卡通关卡片：${done} / ${all.length}（${pct}%）`;
+}
+updateOverallBar();
+</script>
+</body>
+</html>
