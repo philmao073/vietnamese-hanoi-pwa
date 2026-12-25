@@ -1,5 +1,5 @@
 /* Vietnamese Hanoi PWA Service Worker */
-const SHELL_CACHE = 'vn-pwa-shell-20261224092536';
+const SHELL_CACHE = 'vn-pwa-shell-20261225080502';
 const AUDIO_CACHE = 'vn-pwa-audio-v1';
 const PRECACHE = [
   "./",
@@ -10,8 +10,8 @@ const PRECACHE = [
   "./guide.html",
   "./lesson01.html",
   "./lesson02.html",
-  "./pwa_shell.css?v=20261224092536",
-  "./pwa_shell.js?v=20261224092536",
+  "./pwa_shell.css?v=20261225080502",
+  "./pwa_shell.js?v=20261225080502",
   "./pwa_shell.css",
   "./pwa_shell.js",
   "./manifest.webmanifest",
