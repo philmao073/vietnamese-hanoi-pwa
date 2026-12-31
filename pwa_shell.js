@@ -1,6 +1,6 @@
 /* Mobile WeChat/Desktop PWA Shell (auto-generated) */
 (function () {
-  const VN_LESSONS = [{"num": 2, "label": "第 02 课", "title": "音节结构与五大部件拆解", "slug": "lesson02.html", "orig": "第02课_音节结构与五大部件拆解.html"}, {"num": 1, "label": "第 01 课", "title": "字母发音与六声调", "slug": "lesson01.html", "orig": "第01课_字母发音与六声调.html"}];
+  const VN_LESSONS = [{"num": 6, "label": "第 06 课", "title": "餐厅点餐口味忌口与买单全流程", "slug": "lesson06.html", "orig": "第06课_餐厅点餐口味忌口与买单全流程.html"}, {"num": 5, "label": "第 05 课", "title": "时间钟点星期日期与预约", "slug": "lesson05.html", "orig": "第05课_时间钟点星期日期与预约.html"}, {"num": 4, "label": "第 04 课", "title": "打车指路与司机沟通实战", "slug": "lesson04.html", "orig": "第04课_打车指路与司机沟通实战.html"}, {"num": 3, "label": "第 03 课", "title": "数字变音铁律与越南盾报价", "slug": "lesson03.html", "orig": "第03课_数字变音铁律与越南盾报价.html"}, {"num": 2, "label": "第 02 课", "title": "音节结构与五大部件拆解", "slug": "lesson02.html", "orig": "第02课_音节结构与五大部件拆解.html"}, {"num": 1, "label": "第 01 课", "title": "字母发音与六声调", "slug": "lesson01.html", "orig": "第01课_字母发音与六声调.html"}];
   const VN_HAS_PDF = true;
   const VN_AUDIO_CACHE = 'vn-pwa-audio-v1';
   const VN_PUBLIC_PHRASES = "https://philmao073.github.io/vietnamese-hanoi-pwa/phrases.html";

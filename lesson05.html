@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>第 05 课：时间钟点、星期、逆序日期与预约表达</title>
+  <style>
+    :root { --bg:#f4f6fb; --card:#fff; --bd:#dde3ee; --text:#1e293b; --muted:#64748b; --primary:#1e40af; --primary-soft:#eff6ff; --accent:#0f766e; --accent-soft:#f0fdfa; --warn-soft:#fffbeb; --ok:#15803d; --err:#b91c1c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI","Microsoft YaHei UI",Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; font-size:14px; }
+    .container { max-width:1120px; margin:0 auto; padding:18px 16px 56px; }
+    .hero { background:linear-gradient(135deg, #4338ca 0%, #0f766e 100%); color:#fff; border-radius:15px; padding:20px 24px; margin-bottom:14px; box-shadow:0 8px 24px rgba(15,23,42,0.16); }
+    .hero-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+    .badge { background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.38); border-radius:999px; padding:3px 12px; font-size:12px; font-weight:700; }
+    .nav-home { color:#fff; text-decoration:none; font-size:12.2px; font-weight:700; background:rgba(255,255,255,0.17); padding:4px 9px; border-radius:7px; display:inline-block; margin-left:3px; margin-bottom:3px; }
+    .nav-home:hover { background:rgba(255,255,255,0.32); }
+    .hero h1 { margin:8px 0 5px; font-size:22px; }
+    .hero p { margin:0; color:#e0f2fe; font-size:13.2px; }
+    .progress-bar-wrap { margin-top:12px; background:rgba(255,255,255,0.22); border-radius:999px; height:9px; overflow:hidden; }
+    .progress-bar-fill { background:#4ade80; height:100%; width:0%; transition:width 0.25s; }
+    .progress-meta { margin-top:5px; font-size:12px; color:#e0e7ff; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+    .speed-bar { background:rgba(255,255,255,0.97); border:1.5px solid var(--bd); border-radius:11px; padding:9px 14px; margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; gap:7px; position:sticky; top:8px; z-index:45; box-shadow:0 4px 12px rgba(15,23,42,0.06); }
+    .tabs { display:flex; gap:7px; overflow-x:auto; padding-bottom:6px; margin-bottom:14px; border-bottom:2px solid var(--bd); }
+    .tab-btn { border:1px solid var(--bd); background:#fff; color:var(--text); padding:9px 14px; border-radius:10px 10px 0 0; font-size:13.2px; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .tab-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+    .card { background:#fff; border:1px solid var(--bd); border-radius:12px; padding:16px 18px; margin-bottom:14px; box-shadow:0 2px 6px rgba(15,23,42,0.03); }
+    .card.tool-box { border:2px solid #93c5fd; background:linear-gradient(135deg,#f8fafc,#eff6ff); }
+    .card h2 { margin:0 0 10px; font-size:17px; color:#1e3a8a; }
+    .card h3 { margin:14px 0 8px; font-size:15px; }
+    .callout { border-radius:8px; padding:11px 14px; margin:10px 0; font-size:13.2px; border-left:4px solid var(--primary); background:var(--primary-soft); }
+    .callout.warn { border-left-color:#d97706; background:var(--warn-soft); }
+    .callout.ok { border-left-color:#16a34a; background:#f0fdf4; }
+    .callout.teal { border-left-color:var(--accent); background:var(--accent-soft); }
+    table { width:100%; border-collapse:collapse; margin:8px 0; font-size:13px; }
+    th, td { border:1px solid var(--bd); padding:7px 10px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; font-weight:800; color:#1e3a8a; }
+    code { background:#e2e8f0; padding:1px 5px; border-radius:4px; font-family:Consolas,monospace; font-size:12.5px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:11px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fill, minmax(245px, 1fr)); gap:10px; }
+    .sound-card { background:#fff; border:1.5px solid var(--bd); border-radius:11px; padding:11px 13px; display:flex; flex-direction:column; justify-content:space-between; gap:7px; transition:all 0.14s; }
+    .sound-card.mastered { border-color:#22c55e; background:#f0fdf4; }
+    .sound-card.lit-snd { border-color:#0f766e !important; background:#ccfbf1 !important; }
+    .sound-card.lit-wrd { border-color:#eab308 !important; background:#fef9c3 !important; }
+    .sc-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+    .sc-main { font-size:17.5px; font-weight:800; color:var(--primary); line-height:1.3; }
+    .sc-sub { font-size:12.6px; color:var(--accent); font-weight:700; margin-top:2px; }
+    .sc-tag { font-size:11px; background:#e2e8f0; color:#334155; padding:2px 7px; border-radius:999px; white-space:nowrap; font-weight:700; }
+    .sc-desc { font-size:12.2px; color:var(--muted); }
+    .sc-controls { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+    .btn { border:1px solid #cbd5e1; background:#fff; color:var(--text); padding:5px 10px; border-radius:7px; font-size:12.3px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:4px; }
+    .btn:hover { background:var(--primary-soft); border-color:#93c5fd; color:var(--primary); }
+    .btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .btn.teal { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .btn.amber { background:#d97706; color:#fff; border-color:#d97706; }
+    .btn.sm { padding:3px 8px; font-size:12px; }
+    .btn.rec-on { background:#dc2626; color:#fff; border-color:#dc2626; animation:blk 1s infinite; }
+    .btn:disabled { opacity:0.45; cursor:not-allowed; }
+    @keyframes blk { 0%,100%{opacity:1} 50%{opacity:0.68} }
+    .rep-badge { font-size:11.5px; color:var(--muted); margin-left:auto; font-weight:700; }
+    .hw-box { background:linear-gradient(135deg,#f0fdfa,#eff6ff); border:2px solid #5eead4; border-radius:13px; padding:15px 17px; margin-bottom:14px; }
+    .timer { font-size:22px; font-weight:900; color:var(--accent); font-variant-numeric:tabular-nums; }
+    .dlg-line { background:#fff; border:1.5px solid #cbd5e1; border-radius:10px; padding:10px 12px; margin-bottom:8px; transition:all 0.12s; }
+    .dlg-line.lit { background:#fef9c3; border-color:#eab308; box-shadow:0 0 0 2px rgba(234,179,8,0.28); }
+    .dlg-role { display:inline-block; background:#e0f2fe; color:#075985; font-size:11.5px; font-weight:800; padding:1px 8px; border-radius:999px; margin-right:6px; }
+    .quiz-item { border:1px solid var(--bd); border-radius:10px; padding:11px 13px; margin-bottom:9px; background:#fafcff; }
+    .quiz-q { font-weight:700; margin-bottom:7px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .quiz-opts { display:flex; flex-wrap:wrap; gap:6px; }
+    .quiz-fb { margin-top:7px; font-size:12.6px; font-weight:700; }
+    .quiz-fb.ok { color:var(--ok); }
+    .quiz-fb.err { color:var(--err); }
+    .dict-input { padding:6px 10px; border:1.5px solid #94a3b8; border-radius:7px; font-size:14.5px; width:190px; }
+    .small-note { font-size:12.2px; color:var(--muted); }
+    .toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#0f172a; color:#fff; padding:8px 16px; border-radius:8px; font-size:13px; display:none; z-index:999; }
+    @media (max-width:720px) { .grid-2,.grid-3 { grid-template-columns:1fr; } .hero h1 { font-size:18px; } }
+
+.sw-card {
+  background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px;
+  padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  transition: border-color 0.2s, background 0.2s;
+}
+.sw-card.sw-loop-active { border-color: #0f766e; background: #f0fdfa; box-shadow: 0 0 0 3px rgba(15,118,110,0.16); }
+.sw-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.sw-num { display: inline-block; background: #1e40af; color: #fff; font-weight: 800; font-size: 12px; padding: 2px 9px; border-radius: 999px; margin-right: 6px; }
+.sw-tier { display: inline-block; background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.sw-day { display: inline-block; background: #f1f5f9; color: #475569; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 4px; }
+
+.sw-chips-label { font-size: 12px; color: #64748b; margin: 6px 0 6px; font-weight: 600; }
+.sw-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-bottom: 8px; }
+.sw-chip {
+  border: 2px solid #bfdbfe; background: #eff6ff; border-radius: 11px;
+  padding: 7px 12px; cursor: pointer; display: inline-flex; flex-direction: column;
+  align-items: center; justify-content: center; transition: all 0.14s; user-select: none; min-width: 62px;
+}
+.sw-chip:hover { border-color: #2563eb; background: #dbeafe; transform: translateY(-1px); }
+.sw-chip.active { border-color: #0f766e; background: #ccfbf1; }
+.sw-chip.speaking { border-color: #eab308 !important; background: #fef08a !important; transform: scale(1.06); box-shadow: 0 4px 12px rgba(234,179,8,0.35); }
+.sw-chip-vn { font-size: 19px; font-weight: 800; color: #1e3a8a; line-height: 1.2; }
+.sw-chip-zh { font-size: 11.5px; font-weight: 700; color: #475569; margin-top: 2px; }
+
+.sw-full-zh { font-size: 15.5px; font-weight: 800; color: #0f172a; margin: 4px 0 8px; }
+.sw-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 10px; }
+.sw-btn {
+  border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b;
+  padding: 5px 11px; border-radius: 8px; font-size: 12.6px; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.12s;
+}
+.sw-btn:hover { background: #eff6ff; border-color: #60a5fa; color: #1d4ed8; }
+.sw-btn.primary { background: #1e40af; color: #fff; border-color: #1e40af; }
+.sw-btn.primary:hover { background: #1e3a8a; }
+.sw-btn.karaoke { background: #d97706; color: #fff; border-color: #d97706; }
+.sw-btn.karaoke:hover { background: #b45309; }
+.sw-btn.teal { background: #0f766e; color: #fff; border-color: #0f766e; }
+.sw-btn.rec-on { background: #dc2626; color: #fff; border-color: #dc2626; animation: swBlink 1s infinite; }
+.sw-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+@keyframes swBlink { 0%,100%{opacity:1} 50%{opacity:0.68} }
+
+.sw-dissect {
+  display: none; background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 4px solid #0f766e;
+  border-radius: 0 10px 10px 0; padding: 10px 13px; margin: 8px 0 10px; font-size: 13px;
+}
+.sw-dissect.on { display: block; }
+.sw-dis-word { font-size: 16px; font-weight: 800; color: #0f766e; margin-right: 8px; }
+.sw-dis-phon { color: #334155; font-weight: 600; margin-top: 3px; }
+.sw-dis-note { color: #1e40af; font-weight: 700; margin-top: 4px; background: #eff6ff; display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 12.6px; }
+.sw-syl-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 7px; }
+.sw-syl-btn {
+  border: 1px solid #99f6e4; background: #fff; color: #0f766e; border-radius: 999px;
+  padding: 2px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.sw-syl-btn:hover { background: #ccfbf1; }
+
+.sw-slot-box {
+  background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 9px 12px; margin: 8px 0;
+}
+.sw-slot-label { font-size: 12.2px; font-weight: 700; color: #92400e; margin-bottom: 6px; }
+.sw-slot-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.sw-slot-pill {
+  border: 1.5px solid #fcd34d; background: #fff; color: #78350f; border-radius: 999px;
+  padding: 3px 11px; font-size: 12.4px; font-weight: 700; cursor: pointer; transition: all 0.12s;
+}
+.sw-slot-pill:hover { background: #fef3c7; }
+.sw-slot-pill.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+.sw-meta { font-size: 12.6px; color: #475569; margin-top: 6px; line-height: 1.55; }
+.sw-liaison {
+  background: #f0fdf4; border-left: 3px solid #16a34a; padding: 6px 10px;
+  border-radius: 0 7px 7px 0; font-size: 12.6px; color: #166534; margin-top: 7px;
+}
+
+.sw-scramble {
+  display: none; margin-top: 10px; background: #eef2ff; border: 1.5px dashed #818cf8;
+  border-radius: 10px; padding: 11px 13px;
+}
+.sw-scramble.on { display: block; }
+.sw-scr-ans {
+  min-height: 44px; background: #fff; border: 1.5px solid #c7d2fe; border-radius: 8px;
+  padding: 6px 9px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 7px 0;
+}
+.sw-scr-pool { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.sw-scr-chip {
+  border: 1.5px solid #6366f1; background: #fff; color: #312e81; font-weight: 800;
+  font-size: 14px; padding: 5px 11px; border-radius: 8px; cursor: pointer;
+}
+.sw-scr-chip:hover { background: #e0e7ff; }
+.sw-scr-chip.used { opacity: 0.3; pointer-events: none; }
+.sw-scr-chip.placed { background: #4338ca; color: #fff; border-color: #4338ca; }
+.sw-scr-fb { font-size: 13px; font-weight: 700; margin-top: 4px; }
+.sw-scr-fb.ok { color: #15803d; }
+.sw-scr-fb.err { color: #b91c1c; }
+
+  </style>
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="河内越语" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./pwa_shell.css?v=20261231080509" />
+  <script src="./pwa_shell.js?v=20261231080509"></script>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="hero-top">
+      <span class="badge">晨曦语言 · 综合讲义第 3 章（P12–P17）· 北部标准河内音</span>
+      <div><a class="nav-home" href="./index.html">🏠 总目录</a><a class="nav-home" href="./phrases.html">⭐ 金句库</a><a class="nav-home" href="./chart.html">🔊 185挂图</a><a class="nav-home" href="./lesson03.html">第03课</a><a class="nav-home" href="./lesson04.html">第04课</a><a class="nav-home" href="./lesson05.html">第05课</a><a class="nav-home" href="./lesson06.html">第06课</a></div>
+    </div>
+    <h1>第 05 课：时间钟点、星期、逆序日期与预约表达</h1>
+    <p>报钟点铁律（bốn/năm giờ）｜kém/rưỡi/nửa/tiếng｜星期防错位｜日→月→年逆序 & mùng 1–10｜拨钟点拼读器｜Day 14 金句 #054–#057</p>
+    <div class="progress-bar-wrap"><div id="overallBar" class="progress-bar-fill"></div></div>
+    <div class="progress-meta">
+      <span id="overallText">打卡进度加载中...</span>
+      <span>💡 主按钮默认【慢读核心词 → 0.88s停顿 → 慢读例句】，全程离线双击即用</span>
+    </div>
+  </div>
+
+  <div class="speed-bar">
+    <span style="font-weight:800;color:#1e3a8a;font-size:13px;">🎚️ 全局语速（默认慢速）：</span>
+    <button class="btn" id="gspd062" onclick="setGlobalRate(0.62)">🐌 0.62x</button>
+    <button class="btn active" id="gspd080" onclick="setGlobalRate(0.80)">🐢 0.80x 慢速(默认)</button>
+    <button class="btn" id="gspd100" onclick="setGlobalRate(1.0)">🔉 1.0x</button>
+    <button class="btn" id="gspd115" onclick="setGlobalRate(1.15)">⚡ 1.15x</button>
+    <button class="btn" onclick="stopAll()">⏹ 停</button>
+    <span class="small-note" style="margin-left:auto;">盲听/听写/小测全部跟随全局语速</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('t1',this)">📌 1. 报时间 4 大防坑 & 一天 5 时段</button>
+    <button class="tab-btn" onclick="switchTab('t2',this)">🔊 2. 讲义全量点读（钟点 · 星期 · 日期）</button>
+    <button class="tab-btn" onclick="switchTab('t3',this)">🕒 3. 交互拨钟点/日期器 & 三大闯关</button>
+    <button class="tab-btn" onclick="switchTab('t4',this)">🌱 4. 时间轴发散 & Day 14 金句</button>
+  </div>
+
+  <div class="tab-panel active" id="t1">
+      <div class="card">
+        <h2>📌 一眼看懂：越南语时间 4 大防坑铁律</h2>
+        <div class="callout warn">
+          <strong>⚠️ 四条保命规则（讲义 P12–P16 核心 + 深度发散）：</strong><br/>
+          1. <b>报几点钟绝不变音：</b>四点说 <b><code>bốn giờ</code></b>、五点说 <b><code>năm giờ</code></b>（严禁说 <code>tư giờ / lăm giờ</code>！）。<br/>
+          2. <b>“时刻” vs “时长”：</b>几点钟用 <code>giờ</code>；花了几个小时优先用 <b><code>tiếng</code></b>（<code>hai tiếng</code> 两小时）。<br/>
+          3. <b>双“半”决战（<code>nửa</code> vs <code>rưỡi</code>）：</b><b><code>nửa</code></b> = 半个（放单位前：<code>nửa tiếng</code> 半小时）；<b><code>rưỡi</code></b> = 另加一半（放单位后：<code>bảy giờ rưỡi</code> 七点半、<code>một tiếng rưỡi</code> 1.5 小时）。<br/>
+          4. <b>星期与日期逆序：</b><b><code>Thứ Hai = 星期一</code></b>（绝不是周二！）、<b><code>Thứ Tư = 星期三</code></b>；日期永远按 <b><code>ngày（日）→ tháng（月）→ năm（年）</code></b> 倒着说！
+        </div>
+        <h3>🕒 越南一天 5 个黄金时段切分表（别把上午 11 点说成 sáng！）</h3>
+        <table>
+          <thead><tr><th>时段词</th><th>大致时间范围</th><th>例句示范</th><th>中国学习者易错点</th></tr></thead>
+          <tbody>
+            <tr><td><code>sáng</code></td><td>凌晨 ~ <b>10:59</b></td><td><code>chín giờ sáng</code>（上午 9 点）</td><td>越南 10 点前算 sáng。</td></tr>
+            <tr><td><code>trưa</code></td><td><b>11:00 ~ 13:59</b></td><td><code>mười hai giờ trưa</code>（中午 12 点）</td><td>⚠️ <b>11 点起就说 <code>trưa</code></b>（中午饭点）！</td></tr>
+            <tr><td><code>chiều</code></td><td><b>14:00 ~ 17:59</b></td><td><code>ba giờ chiều</code>（下午 3 点）</td><td>15:00 口语远比 <code>mười lăm giờ</code> 常用！</td></tr>
+            <tr><td><code>tối</code></td><td><b>18:00 ~ 21:59</b></td><td><code>bảy giờ rưỡi tối</code>（晚上 7 点半）</td><td>晚上约饭/上课都用 tối。</td></tr>
+            <tr><td><code>đêm / khuya</code></td><td><b>22:00 ~ 04:00</b></td><td><code>mười một giờ đêm</code>（夜里 11 点）</td><td><code>khuya</code> 指深夜（联动拼读全书 P92！）。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <div class="tab-panel" id="t2"><div id="sectionsRoot"></div></div>
+  <div class="tab-panel" id="t3">
+    
+      <div class="card tool-box">
+        <h2>🕒 互动工具：越南语钟点 &amp; 日→月→年逆序日期拼读器</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;">
+          <div style="background:#fff;border:1.5px solid #c7d2fe;border-radius:11px;padding:12px;">
+            <strong style="color:#3730a3;">① 拨动钟点（自动生成口语 + 书面 + kém/rưỡi）</strong>
+            <div style="display:flex;gap:8px;align-items:center;margin:9px 0;">
+              <label>时: <input id="tpHour" type="number" min="0" max="23" value="19" class="dict-input" style="width:72px;" oninput="runTimePicker()"/></label>
+              <label>分: <input id="tpMin" type="number" min="0" max="59" value="45" class="dict-input" style="width:72px;" oninput="runTimePicker()"/></label>
+              <button class="btn sm" onclick="setTp(4,0)">4:00</button>
+              <button class="btn sm" onclick="setTp(5,30)">5:30</button>
+              <button class="btn sm" onclick="setTp(11,15)">11:15</button>
+            </div>
+            <div id="tpOut" style="font-size:13.5px;"></div>
+          </div>
+          <div style="background:#fff;border:1.5px solid #99f6e4;border-radius:11px;padding:12px;">
+            <strong style="color:#0f766e;">② 选日期（自动逆序 日→月→年 &amp; mùng 提示）</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:9px 0;">
+              <input id="dpDate" type="date" value="2026-12-29" class="dict-input" style="width:160px;" onchange="runDatePicker()"/>
+              <button class="btn sm" onclick="setDp('2026-01-01')">1月1日</button>
+              <button class="btn sm" onclick="setDp('2026-04-21')">4月21日</button>
+            </div>
+            <div id="dpOut" style="font-size:13.5px;"></div>
+          </div>
+        </div>
+      </div>
+    
+    
+    
+    <div class="card"><h2>👂 闯关 1：河内慢速盲听辨析</h2><div id="listenQuizBox"></div></div>
+    <div class="card"><h2>🧠 闯关 2：核心规则与防坑选择</h2><div id="ruleQuizBox"></div></div>
+    <div class="card"><h2>⌨️ 闯关 3：听音拼写打卡（Telex 输入）</h2><p class="small-note">按当前全局语速播放，输入正确越语词（支持忽略大小写/末尾标点）。</p><div id="dictBox"></div></div>
+  </div>
+  <div class="tab-panel" id="t4">
+    <div class="card"><h2>🌱 +15% 地道微延伸（河内街头进阶必备）</h2><div class="grid-3" id="extGrid"></div></div>
+    <div class="card">
+      <h2>⭐ 本课高频日常金句（Day 14 · 5 合 1 词块点读交互）</h2>
+      <p class="small-note">① 点词块听慢读 + 拆字音节 ② 🎯 逐词带读→连读 ③ 拼读解剖 &amp; 🀄 汉越词 ④ 🔄 替换槽 ⑤ 🗣️ 连读提示 + 🧩 排词自测</p>
+      <div id="phrasesBox"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const LESSON_NUM = 5;
+const AUDIO = {"l_0247c3b67a56": "./audio/60/603405e57b306c38.mp3", "l_0be2e9e68dce": "./audio/45/45cd56bf95f86806.mp3", "l_0be4bfe50d88": "./audio/81/81a010523ce5f8fe.mp3", "l_0ca3f92f5c9d": "./audio/90/901ca80f56f9b46f.mp3", "l_0d66c2f7c79e": "./audio/2a/2aa4df3ff8680d3d.mp3", "l_0d8e99739963": "./audio/1e/1ed9a210a4fcb264.mp3", "l_0ed6bc1d6ea4": "./audio/b8/b81ee5dcd3ed6a48.mp3", "l_0f1172793504": "./audio/0e/0e7d732ea327b885.mp3", "l_11da9521d0bc": "./audio/20/2076f6cab68b4bee.mp3", "l_11f4503f4e84": "./audio/25/25f54dafb326eb93.mp3", "l_12c9a5798cd3": "./audio/94/9411406fbc509cfa.mp3", "l_13c391c3d521": "./audio/13/13649e7a50f05192.mp3", "l_1661eb9fe846": "./audio/33/33e5f9bbe8d1cbbd.mp3", "l_193c24cde2dc": "./audio/7e/7eb614dedb43bd73.mp3", "l_1956036358ee": "./audio/85/85ec48720f6dbc43.mp3", "l_1c676cedc919": "./audio/58/58ea44023263068d.mp3", "l_1caaa58b0ed3": "./audio/22/22892b1397d4d3bc.mp3", "l_1d7fa02b96c7": "./audio/23/237631eb9414b33f.mp3", "l_1dd2c674645f": "./audio/44/44dc8d1e806eff80.mp3", "l_22b4cd9983d8": "./audio/b8/b8389934845bf701.mp3", "l_23e79d234423": "./audio/91/9143e7e7f8668131.mp3", "l_240799174e05": "./audio/d6/d64f6e8174b1dd25.mp3", "l_25b100cdf280": "./audio/eb/ebdec98d429a0796.mp3", "l_26f54e7acaff": "./audio/a7/a71dc5388ff5406f.mp3", "l_28f757a3d8c3": "./audio/18/1867534b74f51ede.mp3", "l_2a007a87babf": "./audio/07/070f3c264adbe5f4.mp3", "l_2bb3b648e9fc": "./audio/f2/f2678526aa27cb7e.mp3", "l_2e19aecb11e7": "./audio/ce/ce8ce94b6dde654a.mp3", "l_310e15c06dfb": "./audio/67/6797876b4497b303.mp3", "l_319d45f8c197": "./audio/17/17d7d9d09ec6d47c.mp3", "l_33779aeb4338": "./audio/2e/2e4d0dd034d98c84.mp3", "l_35b56cd4488e": "./audio/85/858e13efbf649ad1.mp3", "l_36a7f5f6f4b6": "./audio/8a/8a46ce25d29892ae.mp3", "l_37c7187fce64": "./audio/e2/e25e688dbe098807.mp3", "l_3c2f806f4121": "./audio/fc/fc9c785767de1661.mp3", "l_3f85cf09a182": "./audio/98/982d7a8f339de1ce.mp3", "l_429686f66b26": "./audio/db/dbe919d1d4fac2b2.mp3", "l_435ea463e38e": "./audio/3c/3cd0b185bebefd78.mp3", "l_44d409cc367f": "./audio/2f/2f6efeb21b69c17e.mp3", "l_4cfbaf252cac": "./audio/54/547220034e2bbb48.mp3", "l_4eb15991648d": "./audio/b4/b453f257eaffbf95.mp3", "l_512a52d12cb1": "./audio/b0/b0a30ac300ccb6fc.mp3", "l_538e555a6846": "./audio/cf/cf707a4cc12e6083.mp3", "l_54a68812a48f": "./audio/81/81d160b343346c0b.mp3", "l_58a5bc751113": "./audio/47/47cfd6fb35b155de.mp3", "l_59cca0e41d4d": "./audio/65/651438c9c62ef7cc.mp3", "l_5c0631a5af99": "./audio/6e/6e89751c64932413.mp3", "l_5c9fa2536c51": "./audio/94/94e0bc7461007372.mp3", "l_5d335bf0b8cb": "./audio/51/51fa5aff75869ad9.mp3", "l_5e66a53bca74": "./audio/5f/5f84f1e410ce06c8.mp3", "l_5fdc332da565": "./audio/ef/efbec00633471364.mp3", "l_6648b0a4abcf": "./audio/19/19e7661989a215a2.mp3", "l_6681556dfd68": "./audio/28/286e700d4ccaba4c.mp3", "l_66c7905a2558": "./audio/9e/9ee567c33e2f6fe2.mp3", "l_70fb9339febf": "./audio/fc/fc02c88df15cf3da.mp3", "l_73e20a60da2e": "./audio/b2/b22748e67607c0e8.mp3", "l_7571ff6b5c2c": "./audio/b7/b7c2a8cdd6c1e2d5.mp3", "l_765f6feb2bea": "./audio/68/68c6769115d664ce.mp3", "l_7787f15ade70": "./audio/4d/4db1c4506f7b8333.mp3", "l_7827032a1b59": "./audio/00/00d33ba77401716f.mp3", "l_7b0bdede8c0e": "./audio/ef/ef61ce80941c92a9.mp3", "l_83ad8229c936": "./audio/2b/2ba68980d600c0a2.mp3", "l_83cf3be816b2": "./audio/53/53413721cdc7ad79.mp3", "l_8454ed5910ff": "./audio/93/93edc330b4d60895.mp3", "l_867d8baf606c": "./audio/9c/9c9d35e2179d1ada.mp3", "l_8c5ef3bd285c": "./audio/8d/8d5e69ac9c39e65e.mp3", "l_8ef118d27d68": "./audio/ee/ee47f7930cd4b5f5.mp3", "l_929f532790ce": "./audio/de/de2e61388776ad47.mp3", "l_95cee3e1cd59": "./audio/0e/0ed5fd7c44f7c20f.mp3", "l_9652443ecd90": "./audio/5f/5f5bdf98b60a3104.mp3", "l_9a1700ef290a": "./audio/0c/0c1a3575f9739586.mp3", "l_9e9ee01a6cf9": "./audio/1d/1d7c603d7d49a347.mp3", "l_9f279e5da964": "./audio/17/17a38fa6d5843cc9.mp3", "l_a2111d86d7da": "./audio/83/83100f08a8d059af.mp3", "l_a3368f6e4d91": "./audio/96/96babfd267916ec6.mp3", "l_a42547e624b3": "./audio/82/82f792f5fcd6796b.mp3", "l_a6a56809d6eb": "./audio/8d/8d3bc7e47728f283.mp3", "l_a6f24d2dd7c2": "./audio/ed/edc958a5ca03437e.mp3", "l_a81e5c00935d": "./audio/9a/9aa0a188779b9c48.mp3", "l_a9b19c688cd7": "./audio/02/027a33596802c58b.mp3", "l_ab14d32cc099": "./audio/ab/abdcb3afa063d680.mp3", "l_ab64f9c71f8f": "./audio/15/1581d871d22bd109.mp3", "l_b01f13d389ab": "./audio/50/507236a32131203c.mp3", "l_b2ce38116645": "./audio/70/70d7995aeceff502.mp3", "l_b6c97d5a90d4": "./audio/83/83a0544396595e1c.mp3", "l_b8926f008538": "./audio/d5/d5aba38fa7ea111e.mp3", "l_b9a4163c4cd8": "./audio/56/56e8dfd04ccf4909.mp3", "l_bb96ab55187a": "./audio/c3/c338b58e095b3106.mp3", "l_c06b9af951e6": "./audio/67/678a98b6a8bed75c.mp3", "l_c342ef21df2d": "./audio/b7/b7540f4b63a8f0f2.mp3", "l_c43cf305dc32": "./audio/36/366f1020aa23e5e6.mp3", "l_c8b45656469e": "./audio/94/9417d8b44f3d4e16.mp3", "l_c8bce939f7b0": "./audio/fe/fe540c0d685a47a9.mp3", "l_ca2220c389bb": "./audio/45/45aff3e1aabdc73d.mp3", "l_cdab7036ce3a": "./audio/dc/dc192e8b6112d3ef.mp3", "l_cf1bd7a81b92": "./audio/f7/f7358ecdcadfef02.mp3", "l_cf73746122d1": "./audio/1a/1a3d23f51d733044.mp3", "l_d066bbc9fa1f": "./audio/81/81cbce308c49a225.mp3", "l_d1a7f15dafbe": "./audio/22/2282aea265c6c302.mp3", "l_d251ebfc50fb": "./audio/e2/e27b8f582e7f86d2.mp3", "l_d9f6d329e28c": "./audio/b2/b2abd8ab97988eb9.mp3", "l_da7b3e9bfe6d": "./audio/fd/fd05d872fb8431d2.mp3", "l_dbcfe286eda7": "./audio/75/75e0875fba06e020.mp3", "l_dcd0b8d12acf": "./audio/dc/dc092ddca24f830d.mp3", "l_de23063b4f05": "./audio/f0/f04fcd3b738f03b1.mp3", "l_e563e86e8f9c": "./audio/b2/b23133032e84f616.mp3", "l_e5785459b6d9": "./audio/45/451ffd6f14761c00.mp3", "l_e5d923aa5870": "./audio/48/48a1fd8364a7ef99.mp3", "l_eacf7068beb3": "./audio/7a/7a55c9ace88d3cdb.mp3", "l_ec3a34402fab": "./audio/98/98e16059385e6d74.mp3", "l_f01cc18213c5": "./audio/df/df664fe0d1fef22c.mp3", "l_f09db6441253": "./audio/e7/e761b2e185eed532.mp3", "l_f4fd3982c97a": "./audio/5b/5b4edec54bba4359.mp3", "l_fd83d97ba6ec": "./audio/76/763823cd2562387b.mp3"};
+const SECTIONS = [{"id": "clock_times", "title": "A1. 钟点表达 10 组全表（讲义 P12）", "tip": "学会 kém（差几分到下一整点）和 rưỡi（半点）！12 小时制 + 时段词是越南街头最自然的说法。", "grid_cls": "grid-2", "items": [{"id": "tm700", "main": "7:00 · bảy giờ / bảy giờ đúng", "sub": "七点 / 七点整", "tag": "P12", "sk": "l_28f757a3d8c3", "sl": "7点", "wk": "l_a81e5c00935d", "wl": "7点整", "desc": "đúng 表示“整点/准时”。", "target": 6}, {"id": "tm705", "main": "7:05 · bảy giờ năm phút", "sub": "七点零五分", "tag": "năm", "sk": "l_d066bbc9fa1f", "sl": "5分", "wk": "l_1661eb9fe846", "wl": "7:05", "desc": "不加 linh/lẻ，直接说 năm phút！", "target": 6}, {"id": "tm710", "main": "7:10 · bảy giờ mười phút", "sub": "七点十分", "tag": "P12", "sk": "l_0d66c2f7c79e", "sl": "10分", "wk": "l_9652443ecd90", "wl": "7:10", "desc": "口语常省略 phút 说 bảy giờ mười。", "target": 6}, {"id": "tm715", "main": "7:15 · bảy giờ mười lăm phút", "sub": "七点十五分（⚠️ lăm！）", "tag": "lăm", "sk": "l_6648b0a4abcf", "sl": "15分", "wk": "l_dcd0b8d12acf", "wl": "7:15", "desc": "15 分钟必变 lăm。", "target": 6}, {"id": "tm730", "main": "7:30 · bảy giờ rưỡi", "sub": "七点半（完整：bảy giờ ba mươi phút）", "tag": "rưỡi", "sk": "l_8ef118d27d68", "sl": "7点半", "wk": "l_33779aeb4338", "wl": "完整读", "desc": "点主按钮对比简读 rưỡi 与完整版！", "target": 6}, {"id": "tm745", "main": "7:45 · tám giờ kém mười lăm", "sub": "差十五分八点 / 七点四十五", "tag": "kém", "sk": "l_a6f24d2dd7c2", "sl": "7:45", "wk": "l_e563e86e8f9c", "wl": "差15分8点", "desc": "kém = 差；超过 30 分常倒数到下一整点！", "target": 6}, {"id": "tm850", "main": "8:50 · chín giờ kém mười", "sub": "差十分九点 / 八点五十", "tag": "kém", "sk": "l_58a5bc751113", "sl": "8:50", "wk": "l_ab14d32cc099", "wl": "差10分9点", "desc": "注意 chín giờ kém mười（不说 chín giờ kém mười...也可省略 phút）。", "target": 6}, {"id": "tm12", "main": "12:00 · mười hai giờ trưa", "sub": "中午十二点", "tag": "trưa", "sk": "l_bb96ab55187a", "sl": "中午", "wk": "l_1d7fa02b96c7", "wl": "12:00", "desc": "11:00–13:59 都算 trưa。", "target": 6}, {"id": "tm15", "main": "15:00 · ba giờ chiều", "sub": "下午三点（书面：mười lăm giờ）", "tag": "chiều", "sk": "l_0be4bfe50d88", "sl": "下午3点", "wk": "l_54a68812a48f", "wl": "15点", "desc": "日常口语优先用 ba giờ chiều！", "target": 6}, {"id": "tm1930", "main": "19:30 · bảy giờ rưỡi tối", "sub": "晚上七点半（书面：mười chín giờ ba mươi phút）", "tag": "tối", "sk": "l_f09db6441253", "sl": "晚7点半", "wk": "l_4cfbaf252cac", "wl": "19:30", "desc": "口语极简又地道！", "target": 6}, {"id": "tm4_5", "main": "4:00 & 5:00 · bốn giờ / năm giờ", "sub": "报点铁律：严禁说 tư giờ / lăm giờ！", "tag": "防错!", "sk": "l_240799174e05", "sl": "4点", "wk": "l_3c2f806f4121", "wl": "5点", "desc": "讲义 P13 核心红线提醒！", "target": 6}]}, {"id": "durations", "title": "A2. 时长表达 6 组（讲义 P13）", "tip": "记住 tiếng（小时/时长）vs giờ（点钟/时刻），以及 nửa（0.5）vs rưỡi（X.5）。", "grid_cls": "grid-3", "items": [{"id": "du1", "main": "một phút", "sub": "一分钟", "tag": "P13", "sk": "l_e5d923aa5870", "sl": "分钟", "wk": "l_11da9521d0bc", "wl": "1分钟", "desc": "phút = 分钟（-t 塞音锐声）。", "target": 6}, {"id": "du2", "main": "mười lăm phút", "sub": "十五分钟", "tag": "P13", "sk": "l_929f532790ce", "sl": "lăm", "wk": "l_6648b0a4abcf", "wl": "15分钟", "desc": "15 必读 lăm。", "target": 6}, {"id": "du3", "main": "nửa tiếng", "sub": "半小时 / ba mươi phút", "tag": "nửa", "sk": "l_d9f6d329e28c", "sl": "半小时", "wk": "l_435ea463e38e", "wl": "30分钟", "desc": "“半个……”必用 nửa 放前面！", "target": 6}, {"id": "du4", "main": "một tiếng / một giờ", "sub": "一小时", "tag": "P13", "sk": "l_d251ebfc50fb", "sl": "1小时", "wk": "l_c8bce939f7b0", "wl": "1小时", "desc": "口语时长首选 tiếng。", "target": 6}, {"id": "du5", "main": "một tiếng rưỡi", "sub": "一个半小时", "tag": "rưỡi", "sk": "l_1c676cedc919", "sl": "半(后置)", "wk": "l_8c5ef3bd285c", "wl": "1.5小时", "desc": "“X 个半”必用 rưỡi 放后面！", "target": 6}, {"id": "du6", "main": "hai tiếng", "sub": "两小时", "tag": "P13", "sk": "l_cdab7036ce3a", "sl": "小时", "wk": "l_36a7f5f6f4b6", "wl": "2小时", "desc": "不说 hai giờ 来表示持续两小时！", "target": 6}]}, {"id": "time_qa", "title": "B. 询问时间与耗时（讲义 P13–P14 全 8 句）", "tip": "全部可直接跟读录我对比！重点注意北部词 đến muộn（迟到/晚到）。", "grid_cls": "grid-2", "items": [{"id": "tq1", "main": "Bây giờ là mấy giờ?", "sub": "现在几点？", "tag": "P13", "sk": "l_2e19aecb11e7", "sl": "现在", "wk": "l_da7b3e9bfe6d", "wl": "整句", "desc": "mấy giờ = 几点（问数字）。", "target": 6}, {"id": "tq2", "main": "Mấy giờ mình đi?", "sub": "我们几点走？", "tag": "P13", "sk": "l_193c24cde2dc", "sl": "咱们走", "wk": "l_25b100cdf280", "wl": "整句", "desc": "mình = 咱们（超亲切）。", "target": 6}, {"id": "tq3", "main": "Mấy giờ bắt đầu học?", "sub": "几点开始上课？", "tag": "P13", "sk": "l_a9b19c688cd7", "sl": "开始上课", "wk": "l_fd83d97ba6ec", "wl": "整句", "desc": "下课问 Mấy giờ tan học?", "target": 6}, {"id": "tq4", "main": "Tôi đến lúc chín giờ sáng.", "sub": "我上午九点到。", "tag": "P13", "sk": "l_867d8baf606c", "sl": "上午9点", "wk": "l_538e555a6846", "wl": "整句", "desc": "lúc + 具体时刻 = 在……点。", "target": 6}, {"id": "tq5", "main": "Khoảng mười phút nữa tôi đến.", "sub": "我大约十分钟后到。", "tag": "P14", "sk": "l_70fb9339febf", "sl": "10分钟后", "wk": "l_de23063b4f05", "wl": "整句", "desc": "时长 + nữa = ……以后！", "target": 6}, {"id": "tq6", "main": "Tôi sẽ đến muộn khoảng mười lăm phút.", "sub": "我会晚到大约十五分钟。", "tag": "P14", "sk": "l_5c0631a5af99", "sl": "晚到(北)", "wk": "l_512a52d12cb1", "wl": "整句", "desc": "北越说 muộn（南越说 trễ）。", "target": 6}, {"id": "tq7", "main": "Từ đây đến đó mất bao lâu?", "sub": "从这里到那里需要多久？", "tag": "P14", "sk": "l_cf1bd7a81b92", "sl": "要多久", "wk": "l_c06b9af951e6", "wl": "整句", "desc": "问车程/耗时万能句！", "target": 6}, {"id": "tq8", "main": "Mất khoảng nửa tiếng.", "sub": "大约需要半小时。", "tag": "P14", "sk": "l_d9f6d329e28c", "sl": "半小时", "wk": "l_0ca3f92f5c9d", "wl": "整句", "desc": "直接回答 câu hỏi 上一句！", "target": 6}]}, {"id": "weekdays", "title": "C. 星期全表（讲义 P14 · 注意周一 = Thứ Hai！）", "tip": "⚠️ 越语“星期几”比中文数字大 1：星期一是 Thứ Hai（第二日），星期三固定用 Thứ Tư！", "grid_cls": "grid-3", "items": [{"id": "w2", "main": "Thứ Hai", "sub": "星期一（⚠️ 不是周二！）", "tag": "防错!", "sk": "l_ec3a34402fab", "sl": "周一", "wk": "l_eacf7068beb3", "wl": "下周一", "desc": "第 1 反应易错，多读 5 遍！", "target": 6}, {"id": "w3", "main": "Thứ Ba", "sub": "星期二", "tag": "P14", "sk": "l_5c9fa2536c51", "sl": "周二", "wk": "l_1956036358ee", "wl": "明天周二", "desc": "数字 3 = 星期二。", "target": 6}, {"id": "w4", "main": "Thứ Tư", "sub": "星期三（固定用 Tư！）", "tag": "Tư", "sk": "l_26f54e7acaff", "sl": "周三", "wk": "l_c8b45656469e", "wl": "本周三", "desc": "数字 4 变体 Tư。", "target": 6}, {"id": "w5", "main": "Thứ Năm", "sub": "星期四", "tag": "P14", "sk": "l_f01cc18213c5", "sl": "周四", "wk": "l_319d45f8c197", "wl": "周四哦", "desc": "数字 5 = 星期四。", "target": 6}, {"id": "w6", "main": "Thứ Sáu", "sub": "星期五", "tag": "P14", "sk": "l_3f85cf09a182", "sl": "周五", "wk": "l_5e66a53bca74", "wl": "周五晚", "desc": "数字 6 = 星期五。", "target": 6}, {"id": "w7", "main": "Thứ Bảy", "sub": "星期六", "tag": "P14", "sk": "l_22b4cd9983d8", "sl": "周六", "wk": "l_59cca0e41d4d", "wl": "周六早", "desc": "数字 7 = 星期六。", "target": 6}, {"id": "w8", "main": "Chủ nhật", "sub": "星期日（周日）", "tag": "P14", "sk": "l_9f279e5da964", "sl": "周日", "wk": "l_9a1700ef290a", "wl": "周末周日", "desc": "🀄 汉越“主日”，固定说法！", "target": 6}]}, {"id": "months_dates", "title": "D. 12 个月份 + 日→月→年逆序 + mùng 规则（讲义 P15–P16）", "tip": "每月 1–10 号口语常用 mùng + 数字（如 mùng một = 1 号）；11–31 号直接说数字！", "grid_cls": "grid-3", "items": [{"id": "m1", "main": "tháng Một", "sub": "一月", "tag": "P15", "sk": "l_83cf3be816b2", "sl": "一月", "wk": "l_35b56cd4488e", "wl": "1月1日", "desc": "1 号 = mùng một。", "target": 6}, {"id": "m2", "main": "tháng Hai", "sub": "二月", "tag": "P15", "sk": "l_e5785459b6d9", "sl": "二月", "wk": "l_b01f13d389ab", "wl": "2月5日", "desc": "5 号 = mùng năm。", "target": 6}, {"id": "m3", "main": "tháng Ba", "sub": "三月", "tag": "P15", "sk": "l_b6c97d5a90d4", "sl": "三月", "wk": "l_2a007a87babf", "wl": "3月15日", "desc": "15 号 = mười lăm。", "target": 6}, {"id": "m4", "main": "tháng Tư", "sub": "四月（固定用 Tư！）", "tag": "Tư", "sk": "l_0247c3b67a56", "sl": "四月", "wk": "l_0f1172793504", "wl": "4月21日", "desc": "21 号 = hai mươi mốt！", "target": 6}, {"id": "m5", "main": "tháng Năm", "sub": "五月", "tag": "P15", "sk": "l_2bb3b648e9fc", "sl": "五月", "wk": "l_11f4503f4e84", "wl": "今年5月", "desc": "保留 năm。", "target": 6}, {"id": "m6", "main": "tháng Sáu", "sub": "六月", "tag": "P15", "sk": "l_0ed6bc1d6ea4", "sl": "六月", "wk": "l_23e79d234423", "wl": "6月6日", "desc": "1–10 号可用 mùng。", "target": 6}, {"id": "m7", "main": "tháng Bảy", "sub": "七月", "tag": "P15", "sk": "l_ca2220c389bb", "sl": "七月", "wk": "l_429686f66b26", "wl": "7月7日", "desc": "问声 bảy。", "target": 6}, {"id": "m8", "main": "tháng Tám", "sub": "八月", "tag": "P15", "sk": "l_310e15c06dfb", "sl": "八月", "wk": "l_310e15c06dfb", "wl": "八月", "desc": "t 不送气闭双唇。", "target": 6}, {"id": "m9", "main": "tháng Chín", "sub": "九月", "tag": "P15", "sk": "l_7827032a1b59", "sl": "九月", "wk": "l_a2111d86d7da", "wl": "9月2日(国庆)", "desc": "越南国庆日！", "target": 6}, {"id": "m10", "main": "tháng Mười", "sub": "十月", "tag": "P16", "sk": "l_7b0bdede8c0e", "sl": "十月", "wk": "l_83ad8229c936", "wl": "10月10日", "desc": "mười 玄声。", "target": 6}, {"id": "m11", "main": "tháng Mười Một", "sub": "十一月", "tag": "P16", "sk": "l_1dd2c674645f", "sl": "十一月", "wk": "l_1dd2c674645f", "wl": "11月", "desc": "保持 một。", "target": 6}, {"id": "m12", "main": "tháng Mười Hai", "sub": "十二月", "tag": "P16", "sk": "l_c43cf305dc32", "sl": "十二月", "wk": "l_0be2e9e68dce", "wl": "29/12/2026", "desc": "讲义 P15 完整示范日期！", "target": 6}]}, {"id": "common_time", "title": "E. 常用时间词与问句（讲义 P16–P17 全 11 项）", "tip": "连着记：hôm qua（昨）→ hôm nay（今）→ ngày mai（明）→ ngày kia（后天）。", "grid_cls": "grid-2", "items": [{"id": "ct1", "main": "hôm nay / hôm qua", "sub": "今天 / 昨天", "tag": "P16-17", "sk": "l_95cee3e1cd59", "sl": "今天", "wk": "l_a42547e624b3", "wl": "昨天", "desc": "高频时间锚点。", "target": 6}, {"id": "ct2", "main": "ngày mai / ngày kia", "sub": "明天 / 后天", "tag": "P17", "sk": "l_5fdc332da565", "sl": "明天", "wk": "l_cf73746122d1", "wl": "后天", "desc": "发散：前天 = hôm kia！", "target": 6}, {"id": "ct3", "main": "tuần này / tuần sau", "sub": "这周 / 下周", "tag": "P17", "sk": "l_73e20a60da2e", "sl": "这周", "wk": "l_0d8e99739963", "wl": "下周", "desc": "上周 = tuần trước。", "target": 6}, {"id": "ct4", "main": "tháng này / tháng sau", "sub": "这个月 / 下个月", "tag": "P17", "sk": "l_37c7187fce64", "sl": "这个月", "wk": "l_5d335bf0b8cb", "wl": "下个月", "desc": "上个月 = tháng trước。", "target": 6}, {"id": "ct5", "main": "năm nay / năm sau", "sub": "今年 / 明年", "tag": "P17", "sk": "l_44d409cc367f", "sl": "今年", "wk": "l_1caaa58b0ed3", "wl": "明年", "desc": "⚠️ 去年是特例：năm ngoái！", "target": 6}, {"id": "ct6", "main": "Hôm nay là thứ mấy?", "sub": "今天星期几？", "tag": "P17", "sk": "l_8454ed5910ff", "sl": "星期几", "wk": "l_13c391c3d521", "wl": "整句", "desc": "回答：Hôm nay là Thứ ...", "target": 6}, {"id": "ct7", "main": "Hôm nay là ngày mấy?", "sub": "今天几号？", "tag": "P17", "sk": "l_b2ce38116645", "sl": "几号", "wk": "l_4eb15991648d", "wl": "整句", "desc": "1–10 号回答带 mùng。", "target": 6}, {"id": "ct8", "main": "Hôm nay là ngày mấy tháng mấy?", "sub": "今天几月几号？（日→月逆序）", "tag": "P17", "sk": "l_7787f15ade70", "sl": "几号几月", "wk": "l_ab64f9c71f8f", "wl": "整句", "desc": "中文先月后日，越语先号后月！", "target": 6}, {"id": "ct9", "main": "Ngày mai tôi có hẹn lúc mười giờ sáng.", "sub": "我明天上午十点有预约。", "tag": "P17", "sk": "l_a6a56809d6eb", "sl": "有预约", "wk": "l_b8926f008538", "wl": "整句", "desc": "看牙/见客户/约餐厅必备！", "target": 6}]}];
+const EXT_ITEMS = [{"id": "e5_1", "main": "hôm kia", "sub": "前天（时间轴补齐）", "tag": "时间轴", "sk": "l_c342ef21df2d", "sl": "前天", "wk": "l_cf73746122d1", "wl": "后天", "desc": "记住对称：hôm qua/kia（过去），ngày mai/kia（未来）！", "target": 6}, {"id": "e5_2", "main": "năm ngoái", "sub": "去年！（高频特例词）", "tag": "必背!", "sk": "l_d1a7f15dafbe", "sl": "去年", "wk": "l_a3368f6e4d91", "wl": "上周", "desc": "去年不是 năm sau，最地道说 năm ngoái！", "target": 6}, {"id": "e5_3", "main": "cuối tuần", "sub": "周末（周六周日）", "tag": "高频", "sk": "l_12c9a5798cd3", "sl": "周末", "wk": "l_dbcfe286eda7", "wl": "周末愉快", "desc": "发微信/约朋友聚餐天天用！", "target": 6}, {"id": "e5_4", "main": "đúng giờ", "sub": "准时（不迟到）", "tag": "预约", "sk": "l_66c7905a2558", "sl": "准时", "wk": "l_6681556dfd68", "wl": "我准时到", "desc": "反义词 đến muộn（晚到）。", "target": 6}, {"id": "e5_5", "main": "khi nào / bao giờ", "sub": "什么时候？（对比 mấy giờ 几点）", "tag": "疑问词", "sk": "l_b9a4163c4cd8", "sl": "什么时候", "wk": "l_9e9ee01a6cf9", "wl": "何时有空", "desc": "问日期/模糊时间用 khi nào / bao giờ；问钟点才用 mấy giờ！", "target": 6}, {"id": "e5_6", "main": "chậm nhất", "sub": "最晚（约定截止时间）", "tag": "沟通", "sk": "l_7571ff6b5c2c", "sl": "最晚", "wk": "l_f4fd3982c97a", "wl": "最晚下午5点", "desc": "工作/交货/约饭超实用。", "target": 6}];
+const LISTEN_QUIZ = [{"key": "l_e563e86e8f9c", "opts": ["7:45", "8:15", "8:45"], "ans": 0, "exp": "kém = 差；差 15 分 8 点 = 7:45！"}, {"key": "l_f09db6441253", "opts": ["7:30 上午", "19:30 晚上", "7:15 晚上"], "ans": 1, "exp": "bảy giờ rưỡi（7点半）+ tối（晚上）= 19:30！"}, {"key": "l_ec3a34402fab", "opts": ["星期一", "星期二", "星期日"], "ans": 0, "exp": "⚠️ Thứ Hai = 星期一，绝不是星期二！"}, {"key": "l_26f54e7acaff", "opts": ["星期三", "星期四", "四月"], "ans": 0, "exp": "Thứ Tư = 星期三（Tháng Tư 才是四月）！"}, {"key": "l_0ca3f92f5c9d", "opts": ["约 15 分钟", "约半小时", "约 1 个半小时"], "ans": 1, "exp": "nửa tiếng = 半小时！"}, {"key": "l_b01f13d389ab", "opts": ["5月2日", "2月5日", "2月15日"], "ans": 1, "exp": "日→月逆序：5号 2月 = 2月5日！"}];
+const RULE_QUIZ = [{"q": "1. 下午 4 点和早上 5 点在越南语里应该怎么说？", "opts": ["tư giờ chiều / lăm giờ sáng", "bốn giờ chiều / năm giờ sáng", "bốn tiếng / năm tiếng"], "ans": 1, "exp": "报钟点铁律：4 点必说 bốn giờ，5 点必说 năm giờ！"}, {"q": "2. “一个半小时”和“半小时”分别怎么用 nửa / rưỡi？", "opts": ["nửa tiếng / một tiếng rưỡi", "một tiếng rưỡi / nửa tiếng", "rưỡi tiếng / một nửa tiếng"], "ans": 1, "exp": "1.5 小时 = một tiếng rưỡi；0.5 小时 = nửa tiếng！"}, {"q": "3. 越南语里“星期一”和“星期三”分别是？", "opts": ["Thứ Một / Thứ Ba", "Thứ Hai / Thứ Tư", "Thứ Hai / Thứ Ba"], "ans": 1, "exp": "星期一 = Thứ Hai，星期三 = Thứ Tư！"}, {"q": "4. “上午 11:30”在越南语里应该配哪个时段词？", "opts": ["sáng", "trưa", "chiều"], "ans": 1, "exp": "越南 11:00–13:59 都算 trưa（中午）！"}, {"q": "5. 去年（去岁）在越南语里怎么说（特例！）？", "opts": ["năm trước（较少）", "năm ngoái（最地道）", "hôm kia"], "ans": 1, "exp": "明年 năm sau，今年 năm nay，去年固定最常用 năm ngoái！"}];
+const DICT_ITEMS = [{"key": "l_ec3a34402fab", "answer": "Thứ Hai", "hint": "星期一"}, {"key": "l_d9f6d329e28c", "answer": "nửa tiếng", "hint": "半小时"}, {"key": "l_765f6feb2bea", "answer": "mùng một", "hint": "每月 1 号"}, {"key": "l_240799174e05", "answer": "bốn giờ", "hint": "4 点（严禁 tư）"}, {"key": "l_5c0631a5af99", "answer": "đến muộn", "hint": "北部“晚到/迟到”"}];
+const MONO_DATA = null;
+const DUAL_DATA = null;
+const PHRASE_DATA = [{"id": "s054", "num": "#054", "day": "Day 14", "date": "2026-12-30", "dayTopic": "第 05 课配套 · 问车程耗时、约几点出发、晚到与星期日期", "source": "lesson_05", "tier": "第1梯队 · 每天用 5+ 次", "scene": "问去机场/咖啡店/朋友家要多久，或回答对方“大概需要半小时/十分钟”。", "match": "联动第 05 课：mất bao lâu（需要多久）、nửa tiếng（半小时，用 nửa 不用 rưỡi！）、một tiếng rưỡi（1个半小时，用 rưỡi！）。", "liaison": "Từ đây đến đó 连成轻快四拍，核心疑问词 mất bao lâu 略重读；回答时 mất khoảng 自然衔接时长。", "slotLabel": "🔄 换提问或常见耗时回答：", "variants": [{"slotText": "mất bao lâu", "slotZh": "问需要多久", "slotSay": "mất bao lâu", "fullVn": "Từ đây đến đó mất bao lâu ạ?", "fullZh": "请问从这里到那里需要多久？", "chips": [{"t": "Từ đây", "zh": "从这里"}, {"t": "đến đó", "zh": "到那里"}, {"t": "mất", "zh": "花费/需要"}, {"t": "bao lâu", "zh": "多久"}, {"t": "ạ?", "zh": "礼貌敬词"}]}, {"slotText": "nửa tiếng", "slotZh": "大约半小时", "slotSay": "nửa tiếng", "fullVn": "Mất khoảng nửa tiếng ạ.", "fullZh": "大约需要半小时。", "chips": [{"t": "Mất", "zh": "需要"}, {"t": "khoảng", "zh": "大约"}, {"t": "nửa tiếng", "zh": "半小时"}, {"t": "ạ.", "zh": "礼貌敬词"}]}, {"slotText": "một tiếng rưỡi", "slotZh": "大约一个半小时", "slotSay": "một tiếng rưỡi", "fullVn": "Mất khoảng một tiếng rưỡi ạ.", "fullZh": "大约需要一个半小时。", "chips": [{"t": "Mất", "zh": "需要"}, {"t": "khoảng", "zh": "大约"}, {"t": "một tiếng rưỡi", "zh": "1个半小时"}, {"t": "ạ.", "zh": "礼貌敬词"}]}, {"slotText": "mười phút nữa", "slotZh": "再过十分钟到", "slotSay": "mười phút nữa", "fullVn": "Khoảng mười phút nữa em đến ạ.", "fullZh": "我大约十分钟后到。", "chips": [{"t": "Khoảng", "zh": "大约"}, {"t": "mười phút nữa", "zh": "再过十分钟"}, {"t": "em đến", "zh": "我到"}, {"t": "ạ.", "zh": "礼貌敬词"}]}]}, {"id": "s055", "num": "#055", "day": "Day 14", "date": "2026-12-30", "dayTopic": "第 05 课配套 · 问车程耗时、约几点出发、晚到与星期日期", "source": "lesson_05", "tier": "第1梯队 · 约时间高频", "scene": "跟老师约上课时间、跟朋友约出门、跟司机确认出发钟点。", "match": "联动第 05 课：mấy giờ（几点）、bắt đầu（开始，bắt -t 锐声）、bốn giờ / năm giờ（报钟点严禁用 tư/lăm！）。", "liaison": "河内口语里 mình（咱们）非常亲切；giờ 读 /zə̀ː/（gi 在河内读 /z/！）。", "slotLabel": "🔄 换常见约时间场景：", "variants": [{"slotText": "mấy giờ đi", "slotZh": "咱们几点走", "slotSay": "mấy giờ", "fullVn": "Mấy giờ mình đi ạ?", "fullZh": "咱们几点走呀？", "chips": [{"t": "Mấy giờ", "zh": "几点"}, {"t": "mình", "zh": "咱们/我们"}, {"t": "đi", "zh": "走/出发"}, {"t": "ạ?", "zh": "礼貌敬词"}]}, {"slotText": "bắt đầu học", "slotZh": "几点开始上课", "slotSay": "bắt đầu học", "fullVn": "Mấy giờ bắt đầu học ạ?", "fullZh": "请问几点开始上课？", "chips": [{"t": "Mấy giờ", "zh": "几点"}, {"t": "bắt đầu", "zh": "开始"}, {"t": "học", "zh": "上课/学习"}, {"t": "ạ?", "zh": "礼貌敬词"}]}, {"slotText": "bảy giờ rưỡi", "slotZh": "晚上七点半", "slotSay": "bảy giờ rưỡi", "fullVn": "Bảy giờ rưỡi tối nhé!", "fullZh": "晚上七点半见哦！", "chips": [{"t": "Bảy giờ rưỡi", "zh": "七点半"}, {"t": "tối", "zh": "晚上"}, {"t": "nhé!", "zh": "哦/吧"}]}, {"slotText": "bốn giờ chiều", "slotZh": "下午四点(用bốn)", "slotSay": "bốn giờ chiều", "fullVn": "Em đến lúc bốn giờ chiều ạ.", "fullZh": "我下午四点到。", "chips": [{"t": "Em đến", "zh": "我到"}, {"t": "lúc", "zh": "在…时候"}, {"t": "bốn giờ chiều", "zh": "下午4点"}, {"t": "ạ.", "zh": "礼貌敬词"}]}]}, {"id": "s056", "num": "#056", "day": "Day 14", "date": "2026-12-30", "dayTopic": "第 05 课配套 · 问车程耗时、约几点出发、晚到与星期日期", "source": "lesson_05", "tier": "第1梯队 · 迟到/预约应急", "scene": "遇到堵车可能会晚到几分钟，礼貌发消息提前告知老师或朋友。", "match": "联动第 05 课：đến muộn（晚到/迟到，北部词！南越常说 tới trễ）、có hẹn（有约/预约）。", "liaison": "Xin lỗi 轻停半拍后接 Em sẽ đến muộn...；注意 mười lăm phút 中的 15 必读 lăm！", "slotLabel": "🔄 换晚到时长或预约表达：", "variants": [{"slotText": "mười lăm phút", "slotZh": "晚到 15 分钟", "slotSay": "mười lăm phút", "fullVn": "Em sẽ đến muộn khoảng mười lăm phút ạ.", "fullZh": "我会晚到大约十五分钟。", "chips": [{"t": "Em sẽ", "zh": "我将/会"}, {"t": "đến muộn", "zh": "晚到/迟到"}, {"t": "khoảng", "zh": "大约"}, {"t": "mười lăm phút", "zh": "15分钟"}, {"t": "ạ.", "zh": "礼貌敬词"}]}, {"slotText": "năm phút", "slotZh": "晚到 5 分钟", "slotSay": "năm phút", "fullVn": "Xin lỗi, em đến muộn năm phút ạ.", "fullZh": "不好意思，我晚到五分钟。", "chips": [{"t": "Xin lỗi,", "zh": "不好意思"}, {"t": "em", "zh": "我"}, {"t": "đến muộn", "zh": "晚到"}, {"t": "năm phút", "zh": "5分钟"}, {"t": "ạ.", "zh": "礼貌敬词"}]}, {"slotText": "có hẹn lúc 10 giờ", "slotZh": "明天上午十点有约", "slotSay": "có hẹn", "fullVn": "Ngày mai em có hẹn lúc mười giờ sáng ạ.", "fullZh": "我明天上午十点有预约。", "chips": [{"t": "Ngày mai", "zh": "明天"}, {"t": "em", "zh": "我"}, {"t": "có hẹn", "zh": "有预约"}, {"t": "lúc mười giờ sáng", "zh": "上午10点"}, {"t": "ạ.", "zh": "礼貌敬词"}]}]}, {"id": "s057", "num": "#057", "day": "Day 14", "date": "2026-12-30", "dayTopic": "第 05 课配套 · 问车程耗时、约几点出发、晚到与星期日期", "source": "lesson_05", "tier": "第2梯队 · 星期与日期必用", "scene": "确认今天星期几、几月几号，或约周三（Thứ Tư）、下周（tuần sau）。", "match": "联动第 05 课：Thứ Hai = 星期一（绝不是周二！）、Thứ Tư = 星期三、Chủ nhật = 星期日；日期顺序日→月→年。", "liaison": "Hôm nay là 连成轻快三拍，重音放在 thứ mấy 或 ngày mấy；注意 mùng một（1号）是 1~10 号的地道说法。", "slotLabel": "🔄 换星期/日期问法：", "variants": [{"slotText": "thứ mấy", "slotZh": "今天星期几", "slotSay": "thứ mấy", "fullVn": "Hôm nay là thứ mấy ạ?", "fullZh": "请问今天星期几？", "chips": [{"t": "Hôm nay", "zh": "今天"}, {"t": "là", "zh": "是"}, {"t": "thứ mấy", "zh": "星期几"}, {"t": "ạ?", "zh": "礼貌敬词"}]}, {"slotText": "ngày mấy tháng mấy", "slotZh": "今天几月几号", "slotSay": "ngày mấy tháng mấy", "fullVn": "Hôm nay là ngày mấy tháng mấy ạ?", "fullZh": "请问今天几月几号？（日→月）", "chips": [{"t": "Hôm nay", "zh": "今天"}, {"t": "là", "zh": "是"}, {"t": "ngày mấy", "zh": "几号(日)"}, {"t": "tháng mấy", "zh": "几月"}, {"t": "ạ?", "zh": "礼貌敬词"}]}, {"slotText": "Thứ Tư", "slotZh": "周三上课(防错!)", "slotSay": "Thứ Tư", "fullVn": "Thứ Tư mình học nhé!", "fullZh": "咱们周三上课哦！", "chips": [{"t": "Thứ Tư", "zh": "星期三"}, {"t": "mình", "zh": "咱们"}, {"t": "học", "zh": "上课"}, {"t": "nhé!", "zh": "哦/吧"}]}, {"slotText": "mùng một", "slotZh": "一月一日(用mùng)", "slotSay": "mùng một", "fullVn": "Ngày mùng một tháng Một ạ.", "fullZh": "一月一日。", "chips": [{"t": "Ngày", "zh": "日"}, {"t": "mùng một", "zh": "1号(初一)"}, {"t": "tháng Một", "zh": "一月"}, {"t": "ạ.", "zh": "礼貌敬词"}]}]}];
+const WORD_NOTES = {"em": {"phon": "元音 e + 双唇鼻音尾 -m · 平声", "note": "💡 越语按年龄辈分选代词：比对方年轻或对服务员/老师礼貌自称用 em。"}, "chào": {"phon": "ch（轻不送气）+ ao + 玄声（平缓降）", "note": "💡 见面打招呼、离开道别都能用 chào！"}, "anh": {"phon": "元音 a + -nh（河内带极短 i 滑音，近 ai-nh）· 平声", "note": "💡 称呼男同辈、年轻男店员、男司机（“哥”）。"}, "chị": {"phon": "ch + i + 重声（短促低沉刹住）", "note": "💡 称呼女同辈、女店员（“姐”）。"}, "cô": {"phon": "c（不送气“哥”）+ 小圆唇 ô · 平声", "note": "🀄 汉越词 = 汉字“姑”！用来尊称女老师，或与父母同辈的女性（阿姨）。"}, "chú": {"phon": "ch + 圆唇 u + 锐声（明显上扬）", "note": "🀄 汉越词 = 汉字“叔”！用来称呼比父亲略小的男性长辈、大叔司机、保安。"}, "ạ": {"phon": "单元音 a + 重声（. 低沉喉塞干脆刹死）", "note": "💡 万能礼貌句尾词：放在句末表示尊敬，切记读得又轻又短！"}, "vâng": {"phon": "v（咬下唇 /v/）+ 短 â + 后鼻音 -ng · 平声", "note": "💡 河内/北部标志应答词 = “好的/是的”（南越用 Dạ，学北越音必用 Vâng！）。"}, "đúng rồi": {"syls": [["Đúng", "对"], ["rồi", "了"]], "phon": "Đúng（đ 读“得”+ ung + 锐声）+ rồi（河内 r 读 /z/ + ôi + 玄声）", "note": "💡 口语超高频肯定句：“对啦 / 没错”！"}, "được": {"phon": "đ（“得”）+ 双元音 ươ（不撮圆）+ 塞音尾 -c · 重声", "note": "💡 万能词 = “可以 / 行 / 好”。"}, "cho": {"phon": "ch + 大圆唇 o · 平声", "note": "💡 本义“给”；点单固定句式 Cho + 自称(em) + 物品 = “请给我……”。"}, "cái này": {"syls": [["cái", "个/件"], ["này", "这"]], "phon": "cái（c 不送气 + ai + 锐声）+ này（n + ay 短 a + 玄声）", "note": "💡 越语定语后置核心规律：量词 cái（个）在前，指示词 này（这）在后 → 字面“个这”=“这个”！"}, "một cốc": {"syls": [["một", "一"], ["cốc", "杯"]], "phon": "một（m + ôt + 重声）+ cốc（c 不送气 + ôc + 锐声）", "note": "💡 北部地道词汇：河内“杯子”说 cốc（南越才说 ly）！"}, "cà phê đá": {"syls": [["cà", "咖"], ["phê", "啡"], ["đá", "冰"]], "phon": "cà phê（ph 读 f + 小口收紧 ê）+ đá（đ 读 d + á 锐声）", "note": "💡 越语修饰词后置：cà phê（咖啡）+ đá（冰块）= 冰咖啡！"}, "thanh toán": {"syls": [["thanh", "清"], ["toán", "算"]], "phon": "thanh（th 送气“特”+ anh）+ toán（t 不送气“得”+ oan + 锐声）", "note": "🀄 正宗汉越词 = 汉字“清算”！北部餐厅咖啡馆喊买单最地道得体的说法。"}, "cảm ơn": {"syls": [["cảm", "感"], ["ơn", "恩"]], "phon": "cảm（c 不送气 + am 闭双唇 + 问声）+ ơn（放松 ơ + 抵齿 -n）", "note": "🀄 汉越渊源 = 汉字“感恩”！注意 cảm 结尾一定要闭拢双唇发 -m。"}, "bao nhiêu": {"syls": [["Bao", "多"], ["nhiêu", "少"]], "phon": "Bao（b + ao · 平声）+ nhiêu（nh“捏”+ iêu · 平声）", "note": "💡 核心疑问词 = “多少”（不可只看单字，两个音节合起来表示多少）。"}, "tiền": {"phon": "t（不送气！读近“颠”绝不读“天”）+ iên + 玄声（平缓下滑）", "note": "🀄 正宗汉越词 = 汉字“钱”！中国人一秒记住。"}, "tổng cộng": {"syls": [["Tổng", "总"], ["cộng", "共"]], "phon": "Tổng（t 不送气 + ông + 问声）+ cộng（c 不送气 + ông + 重声）", "note": "🀄 正宗汉越词 = 汉字“总共”！结账问总价神词。"}, "xin lỗi": {"syls": [["Xin", "请/求"], ["lỗi", "错/罪"]], "phon": "Xin（x 平舌 + in 舌尖鼻音尾 · 平声）+ lỗi（l + ôi + 跌声 ngã 喉塞折扬）", "note": "💡 河内必练：lỗi 是跌声（~），中段必须轻轻顿一下再上扬！"}, "cho em hỏi": {"phon": "ch + o ｜ e + m ｜ h + oi + 问声", "note": "💡 固定礼貌开场：请问一下……（问路/找店/咨询万能）。"}, "cho em qua": {"phon": "ch + o ｜ e + m ｜ qu（介音 u）+ a", "note": "💡 联动第 02 课 P1/P2/P4 核心词 qua（u lướt + 韵腹 a）！人挤时说“借过”。"}, "hỏi": {"phon": "h + o（韵腹标调）+ i（半元音尾轻滑）+ 问声", "note": "💡 第 02 课韵尾类型：-i 半元音尾；问声本身在越语里就叫 thanh hỏi！"}, "qua": {"phon": "qu + 介音 u（lướt /w/）+ 韵腹 a · 平声", "note": "🀄 汉越同源 = “过”！第 02 课讲义 P1/P2/P4 重点分析词。"}, "không": {"phon": "kh（喉擦清音）+ ô + 后鼻音尾 -ng · 平声", "note": "💡 高频否定词 = “不 / 没有 / 不要”，结尾保持后鼻音 -ng 共鸣！"}, "hiểu": {"phon": "h + 双元音 iê（韵腹 ê 标调）+ u（半元音尾）+ 问声", "note": "🀄 汉越词 = 汉字“晓”（通晓/懂得）！问声柔和降折。"}, "không hiểu": {"syls": [["không", "不"], ["hiểu", "懂"]], "phon": "không（kh + ông）+ hiểu（h + iêu + 问声）", "note": "💡 实用保命词块：“听不懂 / 不明白”。"}, "nói": {"phon": "n + o（韵腹标调）+ i（半元音尾）+ 锐声", "note": "💡 高频动词 = “说 / 讲”（nói tiếng Việt = 说越南语）。"}, "chậm": {"phon": "ch（轻不送气）+ 短 â + 双唇鼻音尾 -m + 重声", "note": "💡 结尾 -m 必须闭拢双唇再干脆刹住重声（慢）！"}, "nói chậm": {"syls": [["nói", "说"], ["chậm", "慢"]], "phon": "nói（锐声上扬）+ chậm（重声闭唇短促）", "note": "💡 语序和中文一样：说(nói) + 慢(chậm)！"}, "lại": {"phon": "l + a（韵腹标调）+ i（半元音尾）+ 重声", "note": "💡 表示“再一次 / 重新”（nói lại = 再说一遍）。"}, "nói lại": {"syls": [["nói", "说"], ["lại", "再"]], "phon": "nói（锐声）+ lại（重声短促刹住）", "note": "💡 没听清对方的话时立刻接这句！"}, "giúp": {"phon": "gi（河内读 /z/！）+ u + 双唇塞音尾 -p（闭唇不喷气）+ 锐声", "note": "💡 第 02 课塞音尾范例：-p 只能配锐声/重声，嘴唇闭紧就停！"}, "nhà vệ sinh": {"syls": [["Nhà", "房/室"], ["vệ", "卫"], ["sinh", "生"]], "phon": "Nhà（P2词 nh+a+玄声）+ vệ（咬唇 /v/+ê+重声）+ sinh（s+i+舌面尾-nh）", "note": "🀄 汉越词核心：vệ sinh = 汉字“卫生”，前面加 nhà（房间）= 洗手间！"}, "khách sạn": {"syls": [["Khách", "客"], ["sạn", "栈"]], "phon": "Khách（kh+a+塞音尾-ch+锐声）+ sạn（s+a+舌尖尾-n+重声）", "note": "🀄 正宗汉越词 = 汉字“客栈”（现代越语指酒店/宾馆）！"}, "quán phở": {"syls": [["Quán", "馆/店"], ["phở", "河粉"]], "phon": "Quán（介音 u + 韵腹 a + -n + 锐声）+ phở（P2词 ph+ơ+问声）", "note": "🀄 quán = 汉越词“馆”（小店/餐馆），quán phở = 河粉店！"}, "ở đâu": {"syls": [["ở", "在"], ["đâu", "哪里"]], "phon": "ở（放松 ơ + 问声）+ đâu（đ“得”+ â + 半元音尾 u）", "note": "💡 越语问地点万能尾架：[地点] + ở đâu ạ?"}, "đá": {"phon": "đ（饱满 d 音）+ a + 锐声", "note": "💡 咖啡/饮料里的“冰块”（cà phê đá = 冰咖啡）。"}, "không đá": {"syls": [["không", "不要"], ["đá", "冰"]], "phon": "không（后鼻音 -ng）+ đá（锐声）", "note": "💡 点饮料高频：“去冰 / 不要冰”。"}, "cay": {"phon": "c（不送气）+ 短 a + 半元音尾 -y · 平声", "note": "💡 对比第 02 课 P3 的 tay：短 a 滑向 y，比 -ai 短促得多！"}, "không cay": {"syls": [["không", "不要"], ["cay", "辣"]], "phon": "không（-ng 尾）+ cay（短 -y 尾）", "note": "💡 吃粉/点菜防辣必说：“不要辣”！"}, "ít": {"phon": "i + 舌尖塞音尾 -t（闭气不爆破）+ 锐声", "note": "💡 “少 / 一点”（第 02 课塞音尾范例，绝不读成英文 it！）。"}, "đường": {"phon": "đ（“得”）+ 双元音 ươ（韵腹 ơ 标调）+ 后鼻音尾 -ng + 玄声", "note": "💡 对比第 02 课 P3 的 thưởng：同样是 ươ + ng，标调在 ơ 上！意思是“糖 / 路”。"}, "ít đường": {"syls": [["ít", "少"], ["đường", "糖"]], "phon": "ít（-t 锐声短促）+ đường（ươ+ng 玄声）", "note": "💡 点咖啡/奶茶神词：“少糖”！"}, "mang về": {"syls": [["mang", "带/拿"], ["về", "回"]], "phon": "mang（m+a+后鼻音 -ng）+ về（咬唇 /v/+ê+玄声）", "note": "💡 北部餐厅高频：“打包带走”！（máng 对比 mang，保持平声平稳）"}, "nhé": {"phon": "nh（舌面鼻音“捏”）+ 大开口 e + 锐声", "note": "💡 河内/北部标志性语气词！放句尾表示亲切、礼貌商量（“哦 / 吧”）。"}, "xuống": {"phon": "x（平舌清音）+ 双元音 uô（标调 ô）+ 后鼻音尾 -ng + 锐声", "note": "💡 动词 = “下来 / 下车”（反义词 lên 上车）。"}, "ở đây": {"syls": [["ở", "在"], ["đây", "这里"]], "phon": "ở（放松 ơ + 问声）+ đây（đ 饱满 d 音 + 短 ây）", "note": "💡 超高频地点词：“在这里”。"}, "xuống ở đây": {"syls": [["xuống", "下车"], ["ở", "在"], ["đây", "这里"]], "phon": "xuống（锐声）+ ở（问声）+ đây（平声）", "note": "💡 坐车到达时最常用词块。"}, "dừng": {"phon": "d（河内读 /z/！）+ 笑口型 ư + 后鼻音尾 -ng + 玄声", "note": "💡 动词 = “停止 / 停车”（河内绝不读 yừng）。"}, "dừng ở đây": {"syls": [["dừng", "停"], ["ở", "在"], ["đây", "这里"]], "phon": "dừng（/z/+ưng+玄声）+ ở đây", "note": "💡 临时靠边停车用这句！"}, "bên kia": {"syls": [["bên", "边/侧"], ["kia", "那边"]], "phon": "bên（b + ên 舌尖尾 -n）+ kia（k + ia 开尾）", "note": "💡 常用方位词：“那边 / 对面”。"}, "xuống bên kia": {"syls": [["xuống", "下车"], ["bên", "边"], ["kia", "那"]], "phon": "xuống（锐声）+ bên（平声）+ kia（平声）", "note": "💡 指着对面或前面说“在那边下”。"}, "đi thẳng": {"syls": [["đi", "走/去"], ["thẳng", "直"]], "phon": "đi（đ 饱满 d 音）+ thẳng（th 送气 + ăng + 问声）", "note": "💡 打车指路第一句：“直走”！"}, "rẽ": {"phon": "r（河内读柔和 /z/）+ 大开口 e + 跌声 ngã（喉塞微顿再扬）", "note": "💡 北部高频词 = “转弯”（河内说 rẽ，南越常说 quẹo）。"}, "rẽ trái": {"syls": [["rẽ", "转"], ["trái", "左"]], "phon": "rẽ（跌声）+ trái（tr + ai + 锐声）", "note": "💡 导航必会：“左转”！"}, "trái": {"phon": "tr（微卷或河内近 ch）+ ai（长滑音）+ 锐声", "note": "💡 方向词 = “左边”。"}, "rẽ phải": {"syls": [["rẽ", "转"], ["phải", "右"]], "phon": "rẽ（跌声）+ phải（ph 读 f + ai + 问声）", "note": "💡 导航必会：“右转”！"}, "phải": {"phon": "ph（读英语 f）+ ai（长滑音）+ 问声", "note": "💡 既表示“右边”，也表示“必须 / 对”。"}, "quay đầu": {"syls": [["quay", "转/回"], ["đầu", "头"]], "phon": "quay（qu 介音 u + 短 ay）+ đầu（đ + âu + 玄声）", "note": "💡 越语“掉头”逐字就是“转头”，特别好记！"}, "chuyển khoản": {"syls": [["chuyển", "转"], ["khoản", "款"]], "phon": "chuyển（ch + uyê 标调 ê + 问声）+ khoản（kh 喉擦 + oan + 问声）", "note": "🀄 正宗汉越词 = 汉字“转款”！越南街头扫码 VietQR 转账天天说。"}, "không ạ": {"syls": [["không", "不/吗"], ["ạ", "礼貌敬词"]], "phon": "không（后鼻音 -ng）+ ạ（低沉重声短促刹住）", "note": "💡 礼貌疑问句尾架：“……吗？（敬称）”。"}, "quẹt thẻ": {"syls": [["quẹt", "刷/划"], ["thẻ", "卡"]], "phon": "quẹt（qu + e + 塞音尾 -t 重声）+ thẻ（th 送气 + e + 问声）", "note": "💡 银行卡/信用卡支付常用词 = “刷卡”。"}, "trả": {"phon": "tr + a + 问声（先降微提）", "note": "💡 动词 = “支付 / 付钱 / 归还”。"}, "tiền mặt": {"syls": [["tiền", "钱"], ["mặt", "面/现"]], "phon": "tiền（t 不送气近“颠”+玄声）+ mặt（m + ă + 塞音尾 -t 重声）", "note": "💡 字面“面钱”=“现金”（对比 chuyển khoản 转账）。"}, "đợi": {"phon": "đ（饱满 d 音）+ 放松 ơ + 半元音尾 -i + 重声", "note": "💡 动词 = “等 / 等待”（与 chờ 同义）。"}, "một chút": {"syls": [["một", "一"], ["chút", "点/下"]], "phon": "một（-t 塞音重声）+ chút（ch + u + -t 塞音锐声）", "note": "💡 高频时间/程度词块：“一下 / 一点儿”。"}, "chờ": {"phon": "ch（轻不送气）+ 放松 ơ + 玄声", "note": "💡 动词 = “等 / 等候”（口语和 đợi 通用）。"}, "chút xíu": {"syls": [["chút", "点"], ["xíu", "微小"]], "phon": "chút（-t 锐声）+ xíu（x 平舌 + iu + 锐声）", "note": "💡 可爱高频词 = “一会儿 / 一丁点儿”。"}, "đi": {"phon": "đ（饱满 d 音）+ 微笑 i · 平声", "note": "💡 核心动词 = “去 / 走 / 开(车)”。"}, "chậm thôi": {"syls": [["chậm", "慢"], ["thôi", "就好/而已"]], "phon": "chậm（ch + âm 闭双唇 + 重声）+ thôi（th 送气 + ôi）", "note": "💡 坐摩托车/打车觉得太快时必说：“慢点就行”！"}, "đắt": {"phon": "đ（饱满 d 音）+ 短 ă + 舌尖塞音尾 -t（闭气不爆破）+ 锐声", "note": "💡 北部标志词汇 = “贵”（南越才说 mắc，在河内买东西砍价必用 đắt！）。"}, "quá": {"phon": "qu（介音 u /w/）+ 韵腹 a + 锐声（明显上扬）", "note": "💡 程度副词 = “太……了”（放形容词后面，如 đắt quá = 太贵了）。"}, "đắt quá": {"syls": [["Đắt", "贵"], ["quá", "太…了"]], "phon": "Đắt（đ + ăt + 锐声）+ quá（qu 介音 u + a + 锐声）", "note": "💡 市场砍价开场第一句：“太贵啦！”（北部用 đắt，不说 mắc）。"}, "bớt": {"phon": "b（双唇浊音）+ 放松 ơ + 舌尖塞音尾 -t + 锐声", "note": "💡 砍价核心动词 = “减 / 少算一点 / 便宜点”。"}, "cho em": {"syls": [["cho", "给"], ["em", "我"]], "phon": "cho（ch + o · 平声）+ em（e + 闭唇 -m · 平声）", "note": "💡 放在动词后面表示“帮我 / 给我”（如 bớt cho em / gọi cho em）。"}, "có": {"phon": "c（不送气“哥”）+ 大圆唇 o + 锐声", "note": "💡 万能动词 = “有”（Có... không ạ? = 请问有……吗？）。"}, "giảm giá": {"syls": [["giảm", "减"], ["giá", "价"]], "phon": "giảm（gi 河内读 /z/ + am 闭双唇 + 问声）+ giá（gi 读 /z/ + a + 锐声）", "note": "🀄 正宗汉越词 = 汉字“减价”！商场或小店问“有打折吗”必说。"}, "cái nào": {"syls": [["cái", "个"], ["nào", "哪"]], "phon": "cái（c + ai + 锐声）+ nào（n + ao + 玄声）", "note": "💡 疑问词组 = “哪一个”（对比 cái này 这个）。"}, "rẻ hơn": {"syls": [["rẻ", "便宜"], ["hơn", "更"]], "phon": "rẻ（河内 r 读 /z/ + e + 问声）+ hơn（h + ơ + -n）", "note": "💡 形容词比较级后置：rẻ（便宜）+ hơn（更）= “更便宜”。"}, "xin": {"phon": "x（平舌清音）+ i + 舌尖鼻音尾 -n · 平声", "note": "💡 动词 = “请求 / 讨要”（Cho em xin = 请给我拿……，比 Cho em 更客气）。"}, "cái thìa": {"syls": [["cái", "个"], ["thìa", "勺子"]], "phon": "cái（锐声）+ thìa（th 送气 + ia + 玄声）", "note": "💡 北部地道词汇：河内“勺子/汤匙”说 thìa（南越才说 muỗng！）。"}, "cái bát": {"syls": [["cái", "个"], ["bát", "碗"]], "phon": "cái（锐声）+ bát（b + a + 塞音尾 -t + 锐声）", "note": "💡 北部地道词汇：河内“碗”说 bát（南越才说 chén！）。"}, "nhỏ": {"phon": "nh（舌面鼻音“捏”）+ 大圆唇 o + 问声", "note": "💡 形容词 = “小的”（放名词后：cái bát nhỏ = 小碗）。"}, "cái bát nhỏ": {"syls": [["cái", "个"], ["bát", "碗"], ["nhỏ", "小"]], "phon": "cái bát（北部“碗”）+ nhỏ（问声“小”）", "note": "💡 吃粉/火锅要分装小碗必说（量词 cái + 名词 bát + 形容词 nhỏ）。"}, "đôi đũa": {"syls": [["đôi", "双"], ["đũa", "筷子"]], "phon": "đôi（đ 饱满 d 音 + ôi）+ đũa（đ + ua + 跌声 ngã 喉塞折扬）", "note": "💡 注意 đũa 是跌声（~），中段要轻轻顿一下再上扬；đôi = “一双/一对”。"}, "giấy ăn": {"syls": [["giấy", "纸"], ["ăn", "吃/餐"]], "phon": "giấy（gi 河内读 /z/ + ây + 锐声）+ ăn（短 ă + 舌尖尾 -n）", "note": "💡 餐厅超高频词：giấy（纸）+ ăn（吃）= “餐巾纸”！"}, "bây giờ": {"syls": [["Bây", "现"], ["giờ", "时/点"]], "phon": "Bây（b + 短 ây）+ giờ（gi 河内读 /z/ + ơ + 玄声）", "note": "💡 核心时间词 = “现在”（河内 giờ 读 /zờ/，绝不读成 yờ）。"}, "mấy giờ": {"syls": [["mấy", "几"], ["giờ", "点/时"]], "phon": "mấy（m + ây + 锐声）+ giờ（gi 读 /z/ + ơ + 玄声）", "note": "💡 问时间万能核心：“几点？”（mấy 用于问 10 以下数字或“几点”）。"}, "rồi": {"phon": "r（河内读柔和 /z/）+ ôi + 玄声", "note": "💡 放句尾表示“了 / 已经”（如 Bây giờ mấy giờ rồi? = 现在几点了？）。"}, "mở cửa": {"syls": [["mở", "开"], ["cửa", "门"]], "phon": "mở（m + ơ + 问声）+ cửa（c 不送气 + 双元音 ưa + 问声）", "note": "💡 常用动词词块 = “开门 / 开门营业”（两个词都是问声 hỏi）。"}, "đóng cửa": {"syls": [["đóng", "关"], ["cửa", "门"]], "phon": "đóng（đ + ong + 锐声）+ cửa（c + ưa + 问声）", "note": "💡 常用动词词块 = “关门 / 打烊”。"}, "ngày mai": {"syls": [["Ngày", "天/日"], ["mai", "明"]], "phon": "Ngày（ng 软腭鼻音 + ay 短 a + 玄声）+ mai（m + ai 长滑音）", "note": "💡 核心时间词 = “明天”（hôm nay 今天 / ngày mai 明天）。"}, "gặp": {"phon": "g（硬腭浊音“哥”）+ 短 ă + 双唇塞音尾 -p（闭唇不喷气）+ 重声", "note": "💡 动词 = “见面 / 遇见”（-p 塞音尾重声干脆闭嘴刹住！）。"}, "đến nơi": {"syls": [["đến", "到"], ["nơi", "地方"]], "phon": "đến（đ + ên 舌尖尾 + 锐声）+ nơi（n + ơ + i 半元音尾）", "note": "💡 报位置高频词块 = “到地方 / 到达目的地”。"}, "đến": {"phon": "đ（饱满 d 音）+ ên（舌尖尾 -n）+ 锐声", "note": "💡 动词 = “到达 / 来（某地）”。"}, "đâu": {"phon": "đ（饱满 d 音）+ 短 â + 半元音尾 u · 平声", "note": "💡 ① 疑问代词“哪里”（ở đâu 在哪里）；② 放否定句尾作语气词加强委婉语气（Không sao đâu = 没关系啦 / Em không cần đâu = 我不用啦）。"}, "đến đâu": {"syls": [["đến", "到"], ["đâu", "哪里"]], "phon": "đến（锐声）+ đâu（平声）", "note": "💡 问外卖小哥、朋友或司机“到哪儿了”。"}, "để": {"phon": "đ（饱满 d 音）+ 小口 ê + 问声", "note": "💡 动词 = “放 / 放置”（收快递、外卖常用）。"}, "ở cửa": {"syls": [["ở", "在"], ["cửa", "门口"]], "phon": "ở（放松 ơ + 问声）+ cửa（c + ưa + 问声）", "note": "💡 常用方位词块 = “在门口”。"}, "để ở cửa": {"syls": [["để", "放"], ["ở", "在"], ["cửa", "门口"]], "phon": "để（问声）+ ở（问声）+ cửa（问声）", "note": "💡 叫外卖让骑手放门口的黄金表达（连续三个问声注意柔和降折）。"}, "gọi": {"phon": "g + o + 半元音尾 -i + 重声（短促下沉）", "note": "💡 动词 = “叫 / 打电话”（gọi cho em = 给我打电话）。"}, "gọi cho em": {"syls": [["gọi", "打电话"], ["cho", "给"], ["em", "我"]], "phon": "gọi（重声）+ cho em（平声连读）", "note": "💡 口语常用：“给我打电话”（省略 điện 也完全自然！）。"}, "cái túi": {"syls": [["cái", "个"], ["túi", "袋子"]], "phon": "cái（c 不送气 + ai + 锐声）+ túi（t 不送气 + ui + 锐声）", "note": "💡 北部地道词汇：河内“塑料袋/袋子”说 túi（南越常说 bịch）。"}, "cần": {"phon": "c（不送气“哥”）+ 短 â + 舌尖鼻音尾 -n + 玄声", "note": "💡 高频动词 = “需要”（không cần = 不需要）。"}, "túi": {"phon": "t（不送气近“得”）+ ui（半元音尾）+ 锐声", "note": "💡 北部日常词 = “袋子 / 包”（cái túi = 购物袋）。"}, "đâu ạ": {"syls": [["đâu", "啦(缓和语气)"], ["ạ", "礼貌敬词"]], "phon": "đâu（đ 饱满 d 音 + âu · 平声）+ ạ（低沉重声干脆刹住）", "note": "💡 句型 không ... đâu ạ = “并不……啦”（礼貌婉拒超地道！）。"}, "hóa đơn": {"syls": [["hóa", "化/账"], ["đơn", "单"]], "phon": "hóa（h + oa 介音 + 锐声）+ đơn（đ + 放松 ơ + 舌尖尾 -n）", "note": "🀄 正宗汉越词 = 汉字“化单”！在河内指收银小票、账单或正式发票。"}, "đổi": {"phon": "đ（饱满 d 音）+ ôi + 问声（柔和降折）", "note": "💡 动词 = “换 / 兑换”（đổi tiền = 换钱/换汇）。"}, "tiền lẻ": {"syls": [["tiền", "钱"], ["lẻ", "零"]], "phon": "tiền（t 不送气近“颠”+ 玄声）+ lẻ（l + 大开口 e + 问声）", "note": "💡 生活实用词 = “零钱”（找不开大钞时说 Cho em đổi tiền lẻ nhé!）。"}, "cần túi": {"syls": [["cần", "需要"], ["túi", "袋子"]], "phon": "cần（玄声）+ túi（锐声）", "note": "💡 便利店常用词块：“需要袋子”。"}, "muốn": {"phon": "m + 双元音 uô（标调 ô）+ 舌尖鼻音尾 -n + 锐声", "note": "💡 核心助动词 = “想 / 想要”（Em muốn... = 我想……）。"}, "nhận phòng": {"syls": [["nhận", "认/接"], ["phòng", "房"]], "phon": "nhận（nh“捏”+ ân + 重声）+ phòng（ph 读 f + ong + 玄声）", "note": "🀄 汉越同源 = “认房”！酒店办理入住（Check-in）的标准表达。"}, "trả phòng": {"syls": [["trả", "还/退"], ["phòng", "房"]], "phon": "trả（tr + a + 问声）+ phòng（ph 读 f + ong + 玄声）", "note": "💡 酒店办理退房（Check-out）的标准表达。"}, "dọn phòng": {"syls": [["dọn", "收拾/打扫"], ["phòng", "房"]], "phon": "dọn（河内 d 读 /z/ + on + 重声）+ phòng（ph + ong + 玄声）", "note": "💡 注意河内 dọn 读 /zọn/（绝不读 yọn）！意为“打扫房间 / 清理桌面”。"}, "mật khẩu": {"syls": [["mật", "密"], ["khẩu", "口"]], "phon": "mật（m + â + 塞音尾 -t 重声）+ khẩu（kh 喉擦 + âu + 问声）", "note": "🀄 正宗汉越词 = 汉字“密口”！手机解锁、Wi-Fi、银行卡密码全用它。"}, "wifi": {"phon": "借词读作 wai-fai（连贯平声过渡）", "note": "💡 河内咖啡馆与酒店通用无线网叫法（常写作 wifi 或 Wi-Fi）。"}, "từ đây": {"syls": [["Từ", "从"], ["đây", "这里"]], "phon": "Từ（t 不送气 + ư 笑口型 + 玄声）+ đây（đ + 短 ây）", "note": "💡 常用空间/时间起点：“从这里”（Từ đây đến đó = 从这儿到那儿）。"}, "đến đó": {"syls": [["đến", "到"], ["đó", "那里"]], "phon": "đến（锐声）+ đó（đ 饱满 d 音 + 大圆唇 o + 锐声）", "note": "💡 指代远处地点：“到那里”。"}, "có xa": {"syls": [["có", "有/是否"], ["xa", "远"]], "phon": "có（c + o + 锐声）+ xa（x 平舌 + a · 平声）", "note": "💡 放在 không ạ? 前组成是非问句：“远吗？”。"}, "chỗ đó": {"syls": [["Chỗ", "地方/处"], ["đó", "那"]], "phon": "Chỗ（ch + ô + 跌声 ngã 喉塞折扬）+ đó（锐声）", "note": "💡 口语超高频代词：“那个地方 / 那里”（注意 chỗ 是跌声 ~！）。"}, "gần đây": {"syls": [["gần", "近"], ["đây", "这里"]], "phon": "gần（g + ân + 玄声）+ đây（đ + ây）", "note": "💡 常用方位词块 = “这附近 / 离这儿近”。"}, "đi bộ": {"syls": [["Đi", "走"], ["bộ", "步"]], "phon": "Đi（đ + i）+ bộ（b + 小圆唇 ô + 重声）", "note": "🀄 bộ = 汉字“步”！đi bộ = “步行 / 走路”。"}, "mất": {"phon": "m + 短 â + 舌尖塞音尾 -t（闭气不爆破）+ 锐声", "note": "💡 表示花费（时间/金钱）或丢失（mất bao lâu = 花多久）。"}, "bao lâu": {"syls": [["bao", "多"], ["lâu", "久"]], "phon": "bao（b + ao）+ lâu（l + 短 â + 半元音尾 u）", "note": "💡 问时长万能词：“多久 / 多长时间”。"}, "đi xe": {"syls": [["Đi", "去/坐"], ["xe", "车"]], "phon": "Đi（đ + i）+ xe（x 平舌 + 大开口 e）", "note": "🀄 xe = 汉字“车”！泛指骑摩托、坐汽车或乘车。"}, "lạnh": {"phon": "l + a + 舌面鼻音尾 -nh（带极短 i 滑音）+ 重声", "note": "💡 形容词 = “冷 / 凉”（河内冬天或空调太冷常说 lạnh quá!）。"}, "tắt": {"phon": "t（不送气）+ 短 ă + 舌尖塞音尾 -t + 锐声", "note": "💡 动词 = “关掉（空调、灯、手机等电器）”。"}, "điều hòa": {"syls": [["điều", "调"], ["hòa", "和"]], "phon": "điều（đ + iêu + 玄声）+ hòa（h + oa 介音 + 玄声）", "note": "🀄 正宗汉越词 = 汉字“调和”！北部地道词汇指“空调”（南越常说 máy lạnh）。"}, "giúp em": {"syls": [["giúp", "帮"], ["em", "我"]], "phon": "giúp（河内 gi 读 /z/ + up + 锐声）+ em（闭唇 -m）", "note": "💡 放句尾表礼貌请求：“帮我一下”。"}, "nóng": {"phon": "n + o + 后鼻音尾 -ng + 锐声", "note": "💡 形容词 = “热 / 烫”（不仅指天气热，也可指水烫、菜热）。"}, "bật": {"phon": "b + 短 â + 舌尖塞音尾 -t + 重声", "note": "💡 动词 = “打开（空调、电灯等开关）”（反义词 tắt）。"}, "lạnh quá": {"syls": [["Lạnh", "冷"], ["quá", "太…了"]], "phon": "Lạnh（重声短促）+ quá（qu 介音 u + 锐声）", "note": "💡 口语感叹：“太冷啦！”。"}, "nóng quá": {"syls": [["Nóng", "热"], ["quá", "太…了"]], "phon": "Nóng（锐声）+ quá（锐声）", "note": "💡 口语感叹：“太热啦！”。"}, "bị": {"phon": "b + i + 重声（短促低沉刹住）", "note": "💡 表示遭遇不愉快的事或生病（Em bị... = 我得了/感到……不适）。"}, "đau bụng": {"syls": [["đau", "疼"], ["bụng", "肚子"]], "phon": "đau（đ + au · 平声）+ bụng（b + u + 后鼻音尾 -ng + 重声）", "note": "💡 身体应急高频词 = “肚子疼 / 腹痛”。"}, "đau đầu": {"syls": [["đau", "疼"], ["đầu", "头"]], "phon": "đau（đ + au · 平声）+ đầu（đ + âu + 玄声）", "note": "💡 身体应急高频词 = “头疼 / 头痛”。"}, "một bát": {"syls": [["một", "一"], ["bát", "碗"]], "phon": "một（m + ôt + 重声）+ bát（b + a + 塞音尾 -t 锐声）", "note": "💡 北部地道词汇：河内“一碗”说 một bát（南越才说 một tô / một chén）。"}, "phở bò": {"syls": [["phở", "河粉"], ["bò", "牛"]], "phon": "phở（ph 读 f + ơ + 问声）+ bò（b + 大圆唇 o + 玄声）", "note": "💡 河内国民早餐“牛肉河粉”！注意 phở 问声柔和降折，bò 玄声低平。"}, "phở gà": {"syls": [["phở", "河粉"], ["gà", "鸡"]], "phon": "phở（ph 读 f + ơ + 问声）+ gà（g + a + 玄声）", "note": "💡 河内经典清淡早餐“鸡肉河粉”！"}, "một suất": {"syls": [["một", "一"], ["suất", "份/客"]], "phon": "một（m + ôt + 重声）+ suất（s + 介音 u + â + 塞音尾 -t 锐声）", "note": "💡 北部常用点餐量词：“一份/一客”（点烤肉米线 bún chả 或套餐常用）。"}, "bún chả": {"syls": [["bún", "米线"], ["chả", "烤肉丸"]], "phon": "bún（b + u + -n 舌尖尾 + 锐声）+ chả（ch + a + 问声）", "note": "💡 河内头牌美食“烤肉米线”！（蘸甜酸鱼露汤配生菜吃）。"}, "bát này": {"syls": [["Bát", "碗"], ["này", "这"]], "phon": "Bát（北部“碗”锐声）+ này（n + ay + 玄声）", "note": "💡 越语指示词后置：“这碗”（单碗交代不要葱/香菜时指着说）。"}, "không hành": {"syls": [["không", "不要"], ["hành", "葱"]], "phon": "không（kh + ông · 平声）+ hành（h + a + 舌面尾 -nh + 玄声）", "note": "💡 粉店忌口高频：“不要葱/免葱”（hành 指小葱/葱花）。"}, "nghe": {"phon": "ngh（软腭鼻音，固定配 i/e/ê）+ 大开口 e · 平声", "note": "💡 动词 = “听 / 接听”（nghe điện thoại = 接电话）。"}, "rõ": {"phon": "r（河内读柔和 /z/）+ 大圆唇 o + 跌声 ngã（喉塞微顿再扬）", "note": "💡 形容词/副词 = “清楚”（注意河内 r 读 /z/ 且带跌声喉塞！）。"}, "nghe rõ": {"syls": [["nghe", "听"], ["rõ", "清楚"]], "phon": "nghe（ngh + e · 平声）+ rõ（/z/ + o + 跌声）", "note": "💡 打电话听不清时高频词块：“听清楚”（không nghe rõ = 听不清）。"}, "mạng": {"phon": "m + a + 后鼻音尾 -ng + 重声（短促低沉刹住）", "note": "🀄 汉越词 = 汉字“网”！指手机信号、Wi-Fi 网络或互联网。"}, "hơi kém": {"syls": [["hơi", "有点"], ["kém", "差/弱"]], "phon": "hơi（h + ơ + i 半元音尾）+ kém（k + e + 双唇尾 -m + 锐声）", "note": "💡 委婉表达“有点差 / 不太好”（mạng hơi kém = 信号有点差）。"}, "mạng kém": {"syls": [["mạng", "网络"], ["kém", "差"]], "phon": "mạng（重声）+ kém（锐声）", "note": "💡 通话断断续续时的常用说明：“网络/信号不好”。"}, "nhắn tin": {"syls": [["nhắn", "发讯/捎信"], ["tin", "消息"]], "phon": "nhắn（nh“捏”+ ă + -n + 锐声）+ tin（t 不送气 + i + -n）", "note": "🀄 tin = 汉越词“信”（信息）！nhắn tin = “发短信 / 发 Zalo 消息”。"}, "nhầm số": {"syls": [["nhầm", "错/误"], ["số", "号码"]], "phon": "nhầm（nh + âm 闭双唇 + 玄声）+ số（s + ô + 锐声）", "note": "🀄 số = 汉越词“数”（数字/号码）！gọi nhầm số = “打错电话号码”。"}, "gửi": {"phon": "g + 笑口型 ư + 半元音尾 -i + 问声（柔和降折）", "note": "💡 高频动词 = “发送 / 寄”（发消息、发定位、寄快递全用 gửi）。"}, "định vị": {"syls": [["định", "定"], ["vị", "位"]], "phon": "định（đ + i + 舌面尾 -nh + 重声）+ vị（咬唇 /v/ + i + 重声）", "note": "🀄 正宗汉越词 = 汉字“定位”！两个重声短促有力，打车/约见发定位必说。"}, "địa chỉ": {"syls": [["địa", "地"], ["chỉ", "址"]], "phon": "địa（đ + 双元音 ia + 重声）+ chỉ（ch + i + 问声）", "note": "🀄 正宗汉越词 = 汉字“地址”！点外卖、叫车、填酒店信息天天用。"}, "ảnh": {"phon": "元音 a + 舌面鼻音尾 -nh（河内带极短 i 滑音）+ 问声", "note": "🀄 汉越词 = 汉字“影”！北部最常用“照片”说 ảnh（南越常说 hình）。"}, "gửi ảnh": {"syls": [["gửi", "发"], ["ảnh", "照片"]], "phon": "gửi（问声）+ ảnh（问声）", "note": "💡 出去玩让朋友把拍好的照片发过来：“发照片”。"}, "mình": {"phon": "m + i + 舌面鼻音尾 -nh + 玄声", "note": "💡 亲切平辈自称或“咱们”（加好友、聊天说 mình 显得友好自然）。"}, "kết bạn": {"syls": [["kết", "结"], ["bạn", "伴/友"]], "phon": "kết（k + ê + 塞音尾 -t 锐声）+ bạn（b + a + -n 重声）", "note": "🀄 正宗汉越词 = 汉字“结伴”！现代越语指“加微信/Zalo 好友”。"}, "zalo": {"phon": "借词读作 za-lô（河内开头清晰读 /z/ + 小圆唇 ô）", "note": "💡 越南国民级聊天软件（相当于中国的微信），河内人联系快递/房东/朋友全用 Zalo！"}, "chỗ ngồi": {"syls": [["chỗ", "地方/位"], ["ngồi", "坐"]], "phon": "chỗ（ch + ô + 跌声 ngã 喉塞折扬）+ ngồi（ng 软腭鼻音 + ôi + 玄声）", "note": "💡 字面“坐的地方”=“座位”（注意 chỗ 是跌声 ~，中段要微顿上扬）。"}, "món gì": {"syls": [["món", "菜/道"], ["gì", "什么"]], "phon": "món（m + o + -n 锐声）+ gì（gi 河内读 /z/ + i + 玄声）", "note": "💡 餐馆问推荐核心词块：“什么菜 / 什么吃食”（河内 gì 读 /zì/）。"}, "ngon": {"phon": "ng（软腭鼻音，发音前舌根先贴紧软腭）+ 大圆唇 o + 舌尖尾 -n · 平声", "note": "💡 高频赞美词 = “好吃 / 美味”（ngon quá! = 太好吃了！）。"}, "món này": {"syls": [["Món", "道/菜"], ["này", "这"]], "phon": "Món（锐声）+ này（玄声）", "note": "💡 越语指示词后置：“这道菜 / 这个菜”（món 是菜肴的量词）。"}, "ngon quá": {"syls": [["ngon", "好吃"], ["quá", "太…了"]], "phon": "ngon（ng + on · 平声）+ quá（qu 介音 u + 锐声）", "note": "💡 吃饭必夸神词：“太好吃啦！”（老板听到超开心）。"}, "ăn": {"phon": "短 ă + 舌尖鼻音尾 -n · 平声", "note": "💡 核心动词 = “吃”（注意短元音 ă 迅速抵齿收 -n，不要拖长成 an）。"}, "no": {"phon": "n + 大圆唇 o · 平声", "note": "💡 形容词 = “吃饱了”（反义词 đói 饿；ăn no rồi = 吃饱了）。"}, "ăn no": {"syls": [["ăn", "吃"], ["no", "饱"]], "phon": "ăn（短 ă + -n · 平声）+ no（大圆唇 o · 平声）", "note": "💡 餐后高频：“吃饱”（Em ăn no rồi ạ! = 我吃饱啦！）。"}, "một chai": {"syls": [["một", "一"], ["chai", "瓶"]], "phon": "một（m + ôt + 重声）+ chai（ch 轻不送气 + ai 长滑音 · 平声）", "note": "💡 常用量词词块 = “一瓶”（买水、啤酒、饮料高频）。"}, "nước lọc": {"syls": [["nước", "水"], ["lọc", "过滤/纯净"]], "phon": "nước（n + 双元音 ươ + 塞音尾 -c 锐声）+ lọc（l + o + 塞音尾 -c 重声）", "note": "💡 越南餐厅/便利店点“矿泉水/纯净水”最地道说法（lọc = 过滤）。"}, "nước ấm": {"syls": [["nước", "水"], ["ấm", "温/暖"]], "phon": "nước（ươ + -c 锐声）+ ấm（短 â + 双唇鼻音尾 -m + 锐声）", "note": "💡 实用饮水词 = “温水”（对比 nước nóng 热水 / nước đá 冰水）。"}, "thêm": {"phon": "th（送气“特”）+ 小口 ê + 双唇鼻音尾 -m · 平声", "note": "💡 高频动词 = “加 / 再要 / 添”（加冰、加肉、续杯都用 thêm）。"}, "thêm một cốc": {"syls": [["thêm", "再要"], ["một", "一"], ["cốc", "杯"]], "phon": "thêm（闭唇 -m · 平声）+ một（-t 重声）+ cốc（北部“杯”锐声）", "note": "💡 点单续杯词块：“再来一杯”（北部用 cốc，非南越 ly）。"}, "nữa": {"phon": "n + 双元音 ưa + 跌声 ngã（喉塞微顿再扬）", "note": "💡 副词 = “再 / 又 / 还”（放数量词后：thêm một cốc nữa = 再来一杯）。"}, "ít đá": {"syls": [["ít", "少/点"], ["đá", "冰"]], "phon": "ít（i + 塞音尾 -t 锐声）+ đá（đ 饱满 d 音 + a 锐声）", "note": "💡 饮料调冰词块：“少冰 / 一点冰块”（thêm ít đá = 再加点冰）。"}, "thêm đá": {"syls": [["thêm", "加"], ["đá", "冰"]], "phon": "thêm（th 送气 + êm · 平声）+ đá（đ + a 锐声）", "note": "💡 喝饮料觉得不够冰时说“加冰”。"}, "ổ cắm": {"syls": [["ổ", "座/窝"], ["cắm", "插"]], "phon": "ổ（小圆唇 ô + 问声）+ cắm（c 不送气 + 短 ă + 闭唇 -m + 锐声）", "note": "💡 咖啡馆办公必问词 = “电源插座”（ổ cắm điện）。"}, "điện thoại": {"syls": [["Điện", "电"], ["thoại", "话"]], "phon": "Điện（đ + iê + -n 重声）+ thoại（th 送气 + 介音 o + a + i 重声）", "note": "🀄 正宗汉越词 = 汉字“电话”！现代越语泛指手机或电话。"}, "hết pin": {"syls": [["hết", "没/完"], ["pin", "电池/电"]], "phon": "hết（h + ê + 塞音尾 -t 锐声）+ pin（p 不送气 + i + -n · 平声）", "note": "💡 手机没电急救词 = “没电了”（hết = 耗尽，pin = 电池）。"}, "sạc nhờ": {"syls": [["sạc", "充电"], ["nhờ", "借/托"]], "phon": "sạc（s + a + 塞音尾 -c 重声）+ nhờ（nh“捏”+ 放松 ơ + 玄声）", "note": "💡 礼貌借电表达 = “借充一下电”（sạc 充电 + nhờ 麻烦/借用）。"}, "chụp ảnh": {"syls": [["chụp", "拍"], ["ảnh", "照片"]], "phon": "chụp（ch + u + 闭唇塞音尾 -p 重声）+ ảnh（a + -nh 问声）", "note": "💡 北部地道词汇：河内“拍照”说 chụp ảnh（南越常说 chụp hình！）。"}, "thử": {"phon": "th（送气“特”）+ 笑口型 ư + 问声（柔和降折）", "note": "💡 高频动词 = “试 / 尝试 / 试穿”（ăn thử = 尝一尝）。"}, "màu khác": {"syls": [["màu", "颜色"], ["khác", "别的"]], "phon": "màu（m + au + 玄声）+ khác（kh 喉擦 + a + 塞音尾 -c 锐声）", "note": "💡 买东西选色高频：“别的颜色”（修饰词 khác 放名词 màu 后）。"}, "cỡ": {"phon": "c（不送气“哥”）+ 放松 ơ + 跌声 ngã（喉塞微顿再扬）", "note": "💡 购物选码高频 = “尺码 / 号码”（也常借词说 size，但 cỡ 很地道）。"}, "lớn hơn": {"syls": [["lớn", "大"], ["hơn", "更"]], "phon": "lớn（l + ơ + 舌尖尾 -n + 锐声）+ hơn（h + ơ + -n · 平声）", "note": "💡 形容词比较级后置：“更大”（反义词 nhỏ hơn = 更小）。"}, "cỡ lớn hơn": {"syls": [["cỡ", "尺码"], ["lớn", "大"], ["hơn", "更"]], "phon": "cỡ（跌声 ngã）+ lớn（锐声）+ hơn（平声）", "note": "💡 试衣问店员：“大一号的尺码”。"}, "lấy": {"phon": "l + 短 â + 半元音尾 -y + 锐声", "note": "💡 高频动词 = “拿 / 取 / 要”（shopping 选定后说 Em lấy cái này!）。"}, "cái mới": {"syls": [["cái", "个"], ["mới", "新"]], "phon": "cái（c + ai + 锐声）+ mới（m + ơ + i 半元音尾 + 锐声）", "note": "💡 买鞋服包想换全新未拆封的：“拿个新的”。"}, "trời mưa": {"syls": [["Trời", "天"], ["mưa", "雨"]], "phon": "Trời（tr + ơ + i 半元音尾 + 玄声）+ mưa（m + 双元音 ưa · 平声）", "note": "💡 天气高频词 = “下雨”（Trời mưa rồi = 下雨了！）。"}, "mang ô": {"syls": [["mang", "带"], ["ô", "伞"]], "phon": "mang（m + a + 后鼻音 -ng · 平声）+ ô（小圆唇 ô · 平声）", "note": "💡 北部地道词汇：河内“带伞”说 mang ô（南越才说 mang dù！）。"}, "cái ô": {"syls": [["cái", "把/个"], ["ô", "伞"]], "phon": "cái（c 不送气 + ai + 锐声）+ ô（小圆唇 ô · 平声）", "note": "💡 北部标志词汇：“雨伞”（严禁混用南越词 dù！）。"}, "bán ô": {"syls": [["bán", "卖"], ["ô", "伞"]], "phon": "bán（b + a + -n + 锐声）+ ô（小圆唇 ô · 平声）", "note": "💡 突然下雨进便利店问：“卖雨伞”（北部用 ô）。"}, "bán": {"phon": "b（双唇浊音）+ a + 舌尖鼻音尾 -n + 锐声", "note": "💡 核心动词 = “卖 / 出售”（Có bán... không ạ? = 请问有卖……吗？）。"}, "áo mưa": {"syls": [["áo", "衣"], ["mưa", "雨"]], "phon": "áo（ao + 锐声）+ mưa（m + 双元音 ưa · 平声）", "note": "💡 越南骑摩托/走路防雨必备词：áo（衣服）+ mưa（雨）= “雨衣”！"}, "hiệu thuốc": {"syls": [["hiệu", "号/店"], ["thuốc", "药"]], "phon": "hiệu（h + iêu + 重声）+ thuốc（th 送气 + 双元音 uô + 塞音尾 -c 锐声）", "note": "🀄 hiệu = 汉越词“号”（老字号/店铺）！北部说“药店”地道用 hiệu thuốc。"}, "thì": {"phon": "th（送气“特”）+ i + 玄声（平缓下滑）", "note": "💡 连词/副词 = “就 / 才”（Bao lâu nữa thì xong? = 还要多久才好？）。"}, "xong": {"phon": "x（轻擦音 /s/）+ 圆唇 o + 后鼻音尾 -ng · 平声", "note": "💡 高频结果词 = “好 / 完成 / 弄完”（Xong rồi! = 好了！）。"}, "món": {"phon": "m + 大圆唇 o + 舌尖鼻音尾 -n + 锐声（明显上扬）", "note": "💡 餐厅常用量词/名词 = “道菜 / 菜品”（Món này = 这道菜）。"}, "của em": {"syls": [["của", "的"], ["em", "我"]], "phon": "của（c 不送气 + 双元音 ua + 问声）+ em（e + -m · 平声）", "note": "💡 物主定语后置：“我的……”（越南语说“菜 的 我” = Món của em）。"}, "chưa": {"phon": "ch（轻不送气）+ 双元音 ưa（不撮圆）· 平声", "note": "💡 句尾“……了吗 / 还没”疑问词（Xong chưa? = 好了吗？；Chưa ạ = 还没呢）。"}, "làm": {"phon": "l + a + 闭双唇鼻音尾 -m + 玄声（平缓下滑）", "note": "💡 万能动词 = “做 / 制作 / 工作”（Làm nhanh = 做快点）。"}, "nhanh": {"phon": "nh（舌面鼻音“捏”）+ a + -nh（河内带极短 i 滑音）· 平声", "note": "💡 高频形容词/副词 = “快 / 迅速”（反义词 chậm = 慢）。"}, "còn": {"phon": "c（不送气“哥”）+ 大圆唇 o + -n + 玄声", "note": "💡 副词/动词 = “还 / 还有 / 剩下”（Còn không? = 还有吗？）。"}, "lâu": {"phon": "l + 短 â + 半元音尾 -u · 平声", "note": "💡 时间形容词 = “久 / 长时间”（Lâu quá! = 太久了！）。"}, "quả này": {"syls": [["quả", "果子/个"], ["này", "这"]], "phon": "quả（qu 圆唇介音“瓜”+ 问声）+ này（n + ay + 玄声）", "note": "💡 北部铁律词汇：河内说水果/球状物用 quả（南越才说 trái！）。"}, "ngọt": {"phon": "ng（后舌根鼻音）+ 大圆唇 o + 塞音尾 -t · 重声", "note": "💡 味觉高频词 = “甜”（水果甜不甜问 Có ngọt không ạ?）。"}, "cân": {"phon": "c（不送气“哥”）+ 短 â + 舌尖尾 -n · 平声", "note": "💡 北部铁律词汇：河内买菜称重、说“公斤”都用 cân（南越才说 ký！）。"}, "một cân": {"syls": [["một", "一"], ["cân", "公斤"]], "phon": "một（m + ôt + 重声）+ cân（c + ân · 平声）", "note": "💡 北部地道计量：“一公斤”（1kg；半公斤说 nửa cân）。"}, "ăn thử": {"syls": [["ăn", "吃"], ["thử", "试"]], "phon": "ăn（短 ă + -n · 平声）+ thử（th 送气 + ư + 问声）", "note": "💡 市场/美食街超实用词：“试吃 / 尝一口”。"}, "một miếng": {"syls": [["một", "一"], ["miếng", "块/片"]], "phon": "một（重声）+ miếng（m + 双元音 iê + 后鼻音 -ng + 锐声）", "note": "💡 食物量词 = “一块 / 一小片”（试吃水果、切一块肉都用 miếng）。"}, "chọn": {"phon": "ch + 大圆唇 o + 舌尖尾 -n + 重声（短促刹住）", "note": "💡 购物常用动词 = “挑 / 选”（Chọn giúp em = 帮我挑一下）。"}, "quả chín": {"syls": [["quả", "果子"], ["chín", "熟"]], "phon": "quả（qu + a + 问声）+ chín（ch + i + -n + 锐声）", "note": "💡 买芒果/牛油果必说：“熟的果子”（北部用 quả 绝不用 trái）。"}, "đổi tiền": {"syls": [["đổi", "换"], ["tiền", "钱"]], "phon": "đổi（đ + ôi + 问声）+ tiền（t 不送气近“颠”+ iên + 玄声）", "note": "🀄 tiền = 汉越词“钱”！đổi tiền = “换钱 / 换汇”（找金店或银行常问）。"}, "chỗ": {"phon": "ch + 小圆唇 ô + 跌声 ngã（中段喉塞微顿再扬）", "note": "💡 口语超高频名词 = “地方 / 处所”（chỗ này = 这里；chỗ ngồi = 座位）。"}, "rút tiền": {"syls": [["rút", "取/抽"], ["tiền", "钱"]], "phon": "rút（河内 r 读 /z/ + u + 塞音尾 -t 锐声）+ tiền（玄声）", "note": "💡 找 ATM 必用动词短语 = “取钱 / 提现”（注意河内 r 读 /z/）。"}, "tiền thừa": {"syls": [["tiền", "钱"], ["thừa", "多/剩余"]], "phon": "tiền（t 不送气 + iên + 玄声）+ thừa（th 送气 + 双元音 ưa + 玄声）", "note": "💡 付现金结账高频词 = “找零 / 剩下的零钱”。"}, "và": {"phon": "v（北部清晰咬下唇 /v/）+ a + 玄声（平缓下滑）", "note": "💡 最基础连词 = “和 / 与 / 而且”（连接两个名词或症状）。"}, "sốt": {"phon": "s（轻擦音 /s/）+ 小圆唇 ô + 塞音尾 -t + 锐声（短促上扬）", "note": "💡 身体症状高频词 = “发烧”（sốt cao = 高烧）。"}, "thuốc": {"phon": "th（送气“特”）+ 双元音 uô + 塞音尾 -c + 锐声", "note": "💡 药店必备名词 = “药”（uống thuốc = 吃药；hiệu thuốc = 药店）。"}, "cảm cúm": {"syls": [["cảm", "感"], ["cúm", "感冒/流感"]], "phon": "cảm（c + am 闭双唇 + 问声）+ cúm（c + u + -m + 锐声）", "note": "🀄 cảm = 汉越词“感”！cảm cúm = “感冒 / 流感”（买感冒药说 thuốc cảm cúm）。"}, "dị ứng": {"syls": [["dị", "异"], ["ứng", "应"]], "phon": "dị（河内 d 读 /z/ + i + 重声）+ ứng（ư + -ng + 锐声）", "note": "🀄 纯正汉越词 = 汉字“异应”（过敏反应）！点菜防踩雷保命词。"}, "hải sản": {"syls": [["hải", "海"], ["sản", "产"]], "phon": "hải（h + ai + 问声）+ sản（s + a + -n + 问声）", "note": "🀄 纯正汉越词 = 汉字“海产”（海鲜）！中国人听读音就能联想出意思。"}, "hôm nay": {"syls": [["Hôm", "今/这"], ["nay", "天"]], "phon": "Hôm（h + ôm 双唇鼻音尾 · 平声）+ nay（n + 短 a + -y · 平声）", "note": "💡 核心时间词 = “今天”（对比 ngày mai 明天 / tối nay 今晚）。"}, "rảnh": {"phon": "r（河内读柔和 /z/！）+ a + 舌面鼻音尾 -nh + 问声（柔和降折）", "note": "💡 高频形容词 = “有空 / 空闲”（河内 rảnh 读 /zảnh/）。"}, "gặp nhau": {"syls": [["gặp", "见"], ["nhau", "互相"]], "phon": "gặp（g + ă + 闭唇塞音尾 -p + 重声）+ nhau（nh“捏”+ au · 平声）", "note": "💡 约人常用动宾词组：“见面 / 碰面”（nhau = 互相/彼此）。"}, "tối nay": {"syls": [["Tối", "晚"], ["nay", "今"]], "phon": "Tối（t 不送气 + ôi + 锐声）+ nay（n + ay · 平声）", "note": "💡 核心时间词 = “今晚 / 今天晚上”。"}, "bảy giờ": {"syls": [["bảy", "七"], ["giờ", "点"]], "phon": "bảy（b + 短 ă + -y + 问声）+ giờ（河内 gi 读 /z/ + ơ + 玄声）", "note": "💡 报整点数字 + giờ（点钟）：bảy giờ = “七点”。"}, "hơi bận": {"syls": [["hơi", "有点"], ["bận", "忙"]], "phon": "hơi（h + ơ + i 半元音尾 · 平声）+ bận（b + 短 â + -n + 重声）", "note": "💡 礼貌推辞神词 = “稍微有点忙”（比直接说 bận 委婉很多）。"}, "tiếng việt": {"syls": [["tiếng", "语/声"], ["Việt", "越"]], "phon": "tiếng（t 不送气 + 双元音 iê + 后鼻音 -ng + 锐声）+ Việt（咬下唇 /v/ + iê + -t 重声）", "note": "🀄 Việt = 汉越词“越”！tiếng + 国家/民族名 = “某国语言”。"}, "thế nào": {"syls": [["thế", "这样"], ["nào", "怎样"]], "phon": "thế（th 送气“特”+ 小口 ê + 锐声）+ nào（n + ao + 玄声）", "note": "💡 核心疑问词 = “怎么样 / 如何 / 怎么”。"}, "nói thế nào": {"syls": [["nói", "说"], ["thế", "这"], ["nào", "样"]], "phon": "nói（锐声）+ thế（th 送气锐声）+ nào（玄声）", "note": "💡 学越语万能问法：“……怎么说？”。"}, "tên": {"phon": "t（不送气！近“颠”）+ 小口 ê + 舌尖鼻音尾 -n · 平声", "note": "💡 名词 = “名字 / 姓名”（Tên em là... = 我的名字叫……）。"}, "là gì": {"syls": [["là", "是"], ["gì", "什么"]], "phon": "là（l + a + 玄声）+ gì（河内 gi 读 /z/ + i + 玄声）", "note": "💡 疑问词组 = “是什么”（问名字、问意思全用它）。"}, "tên là gì": {"syls": [["tên", "名"], ["là", "是"], ["gì", "什么"]], "phon": "tên（平声）+ là（玄声）+ gì（河内 /zì/ 玄声）", "note": "💡 社交问姓名标准结构：“叫什么名字”。"}, "biết": {"phon": "b + 双元音 iê + 舌尖塞音尾 -t（闭气不爆破）+ 锐声", "note": "💡 高频动词 = “知道 / 会（某种技能或语言）”。"}, "tiếng trung": {"syls": [["tiếng", "语"], ["Trung", "中"]], "phon": "tiếng（t 不送气 + iêng + 锐声）+ Trung（tr + ung · 平声）", "note": "🀄 Trung = 汉越词“中”！tiếng Trung = “中文 / 汉语”。"}, "là": {"phon": "l + a + 玄声（平缓下滑）", "note": "💡 判断动词 = “是”（注意只有接名词时用 là，接形容词不加 là！）。"}, "người": {"phon": "ng（软腭鼻音）+ 三合韵 ươi（标调 ơ）+ 玄声", "note": "💡 名词 = “人”（người + 国家名 = 某国人，如 người Việt Nam 越南人）。"}, "trung quốc": {"syls": [["Trung", "中"], ["Quốc", "国"]], "phon": "Trung（tr + u + -ng · 平声）+ Quốc（qu 介音 u + ô + -c 塞音尾 + 锐声）", "note": "🀄 正宗汉越词 = 汉字“中国”！和中文发音几乎一模一样。"}, "thang máy": {"syls": [["Thang", "梯"], ["máy", "机"]], "phon": "Thang（th 送气 + ang · 平声）+ máy（m + 短 a + -y + 锐声）", "note": "💡 字面“机器楼梯”=“电梯”（楼梯说 cầu thang）。"}, "phòng": {"phon": "ph（读英语 f）+ 大圆唇 o + 后鼻音尾 -ng + 玄声", "note": "🀄 汉越词 = 汉字“房”！酒店房间、办公室、会议室都用 phòng。"}, "ở": {"phon": "放松 ơ + 问声（柔和降折）", "note": "💡 核心介词/动词 = “在 / 住在”（ở đâu = 在哪里）。"}, "tầng mấy": {"syls": [["tầng", "层/楼"], ["mấy", "几"]], "phon": "tầng（t 不送气 + âng + 玄声）+ mấy（m + ây + 锐声）", "note": "💡 北部铁律词汇：河内说“几楼/层”必用 tầng（南越才说 lầu！）。"}, "lễ tân": {"syls": [["lễ", "礼"], ["tân", "宾"]], "phon": "lễ（l + 小口 ê + 跌声 ngã 喉塞折扬）+ tân（t 不送气 + ân · 平声）", "note": "🀄 正宗汉越词 = 汉字“礼宾”！指酒店或大楼前台接待处（注意 lễ 是跌声 ~）。"}, "xuống lấy": {"syls": [["xuống", "下去"], ["lấy", "拿"]], "phon": "xuống（x + uông + 锐声）+ lấy（l + ây + 锐声）", "note": "💡 连动词块 = “下去拿 / 下来取”（收外卖快递超常用）。"}, "ngay đây": {"syls": [["ngay", "立刻"], ["đây", "这里"]], "phon": "ngay（ng + 短 a + -y · 平声）+ đây（đ + 短 â + -y · 平声）", "note": "💡 口语高频：“这就 / 马上（到这里）”（Em xuống ngay đây ạ = 我这就下来）。"}, "nhờ": {"phon": "nh（舌面鼻音“捏”）+ 放松 ơ + 玄声", "note": "💡 礼貌求助动词 = “麻烦 / 托付”（Nhờ anh/chị... = 麻烦哥/姐……）。"}, "trông": {"phon": "tr（微卷或河内近 ch）+ 小圆唇 ô + 后鼻音尾 -ng · 平声", "note": "💡 动词 = “照看 / 看管（行李、东西、小孩）”。"}, "trông giúp": {"syls": [["trông", "照看"], ["giúp", "帮"]], "phon": "trông（平声）+ giúp（河内 gi 读 /z/ + up + 锐声）", "note": "💡 咖啡馆去洗手间前必说：“帮忙照看一下”。"}, "đồ": {"phon": "đ（饱满 d 音）+ 小圆唇 ô + 玄声", "note": "💡 日常名词 = “东西 / 物品 / 行李”（đồ ăn = 吃的东西）。"}, "mở": {"phon": "m + 放松 ơ + 问声（柔和降折）", "note": "💡 动词 = “打开（门、窗、盒子）”（对比 bật 打开电器开关）。"}, "cửa": {"phon": "c（不送气“哥”）+ 双元音 ưa（不撮圆）+ 问声", "note": "💡 核心名词 = “门 / 门口”（mở cửa 开门 / đóng cửa 关门）。"}, "gọi xe": {"syls": [["gọi", "叫"], ["xe", "车"]], "phon": "gọi（g + o + i 重声）+ xe（x 平舌 + 大开口 e · 平声）", "note": "🀄 xe = 汉越词“车”！gọi xe = “叫车 / 打车”。"}, "một chiếc": {"syls": [["một", "一"], ["chiếc", "辆/件"]], "phon": "một（m + ôt + 重声）+ chiếc（ch + iê + 塞音尾 -c + 锐声）", "note": "💡 常用量词词块 = “一辆（车）/ 一只 / 一件”。"}, "xe": {"phon": "x（平舌轻擦音 /s/）+ 大开口 e · 平声", "note": "🀄 汉越词 = 汉字“车”！泛指汽车、摩托车等交通工具。"}, "cầm": {"phon": "c（不送气“哥”）+ 短 â + 闭双唇鼻音尾 -m + 玄声", "note": "💡 动词 = “拿着 / 握住 / 提着”（结尾 -m 闭紧双唇！）。"}, "cầm giúp": {"syls": [["cầm", "拿"], ["giúp", "帮"]], "phon": "cầm（闭唇 -m + 玄声）+ giúp（/z/ + up + 锐声）", "note": "💡 手里东西太多时请人“帮忙拿一下”。"}, "không có gì": {"syls": [["Không", "不"], ["có", "有"], ["gì", "什么"]], "phon": "Không（kh 轻擦 + ông）+ có（c 不送气 + o 锐声）+ gì（河内 gi 读 /zì/）", "note": "💡 别人说 Cảm ơn 时最高频回答 = “不客气 / 没什么”（字面“没有什么”）。"}, "gì": {"phon": "gi（河内读柔和 /z/，绝不读 /j/）+ i + 玄声（平缓下滑）", "note": "💡 疑问代词 = “什么”（cái gì 什么东西 / không có gì 没什么）。"}, "không sao": {"syls": [["Không", "不"], ["sao", "怎样/问题"]], "phon": "Không（平声）+ sao（s 平舌 + ao · 平声）", "note": "💡 高频宽慰语 = “没关系 / 不要紧”（常在句尾加 đâu：Không sao đâu ạ!）。"}, "sao": {"phon": "s（河内日常近 /s/）+ ao · 平声", "note": "💡 疑问词 = “怎么 / 怎样 / 为什么”（tại sao 为什么 / không sao 没关系）。"}, "đừng": {"phon": "đ（饱满 d 音）+ ư（不撮圆）+ 后鼻音尾 -ng + 玄声", "note": "💡 祈使否定词 = “别 / 不要”（Đừng khách sáo = 别客气 / Đừng quên = 别忘了）。"}, "khách sáo": {"syls": [["khách", "客"], ["sáo", "套"]], "phon": "khách（kh 轻擦 + ă + 舌面塞音尾 -ch 锐声）+ sáo（s + ao 锐声）", "note": "🀄 汉越词 = 汉字“客套”！Đừng khách sáo nhé = 别客气 / 别见外哦！"}, "tuyệt vời": {"syls": [["Tuyệt", "绝"], ["vời", "妙/极"]], "phon": "Tuyệt（t 不送气 + uyê + -t 重声）+ vời（v 咬下唇 /v/ + ơi 玄声）", "note": "🀄 汉越词 Tuyệt = 汉字“绝”！Tuyệt vời quá = “太棒了 / 太绝了”！"}, "về trước": {"syls": [["về", "回"], ["trước", "先/前"]], "phon": "về（v 咬下唇 /v/ + ê 玄声）+ trước（tr + ươ + 塞音尾 -c 锐声）", "note": "💡 下课/聚会先离席常说 Em về trước ạ（我先回去了）。"}, "hẹn gặp lại": {"syls": [["hẹn", "约"], ["gặp", "见"], ["lại", "再"]], "phon": "hẹn（h + en 重声）+ gặp（g + ă + -p 闭唇重声）+ lại（l + ai 重声）", "note": "💡 告别万金油 = “回头见 / 再约见面”！三个词全是重声（nặng），干脆利落。"}, "tạm biệt": {"syls": [["Tạm", "暂"], ["biệt", "别"]], "phon": "Tạm（t 不送气 + am 闭双唇重声）+ biệt（b + iê + -t 重声）", "note": "🀄 正宗汉越词 = 汉字“暂别”！意为“再见”。"}, "cẩn thận": {"syls": [["cẩn", "谨"], ["thận", "慎"]], "phon": "cẩn（c 不送气 + ân 问声）+ thận（th 送气 + ân 重声）", "note": "🀄 正宗汉越词 = 汉字“谨慎”！Đi cẩn thận nhé = 路上小心哦！"}, "chúc": {"phon": "ch（轻不送气）+ u + 后舌根塞音尾 -c + 锐声（短促上扬）", "note": "🀄 汉越词 = 汉字“祝”！祝晚安（Chúc ngủ ngon）、祝开心（Chúc vui vẻ）都用它。"}, "ngủ ngon": {"syls": [["ngủ", "睡"], ["ngon", "香/好"]], "phon": "ngủ（ng + u + 问声）+ ngon（ng + o + n · 平声）", "note": "💡 字面“睡得香”= “晚安 / 睡个好觉”！（ngon 本义是好吃/香甜）。"}, "chỉ": {"phon": "ch（轻不送气）+ i + 问声（柔和降折）", "note": "💡 副词 = “只 / 仅仅”（常搭配句尾 thôi：chỉ ... thôi = 只是……而已）。"}, "xem": {"phon": "x（平舌轻擦 /s/）+ 大开口 e + 双唇鼻音尾 -m（闭嘴收尾）· 平声", "note": "💡 动词 = “看 / 瞧”（Em chỉ xem thôi ạ = 我只是看看而已，逛街防推销神句）。"}, "thôi": {"phon": "th（强送气“特”）+ 小圆唇 ô + 半元音尾 i · 平声", "note": "💡 ① 句尾表“而已/罢了”（chỉ xem thôi）；② 单独说 Thôi ạ = “不用了 / 算了”。"}, "không cần": {"syls": [["không", "不"], ["cần", "需要"]], "phon": "không（kh + ông · 平声）+ cần（c 不送气 + ân 玄声）", "note": "💡 高频婉拒 = “不需要 / 不用”（不需要塑料袋、不需要收据都能用）。"}, "đủ rồi": {"syls": [["đủ", "够"], ["rồi", "了"]], "phon": "đủ（đ + u 问声）+ rồi（河内 r 读 /z/ + ôi 玄声）", "note": "💡 口语高频 = “够了 / 可以了”（加饭加冰加料喊停必用）。"}, "đủ": {"phon": "đ（饱满 d 音）+ 圆唇 u + 问声（柔和降折）", "note": "💡 形容词 = “足够 / 够了”。"}, "không mua": {"syls": [["không", "不"], ["mua", "买"]], "phon": "không（平声）+ mua（m + 双元音 ua · 平声）", "note": "💡 明确拒绝推销 = “不买”（mua = 买，对比 bán = 卖）。"}, "mua": {"phon": "m + 双元音 ua（圆唇 u 滑向开口 a）· 平声", "note": "💡 最高频动词 = “买 / 购买”（mua đồ 买东西 / mua nước 买水）。"}, "quên": {"phon": "qu（圆唇介音 /kw/）+ ê + 舌尖鼻音尾 -n · 平声", "note": "💡 高频动词 = “忘记”（quên mang 忘带了 / quên rồi 忘了）。"}, "mang": {"phon": "m + a + 后鼻音尾 -ng · 平声", "note": "💡 动词 = “带 / 携带”（mang theo 随身带 / quên mang 忘带）。"}, "chìa khóa": {"syls": [["chìa", "匙"], ["khóa", "锁"]], "phon": "chìa（ch + ia 玄声）+ khóa（kh 轻擦 + oa 锐声）", "note": "💡 名词 = “钥匙”（注意：酒店房卡也可以说 thẻ phòng，钥匙统一说 chìa khóa）。"}, "tìm thấy": {"syls": [["tìm", "找"], ["thấy", "见/到"]], "phon": "tìm（t 不送气 + im 闭双唇玄声）+ thấy（th 送气 + ây 锐声）", "note": "💡 结果补语结构：“tìm(找) + thấy(见到)” = “找到”（không tìm thấy = 找不到）。"}, "kiểm tra": {"syls": [["kiểm", "检"], ["tra", "查"]], "phon": "kiểm（k 不送气 + iêm 闭唇问声）+ tra（tr + a · 平声）", "note": "🀄 正宗汉越词 = 汉字“检查”！核对账单、查快递、检查房间设备都能说。"}, "thực đơn": {"syls": [["thực", "食/菜"], ["đơn", "单"]], "phon": "thực（th 送气 + ư + 塞音尾 -c 重声）+ đơn（đ + 放松 ơ + 舌尖尾 -n · 平声）", "note": "🀄 正宗汉越词 = 汉字“食单”！指餐厅纸质或电子菜单。"}, "gọi món": {"syls": [["gọi", "叫/点"], ["món", "菜/道"]], "phon": "gọi（g + o + i 重声）+ món（m + 大圆唇 o + 舌尖尾 -n + 锐声）", "note": "💡 北部地道说法：“点菜 / 点单”（南越口语常说 kêu món）。"}, "bàn": {"phon": "b（双唇浊音）+ a + 舌尖鼻音尾 -n + 玄声（平缓下滑）", "note": "🀄 汉越词 = 汉字“盘/桌”！餐厅里指餐桌、桌位（đặt bàn = 订桌）。"}, "hai người": {"syls": [["hai", "两/二"], ["người", "人"]], "phon": "hai（h + ai · 平声）+ người（ng + 三合韵 ươi + 玄声）", "note": "💡 报人数常用：“两个人 / 两位”（ba người 三位 / bốn người 四位）。"}, "quét mã": {"syls": [["quét", "扫"], ["mã", "码"]], "phon": "quét（qu 介音 /kw/ + 大开口 e + 塞音尾 -t 锐声）+ mã（m + a + 跌声 ngã 喉塞折扬）", "note": "🀄 mã = 汉越词“码”！quét mã = “扫二维码”（VietQR 付款天天用）。"}, "số điện thoại": {"syls": [["Số", "号/数"], ["điện", "电"], ["thoại", "话"]], "phon": "Số（s + ô + 锐声）+ điện（đ + iê + -n 重声）+ thoại（th 送气 + oa + -i 重声）", "note": "🀄 正宗汉越词 = 汉字“数+电话”！意为“电话号码 / 手机号”。"}, "của anh": {"syls": [["của", "的"], ["anh", "哥/您"]], "phon": "của（c 不送气 + 双元音 ua + 问声）+ anh（a + 舌面尾 -nh · 平声）", "note": "💡 越语定语后置：“哥的 / 您的”（所有物 + của + 人）。"}, "đây là": {"syls": [["Đây", "这"], ["là", "是"]], "phon": "Đây（đ + 短 â + -y · 平声）+ là（l + a + 玄声）", "note": "💡 高频介绍句头 = “这是……”（介绍物品、号码、朋友全用它）。"}, "số": {"phon": "s（河内日常近平舌 /s/）+ 小圆唇 ô + 锐声（明显上扬）", "note": "🀄 汉越词 = 汉字“数”！既指数字，也指电话号码、门牌号、房间号。"}, "đang bị": {"syls": [["đang", "正在"], ["bị", "遭遇/被"]], "phon": "đang（đ + ang · 平声）+ bị（b + i + 重声短促刹住）", "note": "💡 表示“正在遭遇（堵车、下雨、生病等不如意的事）”。"}, "tắc đường": {"syls": [["tắc", "塞/堵"], ["đường", "路"]], "phon": "tắc（t 不送气 + 短 ă + 塞音尾 -c 锐声）+ đường（đ + ươ + -ng 玄声）", "note": "💡 北部河内铁律词汇 = “堵车”！（南越才说 kẹt xe，在河内必说 tắc đường）。"}, "đến muộn": {"syls": [["đến", "到"], ["muộn", "晚/迟"]], "phon": "đến（đ + ên + 锐声）+ muộn（m + 双元音 uô + -n + 重声）", "note": "💡 北部河内铁律词汇：河内说“迟到/晚”必用 muộn（南越才说 trễ！）。"}, "năm phút": {"syls": [["Năm", "五"], ["phút", "分钟"]], "phon": "Năm（n + 短 ă + 闭双唇 -m · 平声）+ phút（ph 读 f + u + 塞音尾 -t 锐声）", "note": "💡 数字时间词块 = “五分钟”（năm 结尾必须闭拢双唇发 -m！）。"}, "em đến": {"syls": [["em", "我"], ["đến", "到"]], "phon": "em（闭唇 -m）+ đến（đ + ên + 锐声）", "note": "💡 通知对方“我到（达）”。"}, "hôm khác": {"syls": [["Hôm", "天/日"], ["khác", "别的/另"]], "phon": "Hôm（h + ô + 闭唇 -m · 平声）+ khác（kh 喉擦 + a + -c 锐声）", "note": "💡 社交改约高频词块 = “改天 / 下次”（hôm nay 今天 / hôm khác 改天）。"}, "đi đâu": {"syls": [["đi", "去"], ["đâu", "哪儿"]], "phon": "đi（đ + i · 平声）+ đâu（đ + 短 â + u · 平声）", "note": "💡 河内街头最常见熟人寒暄：“去哪儿呀？”。"}, "đấy": {"phon": "đ（饱满 d 音）+ 短 â + 半元音尾 -y + 锐声", "note": "💡 北部河内标志性语气词！放句尾或疑问词后表亲切“呀/呢/嘛”（南越常说 vậy）。"}, "bao giờ": {"syls": [["Bao", "多"], ["giờ", "时/钟头"]], "phon": "Bao（b + ao · 平声）+ giờ（河内 gi 读柔和 /z/ + ơ + 玄声）", "note": "💡 核心疑问词 = “什么时候”（放句首问未来：Bao giờ...；放句尾问过去）。"}, "bắt đầu": {"syls": [["bắt", "抓/起"], ["đầu", "头"]], "phon": "bắt（b + 短 ă + 塞音尾 -t 锐声）+ đầu（đ + âu + 玄声）", "note": "💡 动词 = “开始”（字面“起头”，工作、上课、出发、活动开始全用它）。"}, "hà nội": {"syls": [["Hà", "河"], ["Nội", "内"]], "phon": "Hà（h + a + 玄声）+ Nội（n + ôi + 重声）", "note": "🀄 正宗汉越词 = 汉字“河内”！越南首都，北部标准音（Giọng Hà Nội）大本营。"}, "một tuần": {"syls": [["một", "一"], ["tuần", "周/旬"]], "phon": "một（m + ôt + 重声）+ tuần（t 不送气 + 介音 u + ân + 玄声）", "note": "🀄 tuần = 汉越词“旬”！现代越语指“星期 / 周”（một tuần = 一周）。"}, "rất thích": {"syls": [["rất", "很/非常"], ["thích", "喜欢"]], "phon": "rất（河内 r 读 /z/ + ât + 锐声）+ thích（th 送气 + i + 舌面尾 -ch 锐声）", "note": "💡 表达喜爱最常用搭配 = “非常喜欢”（注意河内 rất 读 /zất/！）。"}, "không chín một": {"syls": [["không", "0"], ["chín", "9"], ["một", "1"]], "phon": "không（平）+ chín（锐）+ một（重）", "note": "💡 逐位报电话号码时 1 永远读 một！"}, "không chín năm": {"syls": [["không", "0"], ["chín", "9"], ["năm", "5"]], "phon": "không（平）+ chín（锐）+ năm（平）", "note": "💡 逐位报电话号码时 5 永远读 năm，不变 lăm！"}, "một linh năm": {"syls": [["một", "1"], ["linh", "零"], ["năm", "5"]], "phon": "một（重）+ linh（平）+ năm（平）", "note": "💡 北部标准：十位为 0 用 linh（南越常用 lẻ）。"}, "bốn không năm": {"syls": [["bốn", "4"], ["không", "0"], ["năm", "5"]], "phon": "bốn（锐）+ không（平）+ năm（平）", "note": "💡 房号逐位报读法：4-0-5。"}, "ba mươi lăm": {"syls": [["ba", "三"], ["mươi", "十"], ["lăm", "五"]], "phon": "ba + mươi（平声！）+ lăm（5在十位后变lăm）", "note": "💡 注意 20~90 的“十”是平声 mươi，5 在个位必读 lăm！"}, "ba mươi lăm nghìn": {"syls": [["ba", "三"], ["mươi", "十"], ["lăm", "五"], ["nghìn", "千"]], "phon": "ba mươi lăm + nghìn（北部）", "note": "💡 35.000đ = 三万五千盾（河内街头也常缩读 ba lăm nghìn）。"}, "nghìn": {"phon": "ngh（后鼻音，接 i 必加 h）+ in + 玄声", "note": "💡 北部地道词 = “千”（南越常说 ngàn）。"}, "phải không": {"syls": [["phải", "对"], ["không", "吗"]], "phon": "phải（问声）+ không（平声）", "note": "💡 超高频核对尾架：“对吗 / 是不是？”。"}, "hai mươi tư": {"syls": [["hai", "二"], ["mươi", "十"], ["tư", "四"]], "phon": "hai + mươi（平声）+ tư", "note": "💡 24~94 的个位 4 常读 tư（严禁读汉越词 tứ！）。"}, "hai mươi tư nghìn": {"syls": [["hai", "二"], ["mươi", "十"], ["tư", "四"], ["nghìn", "千"]], "phon": "hai mươi tư + nghìn（北部）", "note": "💡 24.000đ = 两万四千越南盾。"}, "một trăm": {"syls": [["một", "一"], ["trăm", "百"]], "phon": "một（重声）+ trăm（tr + ăm）", "note": "💡 一百。"}, "linh năm": {"syls": [["linh", "零"], ["năm", "五"]], "phon": "linh（l + inh 平声）+ năm（平声）", "note": "💡 十位是 0 时北部用 linh，个位 5 保持原音 năm！"}, "một trăm linh năm nghìn": {"syls": [["một", "一"], ["trăm", "百"], ["linh", "零"], ["năm", "五"], ["nghìn", "千"]], "phon": "một trăm linh năm nghìn", "note": "💡 105.000đ（北部说 linh năm，讲义也列出 lẻ năm）。"}, "một triệu": {"syls": [["một", "一"], ["triệu", "百万"]], "phon": "một + triệu（tr + iêu + 重声）", "note": "⚠️ 1 triệu = 一百万，绝不是中文“一万”！"}, "rưỡi": {"phon": "r（河内读 /z/）+ ươi + 跌声 ngã", "note": "💡 放在单位后表示“半”（một triệu rưỡi = 150万）。"}, "một triệu rưỡi": {"syls": [["một", "一"], ["triệu", "百万"], ["rưỡi", "半"]], "phon": "một triệu + rưỡi（/z/ 跌声）", "note": "💡 越南盾 1.500.000đ 最地道的口语说法！"}, "bàn cho": {"syls": [["bàn", "桌"], ["cho", "给"]], "phon": "bàn（玄声）+ cho（平声）", "note": "💡 安排几人桌固定搭配：bàn cho + 人数。"}, "bọn em": {"syls": [["bọn", "群/们"], ["em", "我们"]], "phon": "bọn（重声）+ em（-m 闭唇）", "note": "💡 河内年轻人最常用的“我们”（比 chúng tôi 更亲切自然）。"}, "bốn người": {"syls": [["bốn", "四"], ["người", "人"]], "phon": "bốn（锐声，严禁说 tư người）+ người", "note": "💡 单独数人时 4 必读 bốn。"}, "năm người": {"syls": [["năm", "五"], ["người", "人"]], "phon": "năm（平声）+ người", "note": "💡 五个人（5 在此处必读 năm）。"}, "một mình": {"syls": [["một", "一"], ["mình", "自己"]], "phon": "một + mình（m + inh 玄声）", "note": "💡 固定词块 = “独自一人 / 就我一个人”。"}, "trả lại": {"syls": [["trả", "退/还"], ["lại", "回/再"]], "phon": "trả（问声）+ lại（重声）", "note": "💡 退还、找回零钱。"}, "cho em ạ": {"syls": [["cho", "给"], ["em", "我"], ["ạ", "敬词"]], "phon": "cho em + ạ（轻短重声）", "note": "💡 礼貌句尾“给我（敬）”。"}, "không có": {"syls": [["không", "不/没"], ["có", "有"]], "phon": "không（平声）+ có（锐声）", "note": "💡 高频否定 = “没有”。"}, "kiểm tra lại": {"syls": [["kiểm", "检"], ["tra", "查"], ["lại", "再"]], "phon": "kiểm（问声）+ tra + lại（重声）", "note": "🀄 汉越词 kiểm tra = “检查/核对”！"}, "đang": {"phon": "đ（饱满 d）+ ang（后鼻音）", "note": "💡 进行时标记 = “正在”。"}, "ở sảnh": {"syls": [["ở", "在"], ["sảnh", "大厅"]], "phon": "ở（问声）+ sảnh（s + anh 问声）", "note": "💡 酒店/写字楼一楼大厅。"}, "đang đứng": {"syls": [["đang", "正在"], ["đứng", "站"]], "phon": "đang + đứng（ư + ng 锐声）", "note": "💡 “正站在……”。"}, "trước": {"phon": "tr + ước（塞音尾锐声）", "note": "💡 方位词 = “前面 / 在…前”。"}, "cổng chính": {"syls": [["cổng", "大门"], ["chính", "正"]], "phon": "cổng（问声）+ chính（🀄正，锐声）", "note": "🀄 chính = 汉越“正”；cổng chính = 正门！"}, "bên kia đường": {"syls": [["bên", "边"], ["kia", "那"], ["đường", "路"]], "phon": "bên + kia + đường（ươ + ng 玄声）", "note": "💡 叫车高频定位：“马路对面”。"}, "đón em": {"syls": [["đón", "接"], ["em", "我"]], "phon": "đón（锐声）+ em", "note": "💡 接人固定动词 đón。"}, "đầu ngõ": {"syls": [["đầu", "头/口"], ["ngõ", "胡同/巷"]], "phon": "đầu（玄声）+ ngõ（ng + o 跌声喉塞！）", "note": "💡 河内标志词！巷子口叫 đầu ngõ（南越叫 hẻm）。"}, "mặc": {"phon": "m + ă + -c 塞音尾重声", "note": "💡 动词 = “穿（衣服）”。"}, "áo": {"phon": "a + o 半元音尾 + 锐声", "note": "💡 名词 = “上衣 / 衣服”。"}, "màu trắng": {"syls": [["màu", "颜色"], ["trắng", "白"]], "phon": "màu（玄声）+ trắng（tr + ăng 锐声）", "note": "💡 “白色”（màu + 颜色词放名词后）。"}, "màu đen": {"syls": [["màu", "颜色"], ["đen", "黑"]], "phon": "màu（玄声）+ đen（đ + en 平声）", "note": "💡 “黑色”。"}, "ra": {"phon": "r（河内读 /z/）+ a 平声", "note": "💡 动词 = “出来 / 出去”。"}, "ngay": {"phon": "ng（后鼻音）+ 短 ay", "note": "💡 副词 = “马上 / 立刻”。"}, "ra ngay": {"syls": [["ra", "出来"], ["ngay", "马上"]], "phon": "ra（/z/a）+ ngay", "note": "💡 司机到了回这一句最干脆！"}, "chạy thêm": {"syls": [["chạy", "开/跑"], ["thêm", "再多"]], "phon": "chạy（短 ay 重声）+ thêm（th 送气）", "note": "💡 “再往前开一点”。"}, "một chút nữa": {"syls": [["một", "一"], ["chút", "点"], ["nữa", "再/更"]], "phon": "một + chút（锐声）+ nữa（跌声喉塞）", "note": "💡 口语高频 = “再一点点”。"}, "đèn giao thông": {"syls": [["đèn", "灯"], ["giao", "交"], ["thông", "通"]], "phon": "đèn（玄声）+ giao（/z/）+ thông（th 送气）", "note": "🀄 giao thông = 汉越“交通”，đèn giao thông = 红绿灯！"}, "cho em xuống": {"syls": [["cho", "让"], ["em", "我"], ["xuống", "下车"]], "phon": "cho em + xuống（锐声）", "note": "💡 叫车下车核心词块。"}, "chỗ này": {"syls": [["chỗ", "地方"], ["này", "这"]], "phon": "chỗ（跌声 ngã 喉塞）+ này（玄声）", "note": "💡 “这里 / 这个地方”（与 ở đây 同义）。"}, "cốp xe": {"syls": [["cốp", "箱"], ["xe", "车"]], "phon": "cốp（c + ôp 塞音锐声）+ xe", "note": "💡 汽车后备箱 / 摩托座桶！"}, "mở cốp xe": {"syls": [["mở", "打开"], ["cốp", "后备箱"], ["xe", "车"]], "phon": "mở + cốp + xe", "note": "💡 放行李箱下车/上车必备词块。"}, "đợi em": {"syls": [["đợi", "等"], ["em", "我"]], "phon": "đợi（重声）+ em", "note": "💡 “等我一下”。"}, "mười phút": {"syls": [["mười", "十"], ["phút", "分钟"]], "phon": "mười（玄声）+ phút（ph 读 f + -t 锐声）", "note": "💡 十分钟（phút 为分钟量词）。"}, "phí chờ": {"syls": [["phí", "费"], ["chờ", "等"]], "phon": "phí（🀄费，锐声）+ chờ（玄声）", "note": "🀄 phí = 汉越“费”；phí chờ = 等候费！"}, "sau đó": {"syls": [["sau", "后"], ["đó", "那"]], "phon": "sau（短 au）+ đó（锐声）", "note": "💡 连接词 = “然后 / 之后”。"}, "chở em": {"syls": [["chở", "载"], ["em", "我"]], "phon": "chở（问声）+ em", "note": "💡 动词 = “载（乘车/送人）”。"}, "về chỗ cũ": {"syls": [["về", "回"], ["chỗ", "地方"], ["cũ", "旧/原"]], "phon": "về（/v/）+ chỗ（跌声）+ cũ（跌声！）", "note": "💡 连着两个跌声 ngã：chỗ cũ（原处/老地方）！"}, "chỗ cũ": {"syls": [["chỗ", "地方"], ["cũ", "原/旧"]], "phon": "chỗ（跌声）+ cũ（跌声）", "note": "💡 原来的地方。"}, "mất bao lâu": {"syls": [["mất", "需要"], ["bao", "多"], ["lâu", "久"]], "phon": "mất（锐声）+ bao lâu", "note": "💡 问路程耗时必备！"}, "khoảng": {"phon": "kh + oang + 问声", "note": "💡 副词 = “大约 / 左右”。"}, "nửa tiếng": {"syls": [["nửa", "半"], ["tiếng", "小时"]], "phon": "nửa（问声）+ tiếng（锐声）", "note": "💡 0.5 个小时必用 nửa（不用 rưỡi！）"}, "một tiếng rưỡi": {"syls": [["một", "一"], ["tiếng", "小时"], ["rưỡi", "半"]], "phon": "một + tiếng + rưỡi（/z/ 跌声）", "note": "💡 1.5 小时必用 rưỡi（不用 nửa！）"}, "mười phút nữa": {"syls": [["mười", "十"], ["phút", "分钟"], ["nữa", "再/后"]], "phon": "mười + phút + nữa（跌声喉塞）", "note": "💡 [时长] + nữa = “再过[多久]后”！"}, "bắt đầu học": {"syls": [["bắt", "起"], ["đầu", "头"], ["học", "学"]], "phon": "bắt đầu + học（-c 重声）", "note": "💡 “开始上课 / 开始学习”。"}, "học": {"phon": "h + oc 塞音尾重声", "note": "🀄 汉越词 = “学 / 学习 / 上课”。"}, "bảy giờ rưỡi": {"syls": [["bảy", "七"], ["giờ", "点"], ["rưỡi", "半"]], "phon": "bảy（问声）+ giờ（/z/）+ rưỡi（跌声）", "note": "💡 七点半！"}, "tối": {"phon": "t（不送气）+ ôi + 锐声", "note": "💡 时段词 = “晚上（约 18:00–21:00）”。"}, "lúc": {"phon": "l + uc 塞音尾锐声", "note": "💡 时间介词 = “在…（时刻）”。"}, "bốn giờ chiều": {"syls": [["bốn", "四"], ["giờ", "点"], ["chiều", "下午"]], "phon": "bốn（锐声，绝不说 tư giờ！）+ giờ + chiều", "note": "💡 报钟点铁律：4点必说 bốn giờ！"}, "em sẽ": {"syls": [["em", "我"], ["sẽ", "将/会"]], "phon": "em + sẽ（跌声 ngã 喉塞）", "note": "💡 将来时标记 = “将会”。"}, "có hẹn": {"syls": [["có", "有"], ["hẹn", "约"]], "phon": "có（锐声）+ hẹn（e + n 重声）", "note": "💡 “有约 / 有预约”。"}, "lúc mười giờ sáng": {"syls": [["lúc", "在"], ["mười", "十"], ["giờ", "点"], ["sáng", "上午"]], "phon": "lúc + mười + giờ + sáng", "note": "💡 “在上午十点整”。"}, "thứ mấy": {"syls": [["thứ", "第/星期"], ["mấy", "几"]], "phon": "thứ（th 送气 ư 锐声）+ mấy（锐声）", "note": "💡 问星期几固定说法。"}, "ngày mấy": {"syls": [["ngày", "号/日"], ["mấy", "几"]], "phon": "ngày（短 ay 玄声）+ mấy（锐声）", "note": "💡 问几号。"}, "tháng mấy": {"syls": [["tháng", "月"], ["mấy", "几"]], "phon": "tháng（锐声）+ mấy（锐声）", "note": "💡 问几月。"}, "ngày mấy tháng mấy": {"syls": [["ngày", "号"], ["mấy", "几"], ["tháng", "月"], ["mấy", "几"]], "phon": "ngày mấy + tháng mấy", "note": "💡 记住越语逆序：先说日（号），再说月！"}, "thứ tư": {"syls": [["Thứ", "星期"], ["Tư", "三(数字4)"]], "phon": "Thứ（锐声）+ Tư（平声）", "note": "⚠️ 星期三！因为 Thứ Hai = 星期一，往后推两位。"}, "ngày": {"phon": "ng + ay 短滑音 + 玄声", "note": "💡 日 / 号 / 天。"}, "mùng một": {"syls": [["mùng", "初/号"], ["một", "一"]], "phon": "mùng（玄声）+ một（重声）", "note": "💡 每月 1~10 号口语常用 mùng + 数字！"}, "tháng một": {"syls": [["tháng", "月"], ["Một", "一"]], "phon": "tháng（锐声）+ Một（重声）", "note": "💡 一月。"}, "còn bàn không": {"syls": [["còn", "还有"], ["bàn", "桌"], ["không", "吗"]], "phon": "còn bàn không", "note": "💡 进热门餐厅第一句必问！"}, "quán mình": {"syls": [["quán", "店/馆"], ["mình", "咱们"]], "phon": "quán（🀄馆，锐声）+ mình", "note": "💡 河内亲切问法 = “你们店”。"}, "món gì ngon": {"syls": [["món", "菜"], ["gì", "什么"], ["ngon", "好吃"]], "phon": "món（锐声）+ gì（/z/ 玄声）+ ngon", "note": "💡 越语语序：菜(món) + 什么(gì) + 好吃(ngon)。"}, "món đặc trưng": {"syls": [["món", "菜"], ["đặc", "特"], ["trưng", "征/招牌"]], "phon": "món + đặc（-c 重声）+ trưng", "note": "🀄 đặc trưng = 汉越“特征”，指“招牌菜/特色菜”！"}, "của quán": {"syls": [["của", "的"], ["quán", "店"]], "phon": "của（问声）+ quán（锐声）", "note": "💡 “店里的”。"}, "món gì ạ": {"syls": [["món", "菜"], ["gì", "什么"], ["ạ", "敬词"]], "phon": "món + gì + ạ", "note": "💡 “是什么菜？（敬称）”。"}, "có cay": {"syls": [["có", "有/会"], ["cay", "辣"]], "phon": "có + cay（短 ay）", "note": "💡 是非问句里的“辣不辣”。"}, "hành": {"phon": "h + anh（河内带极短 i 滑音）+ 玄声", "note": "💡 配料 = “葱 / 小葱”。"}, "rau mùi": {"syls": [["rau", "菜"], ["mùi", "香/味"]], "phon": "rau（河内 /z/！）+ mùi（玄声）", "note": "💡 河内必背词！北部“香菜”说 rau mùi（南越才说 rau ngò）。"}, "nước chấm": {"syls": [["nước", "汁/水"], ["chấm", "蘸"]], "phon": "nước（-c 锐声）+ chấm（闭双唇锐声）", "note": "💡 越南菜灵魂：“蘸料/蘸汁”。"}, "nước chấm riêng": {"syls": [["nước", "汁"], ["chấm", "蘸"], ["riêng", "分开"]], "phon": "nước chấm + riêng（/z/）", "note": "💡 “蘸料另外放”。"}, "riêng": {"phon": "r（河内读 /z/）+ iêng 平声", "note": "💡 副词 = “单独 / 分开”。"}, "em bị": {"syls": [["em", "我"], ["bị", "遭受"]], "phon": "em + bị（重声）", "note": "💡 表达生病、过敏、堵车等坏情况必加 bị！"}, "dị ứng với tôm": {"syls": [["dị", "异"], ["ứng", "应"], ["với", "对"], ["tôm", "虾"]], "phon": "dị ứng + với（/v/）+ tôm", "note": "💡 过敏保命句（可把 tôm 换成 hải sản 海鲜、lạc 花生）。"}, "với": {"phon": "v（咬唇 /v/）+ ơi + 锐声", "note": "💡 介词 = “对 / 和 / 与”。"}, "tôm": {"phon": "t（不送气）+ ôm（闭双唇 -m）", "note": "💡 名词 = “虾”。"}, "khăn giấy": {"syls": [["khăn", "巾"], ["giấy", "纸"]], "phon": "khăn + giấy（/z/ 短 ây 锐声）", "note": "💡 “纸巾”（提醒：餐厅湿纸巾 khăn ướt 常单独收费）。"}, "một hộp": {"syls": [["một", "一"], ["hộp", "盒"]], "phon": "một + hộp（-p 闭唇塞音重声）", "note": "💡 “一个盒子/打包盒”。"}, "hộp mang về": {"syls": [["hộp", "盒"], ["mang", "带"], ["về", "回"]], "phon": "hộp + mang + về（/v/）", "note": "💡 “打包盒”。"}, "có chưa": {"syls": [["có", "有/好"], ["chưa", "没"]], "phon": "có（锐声）+ chưa（平声）", "note": "💡 “有了没 / 好了没？”。"}, "cho bọn em": {"syls": [["cho", "给"], ["bọn", "们"], ["em", "我们"]], "phon": "cho + bọn + em", "note": "💡 “给我们（几个人）”。"}, "thanh toán riêng": {"syls": [["thanh", "清"], ["toán", "算"], ["riêng", "分开"]], "phon": "thanh toán + riêng（/z/）", "note": "💡 “分开结账 / AA 制”！"}, "thanh toán chung": {"syls": [["thanh", "清"], ["toán", "算"], ["chung", "一起"]], "phon": "thanh toán + chung", "note": "💡 “一起结账”。"}, "chung": {"phon": "ch + ung（后鼻音）", "note": "💡 形容词/副词 = “共同 / 一起”。"}, "cho em xin": {"syls": [["cho", "给"], ["em", "我"], ["xin", "请"]], "phon": "cho em + xin", "note": "💡 最礼貌的“请给我……（要账单/二维码/发票）”。"}, "mã qr": {"syls": [["mã", "码"], ["QR", "二维码"]], "phon": "mã（跌声 ngã！）+ cu rờ（越式英文读法）", "note": "🀄 mã = 汉越“码”！扫码付 VietQR 必备。"}, "vat": {"phon": "vê a tê", "note": "💡 增值税发票简称（V-A-T）。"}, "giúp em ạ": {"syls": [["giúp", "帮"], ["em", "我"], ["ạ", "敬词"]], "phon": "giúp（河内 /z/ + -p 闭唇锐声）+ em（-m 闭唇）+ ạ（低沉重声）", "note": "💡 河内万能礼貌请求尾架：“麻烦帮我一下”。"}, "được không ạ": {"syls": [["được", "可以"], ["không", "吗"], ["ạ", "敬词"]], "phon": "được（ươ + -c 重声）+ không（-ng 平声）+ ạ（低沉重声）", "note": "💡 超高频礼貌许可问句：“可以吗？（敬称）”。"}, "mười lăm phút": {"syls": [["mười", "十"], ["lăm", "五"], ["phút", "分钟"]], "phon": "mười（玄声）+ lăm（5在十位后必变lăm!）+ phút（ph读f + -t锐声）", "note": "💡 十五分钟（记住 15 就已经变 lăm 了！）。"}};
+const PHRASE_AUDIO = {"fs_s054_v0": "./audio/fb/fbcdb3538430dbd7.mp3", "fn_s054_v0": "./audio/44/44dba543cabb40e1.mp3", "w_mất bao lâu": "./audio/f7/f7358ecdcadfef02.mp3", "w_từ đây": "./audio/67/67342db2e0ce72b8.mp3", "w_từ": "./audio/49/49cbe72599199646.mp3", "w_đây": "./audio/6d/6d8dd89661b5a956.mp3", "w_đến đó": "./audio/c5/c55924a5f34e04fd.mp3", "w_đến": "./audio/c6/c6cef105b4edf302.mp3", "w_đó": "./audio/6d/6d509e80734b7e56.mp3", "w_mất": "./audio/98/98fa4f6430231387.mp3", "w_bao lâu": "./audio/98/98c65c87c21c474a.mp3", "w_bao": "./audio/9a/9a2f76c59888e7d5.mp3", "w_lâu": "./audio/ee/ee9f6361f2b9f29a.mp3", "w_ạ": "./audio/11/11d517766d4dd995.mp3", "fs_s054_v1": "./audio/45/453b081bf7fa3757.mp3", "fn_s054_v1": "./audio/b6/b608b16f0d1a8818.mp3", "w_nửa tiếng": "./audio/b2/b2abd8ab97988eb9.mp3", "w_khoảng": "./audio/c0/c0409afa604bc144.mp3", "w_nửa": "./audio/76/769cb66ff9bb763c.mp3", "w_tiếng": "./audio/ff/ff33bf4e92e3dab6.mp3", "fs_s054_v2": "./audio/66/6691be26b0ef8951.mp3", "fn_s054_v2": "./audio/3b/3bfb0afb16cd6ebc.mp3", "w_một tiếng rưỡi": "./audio/8d/8d5e69ac9c39e65e.mp3", "w_một": "./audio/8d/8d3f137563c1a55f.mp3", "w_rưỡi": "./audio/58/58ea44023263068d.mp3", "fs_s054_v3": "./audio/a0/a0f6830f5f8d9bd0.mp3", "fn_s054_v3": "./audio/a9/a92c77179d3d3015.mp3", "w_mười phút nữa": "./audio/fc/fc02c88df15cf3da.mp3", "w_mười": "./audio/17/17a0b8ab567ed98a.mp3", "w_phút": "./audio/48/48a1fd8364a7ef99.mp3", "w_nữa": "./audio/74/7455211141ca9eea.mp3", "w_em đến": "./audio/4b/4b58fa3f76a79980.mp3", "w_em": "./audio/bd/bd8d92ec6bd978b1.mp3", "fs_s055_v0": "./audio/ae/ae0467092dff7926.mp3", "fn_s055_v0": "./audio/18/186b2b6f3f4f7293.mp3", "w_mấy giờ": "./audio/65/65b01277fd919f6d.mp3", "w_mấy": "./audio/2c/2c738d03404cc28c.mp3", "w_giờ": "./audio/90/90c8420ca7394883.mp3", "w_mình": "./audio/ab/ab60a309059cd5a9.mp3", "w_đi": "./audio/5a/5a0a62dfd68c168b.mp3", "fs_s055_v1": "./audio/2f/2fb28a247acc2f16.mp3", "fn_s055_v1": "./audio/e3/e36dcc20c631ac08.mp3", "w_bắt đầu học": "./audio/02/027a33596802c58b.mp3", "w_bắt đầu": "./audio/cf/cf4b8e1ea1bdef25.mp3", "w_bắt": "./audio/94/948ed1d5b2631c34.mp3", "w_đầu": "./audio/6d/6d211bb186e43a3d.mp3", "w_học": "./audio/b6/b6373e07f8496116.mp3", "fs_s055_v2": "./audio/c8/c833c3b45d18d300.mp3", "fn_s055_v2": "./audio/3a/3abe8a4fc2282f98.mp3", "w_bảy giờ rưỡi": "./audio/ee/ee47f7930cd4b5f5.mp3", "w_bảy": "./audio/83/83638d8a5aec4fd1.mp3", "w_tối": "./audio/19/1921e8fd14a703b5.mp3", "w_nhé": "./audio/0b/0bae680656d9064d.mp3", "fs_s055_v3": "./audio/f3/f30c2228e9e178e8.mp3", "fn_s055_v3": "./audio/d2/d2389dac29c096a2.mp3", "w_bốn giờ chiều": "./audio/89/890277e4b4efcc8b.mp3", "w_lúc": "./audio/41/41711073a1457f0a.mp3", "w_bốn": "./audio/a4/a45efba3aa3a232d.mp3", "w_chiều": "./audio/4f/4f444994acb0b7bd.mp3", "fs_s056_v0": "./audio/09/091328751e86ec62.mp3", "fn_s056_v0": "./audio/d5/d59d2c748fe028e7.mp3", "w_mười lăm phút": "./audio/19/19e7661989a215a2.mp3", "w_em sẽ": "./audio/1a/1a7e34782e716dc1.mp3", "w_sẽ": "./audio/b0/b01d790667cc746b.mp3", "w_đến muộn": "./audio/6e/6e89751c64932413.mp3", "w_muộn": "./audio/7c/7c7bf8302f3e1105.mp3", "w_lăm": "./audio/de/de2e61388776ad47.mp3", "fs_s056_v1": "./audio/69/69f1f0fb3f595b02.mp3", "fn_s056_v1": "./audio/62/62b156cde6e64668.mp3", "w_năm phút": "./audio/81/81cbce308c49a225.mp3", "w_xin lỗi": "./audio/d8/d84c7e7c84860ddd.mp3", "w_xin": "./audio/a6/a6c925d6646bd812.mp3", "w_lỗi": "./audio/57/572beeb03da6dd80.mp3", "w_năm": "./audio/f6/f66f700bb4a852e0.mp3", "fs_s056_v2": "./audio/6c/6c15b7ffbe0d82ec.mp3", "fn_s056_v2": "./audio/cd/cdcbebfa0b31d713.mp3", "w_có hẹn": "./audio/8d/8d3bc7e47728f283.mp3", "w_ngày mai": "./audio/ef/efbec00633471364.mp3", "w_ngày": "./audio/4f/4fc3202db350c439.mp3", "w_mai": "./audio/44/44fffe0785e89e8a.mp3", "w_có": "./audio/11/11cafff2b1deafb0.mp3", "w_hẹn": "./audio/d6/d61c909a490d077f.mp3", "w_lúc mười giờ sáng": "./audio/16/16ebed7910ed529d.mp3", "w_sáng": "./audio/9a/9adb04aa0ad84768.mp3", "fs_s057_v0": "./audio/c5/c5a2ab42095a38d8.mp3", "fn_s057_v0": "./audio/0f/0fe17bd4240fa09e.mp3", "w_thứ mấy": "./audio/93/93edc330b4d60895.mp3", "w_hôm nay": "./audio/0e/0ed5fd7c44f7c20f.mp3", "w_hôm": "./audio/cc/cc0511f334b218cf.mp3", "w_nay": "./audio/79/790d60880073a1bf.mp3", "w_là": "./audio/88/8809d9056dc07e4a.mp3", "w_thứ": "./audio/15/15658aa855c9e12f.mp3", "fs_s057_v1": "./audio/82/82352a1673f38415.mp3", "fn_s057_v1": "./audio/44/448021c9e1a22077.mp3", "w_ngày mấy tháng mấy": "./audio/4d/4db1c4506f7b8333.mp3", "w_ngày mấy": "./audio/70/70d7995aeceff502.mp3", "w_tháng mấy": "./audio/5a/5a8a681c57a83217.mp3", "w_tháng": "./audio/8d/8d65c69f4cfbb96f.mp3", "fs_s057_v2": "./audio/c7/c7a474a392c493f7.mp3", "fn_s057_v2": "./audio/f1/f1f1193afcaf7741.mp3", "w_thứ tư": "./audio/a7/a71dc5388ff5406f.mp3", "w_tư": "./audio/21/219dd4e47974656e.mp3", "fs_s057_v3": "./audio/3e/3ed49980f189522c.mp3", "fn_s057_v3": "./audio/f8/f899507c114aed63.mp3", "w_mùng một": "./audio/68/68c6769115d664ce.mp3", "w_mùng": "./audio/9c/9c5a29fa2a84b1f1.mp3", "w_tháng một": "./audio/53/53413721cdc7ad79.mp3"};
+
+let globalRate = 0.80, curAudio = null, playSeq = 0;
+let dialogMode = 'hanoi';
+const LS_KEY = 'vn_lesson' + LESSON_NUM + '_progress_v1';
+let progress = {};
+try { progress = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch(e) {}
+const recStore = {}; let activeRec = null, hwRecBlobUrl = null, hwMr = null, hwTimerInt = null, hwSec = 0;
+
+function toast(m) { const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; clearTimeout(window._tt); window._tt=setTimeout(()=>t.style.display='none',2200); }
+function stopAll() { playSeq++; if(curAudio){curAudio.pause();curAudio=null;} document.querySelectorAll('.lit-snd,.lit-wrd,.lit').forEach(x=>x.classList.remove('lit-snd','lit-wrd','lit')); }
+function setGlobalRate(r) {
+  globalRate = r;
+  [0.62,0.80,1.0,1.15].forEach(v => { const el=document.getElementById('gspd'+String(Math.round(v*100)).padStart(3,'0')); if(el) el.classList.toggle('active', r===v); });
+  toast(`全局语速已切换为 ${r}x`);
+}
+function switchTab(id, btn) {
+  stopAll();
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+function playRaw(k, rate=null, seq=null) {
+  const useR = rate!==null ? rate : globalRate;
+  return new Promise(res => {
+    if (seq!==null && seq!==playSeq) { res(); return; }
+    const src = AUDIO[k];
+    if (!src) { toast('缺失音频: ' + k); res(); return; }
+    if (curAudio) { curAudio.pause(); curAudio = null; }
+    const a = new Audio(src);
+    a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
+    a.playbackRate = useR; curAudio = a;
+    a.onended = () => res(); a.onerror = () => res();
+    a.play().catch(()=>res());
+  });
+}
+function play(k) { stopAll(); return playRaw(k, null, playSeq); }
+async function playPair(sk, wk, elId=null) {
+  stopAll(); const seq = playSeq;
+  const el = elId ? document.getElementById(elId) : null;
+  if(el) el.classList.add('lit-snd');
+  await playRaw(sk, null, seq);
+  if(el) el.classList.remove('lit-snd');
+  if(seq!==playSeq) return;
+  await new Promise(r=>setTimeout(r, 880));
+  if(seq!==playSeq) return;
+  if(el) el.classList.add('lit-wrd');
+  await playRaw(wk, null, seq);
+  if(el) el.classList.remove('lit-wrd');
+}
+async function playSeqRaw(keys) {
+  stopAll(); const seq = playSeq;
+  for (let i=0;i<keys.length;i++) {
+    if(seq!==playSeq) return;
+    await playRaw(keys[i], null, seq);
+    if(seq!==playSeq) return;
+    if(i<keys.length-1) await new Promise(r=>setTimeout(r, 650));
+  }
+}
+function saveProg() { try { localStorage.setItem(LS_KEY, JSON.stringify(progress)); } catch(e){} updateOverall(); }
+function addRep(id, target) {
+  progress[id] = (progress[id]||0) + 1;
+  saveProg();
+  const r = document.getElementById('rep_'+id); if(r) r.textContent = `${progress[id]}/${target} 遍`;
+  const c = document.getElementById('card_'+id); if(c && progress[id]>=target) c.classList.add('mastered');
+}
+function allTrackable() { return [...SECTIONS.flatMap(s=>s.items), ...EXT_ITEMS]; }
+function updateOverall() {
+  const all = allTrackable();
+  const done = all.filter(x=>(progress[x.id]||0)>=x.target).length;
+  const pct = all.length ? Math.round(done/all.length*100) : 0;
+  document.getElementById('overallBar').style.width = pct + '%';
+  document.getElementById('overallText').textContent = `本课打卡通关：${done} / ${all.length}（${pct}%）`;
+}
+async function toggleCardRec(id, btn) {
+  if (activeRec && activeRec.id===id) { activeRec.mr.stop(); return; }
+  if (activeRec) activeRec.mr.stop();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+    const chunks = []; const mr = new MediaRecorder(stream);
+    mr.ondataavailable = e => { if(e.data.size>0) chunks.push(e.data); };
+    mr.onstop = () => {
+      stream.getTracks().forEach(t=>t.stop());
+      if(recStore[id]) URL.revokeObjectURL(recStore[id]);
+      recStore[id] = URL.createObjectURL(new Blob(chunks, {type:'audio/webm'}));
+      activeRec = null; btn.classList.remove('rec-on'); btn.textContent = '🎙️ 重录';
+      const cmp = document.getElementById('cmp_'+id); if(cmp) cmp.disabled = false;
+      toast('录音完成！点“对比”听原声 vs 你');
+    };
+    activeRec = { id, mr }; btn.classList.add('rec-on'); btn.textContent = '⏹ 停'; mr.start();
+  } catch(e) { toast('请允许浏览器使用麦克风权限'); }
+}
+async function compareCard(id, wk) {
+  if (!recStore[id]) return;
+  stopAll(); const seq = playSeq;
+  await playRaw(wk, null, seq); if(seq!==playSeq) return;
+  await new Promise(r=>setTimeout(r, 320)); if(seq!==playSeq) return;
+  const m = new Audio(recStore[id]); curAudio = m; m.play();
+}
+function renderSoundCard(it, parent) {
+  const reps = progress[it.id] || 0;
+  const d = document.createElement('div');
+  d.className = 'sound-card' + (reps>=it.target ? ' mastered' : '');
+  d.id = 'card_' + it.id;
+  d.innerHTML = `
+    <div class="sc-head">
+      <div><div class="sc-main">${it.main}</div><div class="sc-sub">${it.sub}</div></div>
+      ${it.tag ? `<span class="sc-tag">${it.tag}</span>` : ''}
+    </div>
+    <div class="sc-desc">${it.desc}</div>
+    <div class="sc-controls">
+      <button class="btn primary sm" onclick="playPair('${it.sk}','${it.wk}','card_${it.id}'); addRep('${it.id}',${it.target})">🔊 重点+例读</button>
+      <button class="btn sm" onclick="play('${it.sk}')">单:${it.sl}</button>
+      <button class="btn sm" onclick="play('${it.wk}')">📖 ${it.wl}</button>
+      <button class="btn sm" onclick="toggleCardRec('${it.id}',this)">🎙️ 录</button>
+      <button class="btn sm" id="cmp_${it.id}" disabled onclick="compareCard('${it.id}','${it.wk}')">🔁 对比</button>
+      <span class="rep-badge" id="rep_${it.id}">${reps}/${it.target} 遍</span>
+    </div>`;
+  parent.appendChild(d);
+}
+const secRoot = document.getElementById('sectionsRoot');
+SECTIONS.forEach(sec => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = `<h2>${sec.title}</h2>${sec.tip ? `<p class="small-note" style="margin:-4px 0 10px;">${sec.tip}</p>` : ''}<div class="${sec.grid_cls}"></div>`;
+  const grid = card.lastElementChild;
+  sec.items.forEach(it => renderSoundCard(it, grid));
+  secRoot.appendChild(card);
+});
+const extGrid = document.getElementById('extGrid');
+EXT_ITEMS.forEach(it => renderSoundCard(it, extGrid));
+
+// Monologue & Dual Dialog renderers
+function renderMono() {
+  if (!MONO_DATA) return;
+  const box = document.getElementById('monoLines');
+  box.innerHTML = MONO_DATA.lines.map((ln, i) => `
+    <div class="dlg-line" id="mono_${i}">
+      <div style="font-size:15.5px;font-weight:800;color:#1e3a8a;">${ln.v}</div>
+      <div style="font-size:12.8px;color:#0f766e;font-weight:700;margin:2px 0 6px;">${ln.z}</div>
+      <button class="btn primary sm" onclick="play('${ln.k}')">🔊 慢读本句</button>
+    </div>`).join('');
+}
+function setDialogMode(m) {
+  stopAll(); dialogMode = m;
+  document.getElementById('dlgHanoiBtn').classList.toggle('active', m==='hanoi');
+  document.getElementById('dlgHandoutBtn').classList.toggle('active', m==='handout');
+  renderDual();
+}
+function renderDual() {
+  if (!DUAL_DATA) return;
+  const box = document.getElementById('dualLines');
+  const lines = DUAL_DATA[dialogMode] || [];
+  box.innerHTML = lines.map((ln, i) => `
+    <div class="dlg-line" id="dual_${i}">
+      <div><span class="dlg-role">${ln.role}</span><span style="font-size:15.5px;font-weight:800;color:#1e3a8a;">${ln.v}</span></div>
+      <div style="font-size:12.8px;color:#0f766e;font-weight:700;margin:3px 0 6px;">${ln.z}</div>
+      <button class="btn primary sm" onclick="play('${ln.k}')">🔊 慢读本句</button>
+    </div>`).join('');
+}
+async function playSeqLines(kind) {
+  stopAll(); const seq = playSeq;
+  const lines = kind==='mono' ? MONO_DATA.lines : DUAL_DATA[dialogMode];
+  for (let i=0;i<lines.length;i++) {
+    if(seq!==playSeq) return;
+    const el = document.getElementById(`${kind}_${i}`);
+    if(el) { el.classList.add('lit'); el.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+    await playRaw(lines[i].k, null, seq);
+    if(el) el.classList.remove('lit');
+    if(seq!==playSeq) return;
+    if(i<lines.length-1) await new Promise(r=>setTimeout(r, 780));
+  }
+}
+async function toggleHwRec() {
+  const btn = document.getElementById('hwRecBtn'), pbtn = document.getElementById('hwPlayBtn'), t = document.getElementById('hwTimer');
+  if (hwMr) { hwMr.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+    const chunks = []; hwMr = new MediaRecorder(stream); hwSec = 0; t.textContent = '00:00';
+    hwMr.ondataavailable = e => { if(e.data.size>0) chunks.push(e.data); };
+    hwMr.onstop = () => {
+      stream.getTracks().forEach(tr=>tr.stop()); clearInterval(hwTimerInt);
+      if(hwRecBlobUrl) URL.revokeObjectURL(hwRecBlobUrl);
+      hwRecBlobUrl = URL.createObjectURL(new Blob(chunks, {type:'audio/webm'}));
+      hwMr = null; btn.classList.remove('rec-on'); btn.textContent = '🎙️ 重新录音'; pbtn.disabled = false;
+      toast('整段录音完成！点击回放听效果');
+    };
+    hwMr.start(); btn.classList.add('rec-on'); btn.textContent = '⏹ 停止录音';
+    hwTimerInt = setInterval(()=>{ hwSec++; t.textContent = String(Math.floor(hwSec/60)).padStart(2,'0')+':'+String(hwSec%60).padStart(2,'0'); }, 1000);
+  } catch(e) { toast('请允许浏览器使用麦克风权限'); }
+}
+function playHwRec() { if(hwRecBlobUrl) { stopAll(); const a=new Audio(hwRecBlobUrl); curAudio=a; a.play(); } }
+renderMono(); renderDual();
+
+// Quizzes
+function checkQuiz(fbId, idx, ans, exp) {
+  const fb = document.getElementById(fbId);
+  if (idx===ans) { fb.className='quiz-fb ok'; fb.textContent='✅ 正确！'+exp; }
+  else { fb.className='quiz-fb err'; fb.textContent='❌ 再听一遍试试！提示：'+exp; }
+}
+const lqBox = document.getElementById('listenQuizBox');
+LISTEN_QUIZ.forEach((it, i) => {
+  const d = document.createElement('div'); d.className='quiz-item';
+  d.innerHTML = `<div class="quiz-q"><span>${i+1}.</span><button class="btn primary sm" onclick="play('${it.key}')">🔊 盲听发音</button></div>
+    <div class="quiz-opts">${it.opts.map((o,oi)=>`<button class="btn sm" onclick="checkQuiz('lq_${i}',${oi},${it.ans},'${it.exp.replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div>
+    <div class="quiz-fb" id="lq_${i}"></div>`;
+  lqBox.appendChild(d);
+});
+const rqBox = document.getElementById('ruleQuizBox');
+RULE_QUIZ.forEach((it, i) => {
+  const d = document.createElement('div'); d.className='quiz-item';
+  d.innerHTML = `<div class="quiz-q">${it.q}</div>
+    <div class="quiz-opts">${it.opts.map((o,oi)=>`<button class="btn sm" onclick="checkQuiz('rq_${i}',${oi},${it.ans},'${it.exp.replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div>
+    <div class="quiz-fb" id="rq_${i}"></div>`;
+  rqBox.appendChild(d);
+});
+const dBox = document.getElementById('dictBox');
+DICT_ITEMS.forEach((it, i) => {
+  const d = document.createElement('div'); d.className='quiz-item';
+  d.innerHTML = `<div class="quiz-q"><span>${i+1}. ${it.hint}</span><button class="btn primary sm" onclick="play('${it.key}')">🔊 听音写词</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <input class="dict-input" id="di_${i}" placeholder="输入越南语..." />
+      <button class="btn teal sm" onclick="checkDict(${i})">核对</button>
+    </div><div class="quiz-fb" id="df_${i}"></div>`;
+  dBox.appendChild(d);
+});
+function checkDict(i) {
+  const inp = document.getElementById('di_'+i).value.trim().toLowerCase().replace(/[.!?,]+$/,'');
+  const ans = DICT_ITEMS[i].answer.trim().toLowerCase().replace(/[.!?,]+$/,'');
+  const fb = document.getElementById('df_'+i);
+  if (inp === ans) { fb.className='quiz-fb ok'; fb.textContent=`✅ 拼写完全正确：${DICT_ITEMS[i].answer}`; }
+  else { fb.className='quiz-fb err'; fb.textContent=`❌ 答案是：${DICT_ITEMS[i].answer}（再听一遍检查声调！）`; }
+}
+
+
+const TD_DIG = ['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+function td2(n) {
+  if (n < 10) return TD_DIG[n];
+  const t = Math.floor(n/10), u = n % 10;
+  if (t === 1) return u===0?'mười':(u===5?'mười lăm':'mười '+TD_DIG[u]);
+  let s = TD_DIG[t] + ' mươi';
+  if (u===0) return s; if (u===1) return s+' mốt'; if (u===4) return s+' tư'; if (u===5) return s+' lăm';
+  return s + ' ' + TD_DIG[u];
+}
+function tdPeriod(h) {
+  if (h >= 1 && h <= 10) return ['sáng', '上午/早晨'];
+  if (h >= 11 && h <= 13) return ['trưa', '中午'];
+  if (h >= 14 && h <= 17) return ['chiều', '下午'];
+  if (h >= 18 && h <= 21) return ['tối', '晚上'];
+  return ['đêm', '夜里/凌晨'];
+}
+function setTp(h, m) { document.getElementById('tpHour').value = h; document.getElementById('tpMin').value = m; runTimePicker(); }
+function runTimePicker() {
+  const h = Math.max(0, Math.min(23, Number(document.getElementById('tpHour').value) || 0));
+  const m = Math.max(0, Math.min(59, Number(document.getElementById('tpMin').value) || 0));
+  const h12 = h === 0 ? 12 : (h > 12 ? h - 12 : h);
+  const [pVn, pZh] = tdPeriod(h);
+  let oral = '';
+  if (m === 0) oral = `${td2(h12)} giờ (đúng) ${pVn}`;
+  else if (m === 30) oral = `${td2(h12)} giờ rưỡi ${pVn}`;
+  else if (m > 30) {
+    const nh = (h12 % 12) + 1;
+    oral = `${td2(nh)} giờ kém ${td2(60 - m)} (${pVn})`;
+  } else {
+    oral = `${td2(h12)} giờ ${td2(m)} phút ${pVn}`;
+  }
+  const formal = `${td2(h)} giờ${m > 0 ? ' ' + td2(m) + ' phút' : ' đúng'}`;
+  const warn = (h12 === 4 || h12 === 5 || h === 4 || h === 5) ? '<div style="color:#b45309;font-size:12px;margin-top:4px;">⚠️ 4/5 点绝不能说 tư giờ / lăm giờ！</div>' : '';
+  const truaWarn = (h === 11) ? '<div style="color:#0f766e;font-size:12px;margin-top:4px;">💡 越南 11 点起就进入 <b>trưa（中午）</b>！</div>' : '';
+  document.getElementById('tpOut').innerHTML = `<div>🗣️ 口语 12h（${pZh}）：<b style="color:#1e40af;">${oral}</b></div><div>📄 书面 24h：<b>${formal}</b></div>${warn}${truaWarn}`;
+}
+function setDp(v) { document.getElementById('dpDate').value = v; runDatePicker(); }
+function runDatePicker() {
+  const v = document.getElementById('dpDate').value;
+  if (!v) return;
+  const [y, mo, d] = v.split('-').map(Number);
+  const MONTHS = ['','tháng Một','tháng Hai','tháng Ba','tháng Tư','tháng Năm','tháng Sáu','tháng Bảy','tháng Tám','tháng Chín','tháng Mười','tháng Mười Một','tháng Mười Hai'];
+  const dayRead = d <= 10 ? `mùng ${td2(d)}（也读 ${td2(d)}）` : td2(d);
+  const dt = new Date(y, mo - 1, d);
+  const WDAYS = ['Chủ nhật (周日)','Thứ Hai (周一)','Thứ Ba (周二)','Thứ Tư (周三)','Thứ Năm (周四)','Thứ Sáu (周五)','Thứ Bảy (周六)'];
+  const yRest = y % 1000;
+  const yStr = `hai nghìn ${yRest < 100 ? 'không trăm ' + (yRest < 10 ? 'linh ' + TD_DIG[yRest] : td2(yRest)) : td2(yRest)}`;
+  document.getElementById('dpOut').innerHTML = `<div>📅 星期：<b style="color:#0f766e;">${WDAYS[dt.getDay()]}</b></div>
+    <div>🔄 日→月→年：<b style="color:#1e40af;">ngày ${dayRead} ${MONTHS[mo]} năm ${yStr}</b></div>
+    ${d <= 10 ? '<div style="font-size:12px;color:#b45309;margin-top:4px;">💡 每月 1–10 号口语常用 <b>mùng</b>！</div>' : ''}`;
+}
+setTimeout(() => { runTimePicker(); runDatePicker(); }, 0);
+
+
+
+function swNorm(t) {
+  return t.trim().toLowerCase().replace(/[.!?,;:。！？，、]+$/g, '').replace(/\s+/g, ' ');
+}
+
+function createSentenceWidget(opts) {
+  const { containerId, sentences, wordNotes, audio, getRate, toast } = opts;
+  const container = document.getElementById(containerId);
+  const state = {};
+  const recStore = {};
+  let activeAudio = null;
+  let activeMr = null;
+  let activeRecId = null;
+  let swSeq = 0;
+
+  function showMsg(m) {
+    if (toast) toast(m);
+  }
+  function stopAudio() {
+    swSeq++;
+    if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+    container.querySelectorAll('.sw-chip.speaking').forEach(x => x.classList.remove('speaking'));
+  }
+  function playKey(k, rateOverride = null, seq = null) {
+    const useRate = rateOverride !== null ? rateOverride : (getRate ? getRate() : 0.85);
+    return new Promise(res => {
+      if (seq !== null && seq !== swSeq) { res(); return; }
+      const src = audio[k];
+      if (!src) { showMsg('缺失音频: ' + k); res(); return; }
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      const a = new Audio(src);
+      a.preservesPitch = true;
+      a.mozPreservesPitch = true;
+      a.webkitPreservesPitch = true;
+      a.playbackRate = useRate;
+      activeAudio = a;
+      a.onended = () => res();
+      a.onerror = () => res();
+      a.play().catch(() => res());
+    });
+  }
+  function getVar(s) {
+    const st = state[s.id] || { vi: 0, scrOn: false };
+    return s.variants[st.vi] || s.variants[0];
+  }
+  function showDissect(s, chip) {
+    const box = document.getElementById(`sw_dis_${s.id}`);
+    if (!box) return;
+    const ck = swNorm(chip.t);
+    const info = wordNotes[ck] || {};
+    const sylBtns = (info.syls && info.syls.length > 1)
+      ? `<div class="sw-syl-row"><span style="font-size:12px;color:#475569;font-weight:700;">逐字单音节拆听：</span>` +
+        info.syls.map(([stxt, szh]) => `<button type="button" class="sw-syl-btn" data-syl="${swNorm(stxt)}">🔊 ${stxt}（${szh}）</button>`).join('') +
+        `</div>`
+      : '';
+    box.innerHTML = `
+      <div><span class="sw-dis-word">🔊 ${chip.t.replace(/[.!?,]+$/, '')}</span><span style="font-weight:700;color:#334155;">直译：${chip.zh}</span></div>
+      ${info.phon ? `<div class="sw-dis-phon">👄 河内拼读：${info.phon}</div>` : ''}
+      ${info.note ? `<div class="sw-dis-note">${info.note}</div>` : ''}
+      ${sylBtns}
+    `;
+    box.classList.add('on');
+    box.querySelectorAll('.sw-syl-btn').forEach(b => {
+      b.onclick = () => {
+        stopAudio();
+        playKey('w_' + b.dataset.syl, null, swSeq);
+      };
+    });
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    if (a.length > 1 && a.every((x, i) => x.t === arr[i].t)) {
+      [a[0], a[1]] = [a[1], a[0]];
+    }
+    return a;
+  }
+
+  function renderCard(s) {
+    if (!state[s.id]) state[s.id] = { vi: 0, scrOn: false, scrPool: [], scrPicked: [] };
+    const st = state[s.id];
+    const v = getVar(s);
+    const card = document.createElement('div');
+    card.className = 'sw-card';
+    card.id = 'sw_card_' + s.id;
+
+    const chipsHtml = v.chips.map((c, ci) => `
+      <button type="button" class="sw-chip" id="sw_ch_${s.id}_${ci}" data-ci="${ci}" title="点击慢读：${c.t}（${c.zh}）">
+        <span class="sw-chip-vn">${c.t}</span>
+        <span class="sw-chip-zh">${c.zh}</span>
+      </button>
+    `).join('');
+
+    const slotsHtml = (s.variants.length > 1) ? `
+      <div class="sw-slot-box">
+        <div class="sw-slot-label">${s.slotLabel || '🔄 替换练习（点一下直接换词并听新整句）：'}</div>
+        <div class="sw-slot-pills">
+          ${s.variants.map((vv, vi) => `<button type="button" class="sw-slot-pill ${vi === st.vi ? 'active' : ''}" data-vi="${vi}">${vv.slotText}（${vv.slotZh}）</button>`).join('')}
+        </div>
+      </div>
+    ` : '';
+
+    const recReady = !!recStore[s.id];
+    card.innerHTML = `
+      <div class="sw-head">
+        <div>
+          <span class="sw-num">${s.num}</span>
+          <span class="sw-tier">${s.tier}</span>
+          <span class="sw-day">${s.day}</span>
+        </div>
+      </div>
+      <div class="sw-chips-label">👆 点任意词块听慢速单词 + 看拼读与汉越词拆解：</div>
+      <div class="sw-chips">${chipsHtml}</div>
+      <div class="sw-full-zh">中文意思：${v.fullZh}</div>
+      <div class="sw-actions">
+        <button type="button" class="sw-btn primary" data-act="slow">🔊 整句慢读</button>
+        <button type="button" class="sw-btn" data-act="norm">🔉 整句常速</button>
+        <button type="button" class="sw-btn karaoke" data-act="karaoke">🎯 逐词带读→连读</button>
+        <button type="button" class="sw-btn" data-act="rec">${activeRecId === s.id ? '⏹ 停止' : (recReady ? '🎙️ 重录' : '🎙️ 录我')}</button>
+        <button type="button" class="sw-btn" data-act="cmp" ${recReady ? '' : 'disabled'}>🔁 对比</button>
+        <button type="button" class="sw-btn" data-act="scr">🧩 排词自测</button>
+      </div>
+      <div class="sw-dissect" id="sw_dis_${s.id}"></div>
+      ${slotsHtml}
+      <div class="sw-liaison">🗣️ <b>河内连读与轻重音：</b>${s.liaison}</div>
+      <div class="sw-meta">🔗 ${s.match}<br/>💬 <b>场景：</b>${s.scene}</div>
+      <div class="sw-scramble ${st.scrOn ? 'on' : ''}" id="sw_scr_${s.id}">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+          <strong style="font-size:13px;color:#312e81;">🧩 听音排词块挑战：先听整句，再按顺序点词块拼出句子！</strong>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="sw-btn" data-act="scrPlay">🔊 再听整句</button>
+            <button type="button" class="sw-btn" data-act="scrReset">🔄 重排</button>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:#4338ca;margin-top:4px;">目标中文：<b>${v.fullZh}</b></div>
+        <div class="sw-scr-ans" id="sw_scr_ans_${s.id}"></div>
+        <div class="sw-scr-pool" id="sw_scr_pool_${s.id}"></div>
+        <div class="sw-scr-fb" id="sw_scr_fb_${s.id}"></div>
+      </div>
+    `;
+
+    // Bind chip clicks
+    card.querySelectorAll('.sw-chip').forEach(btn => {
+      btn.onclick = () => {
+        const ci = Number(btn.dataset.ci);
+        const ch = v.chips[ci];
+        card.querySelectorAll('.sw-chip.active').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        showDissect(s, ch);
+        stopAudio();
+        btn.classList.add('speaking');
+        const seq = swSeq;
+        playKey('w_' + swNorm(ch.t), null, seq).then(() => {
+          btn.classList.remove('speaking');
+        });
+      };
+    });
+
+    // Bind slot pills
+    card.querySelectorAll('.sw-slot-pill').forEach(pill => {
+      pill.onclick = async () => {
+        const nvi = Number(pill.dataset.vi);
+        st.vi = nvi;
+        st.scrOn = false;
+        rerenderCard(s);
+        const nv = getVar(s);
+        stopAudio();
+        const seq = swSeq;
+        if (nv.slotSay) {
+          await playKey('w_' + swNorm(nv.slotSay), null, seq);
+          if (seq !== swSeq) return;
+          await new Promise(r => setTimeout(r, 700));
+          if (seq !== swSeq) return;
+        }
+        await playKey(`fs_${s.id}_v${nvi}`, 0.92, seq);
+      };
+    });
+
+    // Bind actions
+    card.querySelector('[data-act="slow"]').onclick = () => {
+      stopAudio();
+      playKey(`fs_${s.id}_v${st.vi}`, 0.92, swSeq);
+    };
+    card.querySelector('[data-act="norm"]').onclick = () => {
+      stopAudio();
+      playKey(`fn_${s.id}_v${st.vi}`, 1.0, swSeq);
+    };
+    card.querySelector('[data-act="karaoke"]').onclick = async () => {
+      stopAudio();
+      const seq = swSeq;
+      for (let i = 0; i < v.chips.length; i++) {
+        if (seq !== swSeq) return;
+        const ch = v.chips[i];
+        const el = document.getElementById(`sw_ch_${s.id}_${i}`);
+        card.querySelectorAll('.sw-chip.active,.sw-chip.speaking').forEach(x => x.classList.remove('active','speaking'));
+        if (el) el.classList.add('speaking','active');
+        showDissect(s, ch);
+        await playKey('w_' + swNorm(ch.t), null, seq);
+        if (el) el.classList.remove('speaking');
+        if (seq !== swSeq) return;
+        await new Promise(r => setTimeout(r, 850));
+      }
+      if (seq !== swSeq) return;
+      await new Promise(r => setTimeout(r, 250));
+      if (seq !== swSeq) return;
+      card.querySelectorAll('.sw-chip').forEach(x => x.classList.add('speaking'));
+      await playKey(`fs_${s.id}_v${st.vi}`, 0.92, seq);
+      card.querySelectorAll('.sw-chip.speaking').forEach(x => x.classList.remove('speaking'));
+    };
+
+    const recBtn = card.querySelector('[data-act="rec"]');
+    const cmpBtn = card.querySelector('[data-act="cmp"]');
+    recBtn.onclick = async () => {
+      if (activeMr && activeRecId === s.id) {
+        activeMr.stop();
+        return;
+      }
+      if (activeMr) activeMr.stop();
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = [];
+        const mr = new MediaRecorder(stream);
+        mr.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+        mr.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(chunks, { type: 'audio/webm' });
+          if (recStore[s.id]) URL.revokeObjectURL(recStore[s.id]);
+          recStore[s.id] = URL.createObjectURL(blob);
+          activeMr = null; activeRecId = null;
+          recBtn.classList.remove('rec-on');
+          recBtn.textContent = '🎙️ 重录';
+          cmpBtn.disabled = false;
+          showMsg('录音好了！点“对比”听原句 vs 你的发音');
+        };
+        activeMr = mr; activeRecId = s.id;
+        recBtn.classList.add('rec-on');
+        recBtn.textContent = '⏹ 停止';
+        mr.start();
+      } catch (err) {
+        showMsg('请允许浏览器使用麦克风权限');
+      }
+    };
+    cmpBtn.onclick = async () => {
+      if (!recStore[s.id]) return;
+      stopAudio();
+      const seq = swSeq;
+      await playKey(`fs_${s.id}_v${st.vi}`, 0.92, seq);
+      if (seq !== swSeq) return;
+      await new Promise(r => setTimeout(r, 320));
+      if (seq !== swSeq) return;
+      const mine = new Audio(recStore[s.id]);
+      activeAudio = mine;
+      mine.play();
+    };
+
+    card.querySelector('[data-act="scr"]').onclick = () => {
+      st.scrOn = !st.scrOn;
+      if (st.scrOn) {
+        st.scrPool = shuffle(v.chips.map((c, i) => ({ t: c.t, idx: i })));
+        st.scrPicked = [];
+        renderScramble(s);
+        card.querySelector('#sw_scr_' + s.id).classList.add('on');
+        stopAudio();
+        playKey(`fs_${s.id}_v${st.vi}`, 0.92, swSeq);
+      } else {
+        card.querySelector('#sw_scr_' + s.id).classList.remove('on');
+      }
+    };
+    card.querySelector('[data-act="scrPlay"]').onclick = () => {
+      stopAudio();
+      playKey(`fs_${s.id}_v${st.vi}`, 0.92, swSeq);
+    };
+    card.querySelector('[data-act="scrReset"]').onclick = () => {
+      st.scrPool = shuffle(v.chips.map((c, i) => ({ t: c.t, idx: i })));
+      st.scrPicked = [];
+      renderScramble(s);
+    };
+
+    if (st.scrOn) setTimeout(() => renderScramble(s), 0);
+    return card;
+  }
+
+  function renderScramble(s) {
+    const st = state[s.id];
+    const v = getVar(s);
+    const ansEl = document.getElementById(`sw_scr_ans_${s.id}`);
+    const poolEl = document.getElementById(`sw_scr_pool_${s.id}`);
+    const fbEl = document.getElementById(`sw_scr_fb_${s.id}`);
+    if (!ansEl || !poolEl || !fbEl) return;
+
+    ansEl.innerHTML = st.scrPicked.length
+      ? st.scrPicked.map((p, pos) => `<button type="button" class="sw-scr-chip placed" data-pos="${pos}">${p.t}</button>`).join('')
+      : '<span style="color:#94a3b8;font-size:12.5px;">点下面的词块依次拼句（已放好的词可再点移除）...</span>';
+
+    poolEl.innerHTML = st.scrPool.map((p, pi) => {
+      const used = st.scrPicked.some(x => x.idx === p.idx);
+      return `<button type="button" class="sw-scr-chip ${used ? 'used' : ''}" data-pi="${pi}">${p.t}</button>`;
+    }).join('');
+
+    ansEl.querySelectorAll('.sw-scr-chip').forEach(b => {
+      b.onclick = () => {
+        st.scrPicked.splice(Number(b.dataset.pos), 1);
+        fbEl.textContent = '';
+        renderScramble(s);
+      };
+    });
+    poolEl.querySelectorAll('.sw-scr-chip').forEach(b => {
+      b.onclick = () => {
+        const item = st.scrPool[Number(b.dataset.pi)];
+        st.scrPicked.push(item);
+        stopAudio();
+        playKey('w_' + swNorm(item.t), null, swSeq);
+        renderScramble(s);
+        if (st.scrPicked.length === v.chips.length) {
+          const ok = st.scrPicked.every((x, i) => x.t === v.chips[i].t);
+          if (ok) {
+            fbEl.className = 'sw-scr-fb ok';
+            fbEl.textContent = `🎉 语序完全正确！${v.fullVn}（${v.fullZh}）`;
+            setTimeout(() => playKey(`fs_${s.id}_v${st.vi}`, 0.92, swSeq), 450);
+          } else {
+            fbEl.className = 'sw-scr-fb err';
+            fbEl.textContent = '❌ 语序还差一点点，点上面已选词块拿下来重排试试（提示：再听一遍整句）！';
+          }
+        }
+      };
+    });
+  }
+
+  function rerenderCard(s) {
+    const old = document.getElementById('sw_card_' + s.id);
+    if (!old) return;
+    const nw = renderCard(s);
+    old.replaceWith(nw);
+  }
+
+  function renderAll(list) {
+    container.innerHTML = '';
+    list.forEach(s => container.appendChild(renderCard(s)));
+  }
+
+  if (opts.autoRender !== false) {
+    renderAll(sentences);
+  }
+  return { renderAll, renderCard, stopAudio, playKey, getVar };
+}
+
+createSentenceWidget({
+  containerId: 'phrasesBox',
+  sentences: PHRASE_DATA,
+  wordNotes: WORD_NOTES,
+  audio: PHRASE_AUDIO,
+  getRate: () => globalRate,
+  toast,
+});
+updateOverall();
+</script>
+</body>
+</html>
